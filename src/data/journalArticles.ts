@@ -5,6 +5,9 @@ import { BATCH_4_ARTICLES } from "./articles/batch4";
 import { BATCH_5_ARTICLES } from "./articles/batch5";
 import { BATCH_6_ARTICLES } from "./articles/batch6";
 import { BATCH_7_ARTICLES } from "./articles/batch7";
+import { BATCH_8_ARTICLES } from "./articles/batch8";
+import { BATCH_9_ARTICLES } from "./articles/batch9";
+import { BATCH_10_ARTICLES } from "./articles/batch10";
 
 export interface JournalArticle {
   slug: string;
@@ -28,6 +31,9 @@ export const FABRIC_JOURNAL_ARTICLES: Record<string, JournalArticle> = {
   ...BATCH_5_ARTICLES,
   ...BATCH_6_ARTICLES,
   ...BATCH_7_ARTICLES,
+  ...BATCH_8_ARTICLES,
+  ...BATCH_9_ARTICLES,
+  ...BATCH_10_ARTICLES,
 };
 
 export const ATELIER_JOURNAL_ARTICLES = FABRIC_JOURNAL_ARTICLES;
