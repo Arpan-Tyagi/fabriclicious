@@ -15,7 +15,16 @@ export default function TermsPage() {
             Terms of Service
           </h1>
           <p className="font-sans text-sm text-umber/70 leading-relaxed">
-            Fabriclicious is a digital fabric store and brand operated as a venture of Mithila Enterprises. By accessing our services, you agree to these bespoke terms.
+            Fabriclicious is the online retail fabric store of{" "}
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-loam underline hover:text-umber"
+            >
+              Mithila Enterprises
+            </a>
+            , covering retail continuous cuts from 0.5m to 19.9m (with 15% off on 10m+ orders). For 20m+ fresh rolls and surplus wholesale orders, separate wholesale terms apply at mithilaenterprises.co.in.
           </p>
         </header>
 

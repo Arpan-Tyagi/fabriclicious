@@ -100,6 +100,59 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Our Family: Fabriclicious & Mithila Enterprises */}
+      <section className="max-w-5xl mx-auto mb-32">
+        <div className="bg-limestone border border-hemp rounded-[2rem] p-8 md:p-14 space-y-10 reveal-section">
+          <div className="max-w-2xl space-y-4">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-loam">
+              Our Family &amp; Relationship
+            </span>
+            <h2 className="font-serif text-3xl md:text-5xl text-umber leading-tight">
+              Fabriclicious &amp; Mithila Enterprises
+            </h2>
+            <p className="font-sans text-sm md:text-base text-umber/80 leading-relaxed">
+              <strong>Fabriclicious</strong> is the dedicated online retail fabric store of <strong>Mithila Enterprises</strong> (Est. 1984). Together, we serve everyone—from home sewers buying 1 meter to fashion brands sourcing full wholesale rolls.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-linen border border-hemp rounded-2xl p-8 space-y-4">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-loam">
+                Online Retail Store • fabriclicious.com
+              </span>
+              <h3 className="font-serif text-2xl text-umber">Fabriclicious (0.5m – 19.9m)</h3>
+              <ul className="space-y-2 font-sans text-sm text-umber/80 list-disc list-inside">
+                <li>Continuous cuts from <strong>0.5 meters</strong> in 0.1m steps</li>
+                <li><strong>Automatic 15% OFF</strong> when you buy 10m+ combined</li>
+                <li>Credited 10×10 cm sample swatches before you cut</li>
+                <li>Single dye-lot guarantee &amp; GST invoices</li>
+              </ul>
+            </div>
+
+            <div className="bg-umber text-linen border border-umber rounded-2xl p-8 space-y-4">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-mint">
+                Parent Company &amp; Wholesale • Est. 1984
+              </span>
+              <h3 className="font-serif text-2xl text-linen">Mithila Enterprises (20m+)</h3>
+              <ul className="space-y-2 font-sans text-sm text-linen/85 list-disc list-inside">
+                <li>Built for <strong>20m+ wholesale quantities</strong></li>
+                <li><strong>Fresh factory fabric rolls</strong> at direct mill pricing</li>
+                <li><strong>Surplus fabric lots</strong> for maximum value deals</li>
+                <li>Ideal for boutiques, manufacturers &amp; bulk traders</li>
+              </ul>
+              <a
+                href="https://mithilaenterprises.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center bg-linen text-umber px-6 py-3 rounded-full font-mono text-xs uppercase tracking-widest hover:bg-limestone transition-colors font-semibold mt-2"
+              >
+                Visit Mithila Enterprises ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

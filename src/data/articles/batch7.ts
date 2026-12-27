@@ -135,7 +135,7 @@ In this plain-English guide, we explain the key HSN chapters, what every complia
 
 ## Where to Buy Wholesale & Retail Fabric With Proper GST Tax Invoices?
 
-At Fabriclicious (Mithila Enterprises), every retail cut and wholesale roll order includes a **compliant CGST Rule 46 tax invoice** with sequential FY numbering, accurate HSN codes, and GST breakdown—ideal for designers, boutiques, and corporate buyers. Browse wholesale-ready options in [Pure Linen](/category/linen), [Pure Cotton](/category/cotton), and [Viscose & Silk](/category/viscose).
+At Fabriclicious (the online retail store of [Mithila Enterprises](https://mithilaenterprises.co.in)), every retail order from 0.5m to 19.9m (with **15% OFF on 10m+**) includes a **compliant CGST Rule 46 tax invoice** with sequential FY numbering, accurate HSN codes, and GST breakdown. For **20m+ fresh fabric rolls and surplus lots at wholesale prices**, order directly through [Mithila Enterprises](https://mithilaenterprises.co.in). Browse retail options in [Pure Linen](/category/linen), [Pure Cotton](/category/cotton), and [Viscose & Silk](/category/viscose).
 
 ---
 
@@ -244,7 +244,7 @@ In this concise trend and planning guide, we highlight the natural fabrics custo
 
 ## Where to Source Low-MOQ Wholesale Linen & Cotton Rolls?
 
-Fabriclicious lets independent designers and growing apparel brands order from **1 meter for prototyping** up to **20–50+ meter single dye-lot rolls**, backed by GST invoices and credited swatches. Explore ready-to-ship collections in [Pure Linen](/category/linen), [Cotton Poplin](/category/cotton), and [Fluid Viscose](/category/viscose).
+On **Fabriclicious**, independent designers can order **0.5m to 19.9m** retail cuts for prototyping and small drops (with **15% OFF automatically at 10m+**). When scaling up to **20m+ fresh fabric rolls or surplus fabric lots at wholesale prices**, visit our parent company **[Mithila Enterprises](https://mithilaenterprises.co.in)**. Explore retail collections in [Pure Linen](/category/linen), [Cotton Poplin](/category/cotton), and [Fluid Viscose](/category/viscose).
 
 ---
 

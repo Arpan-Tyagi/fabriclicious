@@ -347,7 +347,7 @@ In this clear playbook, we will show you how to buy wholesale fabrics with low m
 
 ## Where to Source Wholesale Fabric with Low MOQs Online?
 
-At Fabriclicious, we empower independent fashion designers and apparel brands with transparent tiered volume pricing. We keep deep ready-to-ship inventory across our core collections, allowing you to buy from 1 meter for prototyping up to 50+ meter production rolls with guaranteed single dye-lot continuity and official B2B GST tax invoices. Explore wholesale options across [Pure Linen Rolls](/category/linen), [Cotton Poplins](/category/cotton), and [Pure Silks](/category/viscose).
+On **Fabriclicious** (the online retail store of [Mithila Enterprises](https://mithilaenterprises.co.in)), independent designers can buy **0.5m to 19.9m** continuous cuts for prototyping and small runs—with **15% OFF automatically at 10m+**. For **20m+ fresh fabric rolls and surplus fabric lots at wholesale prices**, visit our parent company directly at **[Mithila Enterprises](https://mithilaenterprises.co.in)**. Explore retail options across [Pure Linen](/category/linen), [Cotton Poplins](/category/cotton), and [Pure Silks](/category/viscose).
 
 ---
 

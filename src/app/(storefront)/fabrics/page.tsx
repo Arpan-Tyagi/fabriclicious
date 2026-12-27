@@ -5,9 +5,9 @@ import { CategoryEditorial } from "@/components/CategoryEditorial";
 import { CATEGORY_EDITORIAL_DATA } from "@/data/categoryEditorial";
 
 export const metadata: Metadata = {
-  title: "Buy Natural Fabrics Online by the Meter | Linen, Cotton, Silk & Wool",
+  title: "Buy Retail Fabrics Online by the Meter (15% Off 10m+) | Fabriclicious",
   description:
-    "Shop linen, cotton, viscose, silk, wool, tweed, velvet, corduroy, flannel, suede, and fleece fabrics online by the meter. Cut continuously from 0.5m with credited swatches.",
+    "Shop pure linen, cotton, viscose, silk, wool, tweed, velvet, corduroy, flannel, suede, and fleece from 0.5m. Get 15% off on 10m+ retail orders. For 20m+ fresh & surplus wholesale rolls, visit Mithila Enterprises.",
   alternates: {
     canonical: "/fabrics",
   },
@@ -89,9 +89,23 @@ export default async function FabricsPage({ searchParams }: Props) {
             <h1 className="font-serif text-6xl md:text-8xl tracking-tighter mb-8 text-umber">
               The Archive.
             </h1>
-            <p className="font-sans text-umber/60 max-w-xl text-lg leading-relaxed">
-              Explore our curated selection of high-end textiles. Filter by weight, weave, and drape to find the exact foundation for your next collection.
+            <p className="font-sans text-umber/60 max-w-xl text-lg leading-relaxed mb-6">
+              Retail continuous cuts from 0.5m with <strong>15% OFF on 10m+ orders</strong>. Filter by weight, weave, and drape to find your exact fabric.
             </p>
+            <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-limestone border border-hemp text-xs font-sans text-umber">
+              <span><strong>0.5–9.9m:</strong> Standard Retail</span>
+              <span className="text-hemp">•</span>
+              <span className="text-loam font-semibold"><strong>10m+:</strong> 15% OFF Auto</span>
+              <span className="text-hemp">•</span>
+              <a
+                href="https://mithilaenterprises.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 font-medium hover:text-loam"
+              >
+                20m+ Fresh &amp; Surplus Rolls at Mithila Enterprises ↗
+              </a>
+            </div>
           </div>
         </div>
       )}

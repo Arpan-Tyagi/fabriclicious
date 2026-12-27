@@ -83,14 +83,23 @@ export default async function StorefrontJournalPage({ searchParams }: JournalPag
         {/* Editorial Header */}
         <div className="border-b border-hemp pb-8 space-y-4 max-w-3xl">
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-loam">
-            Mithila Enterprises Journal // 2 Daily Masterclasses
+            Fabriclicious Journal • Retail by Mithila Enterprises
           </span>
           <h1 className="font-serif text-5xl md:text-7xl text-umber tracking-tight leading-[0.95]">
-            Sartorial Notes &amp; <br />
-            <span className="italic font-serif font-normal text-umber/80">Textile Physics.</span>
+            Fabric Guides &amp; <br />
+            <span className="italic font-serif font-normal text-umber/80">Sewing Tutorials.</span>
           </h1>
           <p className="font-sans text-base text-umber/70 leading-relaxed font-light">
-            Twice daily masterclasses on grainline orientation, drape dynamics, seam stabilization, and wholesale sourcing protocols for discerning couturiers.
+            Simple guides on fabric GSM, meterage, cutting, and care. Buy 0.5m–19.9m retail cuts here (<strong>15% OFF on 10m+</strong>) — or visit{" "}
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-loam underline hover:text-umber"
+            >
+              Mithila Enterprises ↗
+            </a>{" "}
+            for 20m+ fresh rolls &amp; surplus wholesale deals.
           </p>
         </div>
 

@@ -202,9 +202,105 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Retail vs. Wholesale 3-Tier Buying Model */}
+      <section className="py-20 px-6 md:px-10 bg-linen border-y border-hemp/60">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-loam">
+              Fabriclicious × Mithila Enterprises
+            </span>
+            <h2 className="font-serif text-3xl md:text-5xl tracking-tight text-umber">
+              Choose Your Best Fabric Deal
+            </h2>
+            <p className="font-sans text-sm md:text-base text-umber/70 leading-relaxed">
+              Fabriclicious is the online retail store of <strong className="text-umber font-medium">Mithila Enterprises</strong> (Est. 1984). Order exact retail cuts here—or switch to wholesale when buying 20m+ fresh rolls and surplus lots.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-limestone border border-hemp rounded-3xl p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-3">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-umber/60">
+                  Retail • Fabriclicious
+                </span>
+                <h3 className="font-serif text-3xl text-umber">0.5m – 9.9m</h3>
+                <p className="font-sans text-sm text-umber/75 leading-relaxed">
+                  Exact continuous cuts from a single dye lot in 0.1m steps. Ideal for home sewers, shirts, kurtas, trousers, and custom outfits.
+                </p>
+              </div>
+              <Link
+                href="/fabrics"
+                className="inline-flex items-center justify-center border border-umber text-umber px-6 py-3 rounded-full font-mono text-xs uppercase tracking-widest hover:bg-umber hover:text-linen transition-colors"
+              >
+                Shop Retail Fabrics
+              </Link>
+            </div>
+
+            <div className="bg-loam text-linen border border-loam rounded-3xl p-8 flex flex-col justify-between space-y-6 shadow-xl">
+              <div className="space-y-3">
+                <span className="inline-block font-mono text-[10px] uppercase tracking-widest bg-linen/15 text-linen px-3 py-1 rounded-full">
+                  Best Retail Deal • Save 15%
+                </span>
+                <h3 className="font-serif text-3xl text-linen">10m – 19.9m</h3>
+                <p className="font-sans text-sm text-linen/85 leading-relaxed">
+                  Get <strong>15% OFF automatically</strong> when your combined cart hits 10 meters or more—plus GST invoicing and credited swatches.
+                </p>
+              </div>
+              <Link
+                href="/fabrics"
+                className="inline-flex items-center justify-center bg-linen text-umber px-6 py-3 rounded-full font-mono text-xs uppercase tracking-widest hover:bg-limestone transition-colors font-semibold"
+              >
+                Shop 10m+ &amp; Save 15%
+              </Link>
+            </div>
+
+            <div className="bg-umber text-linen border border-umber rounded-3xl p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-3">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-mint">
+                  Wholesale • Mithila Enterprises
+                </span>
+                <h3 className="font-serif text-3xl text-linen">20m+ &amp; Surplus</h3>
+                <p className="font-sans text-sm text-linen/80 leading-relaxed">
+                  Buying full rolls or bulk fabric? Visit our parent company, <strong>Mithila Enterprises</strong>, for <strong>fresh fabric rolls and surplus lots</strong> at wholesale prices.
+                </p>
+              </div>
+              <a
+                href="https://mithilaenterprises.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center border border-linen/40 text-linen px-6 py-3 rounded-full font-mono text-xs uppercase tracking-widest hover:border-linen hover:bg-linen/10 transition-colors"
+              >
+                Visit Mithila Enterprises ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* The Master Weaver FAQ Module */}
       <section className="py-24 px-6 md:px-10 bg-limestone">
         <div className="max-w-3xl mx-auto space-y-12">
+          <div>
+            <h3 className="font-serif text-2xl mb-3">Do I get a discount when buying 10 meters or more?</h3>
+            <p className="font-sans text-sm text-umber/80 leading-relaxed">
+              Yes! On Fabriclicious, you automatically receive <strong>15% OFF</strong> whenever your combined cart contains <strong>10 meters or more</strong> of fabric (excluding swatches). Ideal for small boutiques, wedding outfits, and family collections.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-serif text-2xl mb-3">How are Fabriclicious and Mithila Enterprises related? Where do I buy 20m+ wholesale rolls?</h3>
+            <p className="font-sans text-sm text-umber/80 leading-relaxed">
+              Fabriclicious is the online retail fabric store of <strong>Mithila Enterprises</strong> (Est. 1984). Fabriclicious handles continuous retail cuts up to 19.9m. If you need <strong>20m or more, full fresh fabric rolls, or discounted surplus fabric lots at wholesale prices</strong>, visit our parent company website at{" "}
+              <a
+                href="https://mithilaenterprises.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-loam font-medium underline underline-offset-2 hover:text-umber"
+              >
+                mithilaenterprises.co.in
+              </a>
+              .
+            </p>
+          </div>
           <div>
             <h3 className="font-serif text-2xl mb-3">What is the minimum cut length for fabrics at Fabriclicious?</h3>
             <p className="font-sans text-sm text-umber/80 leading-relaxed">

@@ -8,8 +8,19 @@ import Link from "next/link";
 import { trackBeginCheckout } from "@/lib/analytics";
 
 export function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  const { items, removeItem, getSubtotal, getSwatchCount } = useCartStore();
+  const {
+    items,
+    removeItem,
+    getSubtotal,
+    getSwatchCount,
+    getTotalMeters,
+    getBulkDiscountAmount,
+  } = useCartStore();
   const [promoCode, setPromoCode] = useState("");
+  const totalMeters = getTotalMeters();
+  const bulkDiscount = getBulkDiscountAmount();
+  const metersToBulkDiscount = Math.max(0, Math.round((10 - totalMeters) * 10) / 10);
+  const progressPct = Math.min(100, Math.round((totalMeters / 10) * 100));
 
   return (
     <AnimatePresence>
@@ -38,6 +49,50 @@ export function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () =
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 md:p-10 space-y-8">
+              {totalMeters > 0 && (
+                <div className="p-4 rounded-2xl bg-linen border border-hemp space-y-2">
+                  {totalMeters < 10 ? (
+                    <>
+                      <p className="font-sans text-xs text-umber">
+                        Add <strong>{metersToBulkDiscount.toFixed(1)}m more</strong> fabric (combined) to unlock <strong>15% OFF</strong>!
+                      </p>
+                      <div className="w-full h-1.5 bg-hemp/50 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-loam transition-all duration-300"
+                          style={{ width: `${progressPct}%` }}
+                        />
+                      </div>
+                      <p className="font-mono text-[10px] text-umber/60 uppercase">
+                        {totalMeters.toFixed(1)}m / 10.0m in cart
+                      </p>
+                    </>
+                  ) : totalMeters < 20 ? (
+                    <div className="text-xs font-sans text-umber flex items-center justify-between">
+                      <span><strong>15% Bulk Retail Discount</strong> unlocked ({totalMeters.toFixed(1)}m)!</span>
+                      <span className="font-mono font-bold text-loam">-₹{bulkDiscount.toFixed(2)}</span>
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5 text-xs font-sans text-umber">
+                      <p>
+                        <strong>15% OFF unlocked (-₹{bulkDiscount.toFixed(2)})</strong> — ordering <strong>20m+</strong>?
+                      </p>
+                      <p className="text-umber/70 leading-relaxed">
+                        Save even more on fresh fabric rolls &amp; surplus lots at our parent company,{" "}
+                        <a
+                          href="https://mithilaenterprises.co.in"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-loam font-semibold underline underline-offset-2 hover:text-umber"
+                        >
+                          Mithila Enterprises ↗
+                        </a>
+                        .
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {items.length === 0 ? (
                 <div className="text-center text-umber/50 font-mono text-sm mt-10">
                   <p className="mb-2">Your Cart is Empty.</p>
@@ -101,6 +156,12 @@ export function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                     <span>Swatch Limit</span>
                     <span>{getSwatchCount()} / 5</span>
                   </div>
+                  {bulkDiscount > 0 && (
+                    <div className="flex justify-between text-loam font-medium">
+                      <span>15% Off (10m+ Combined)</span>
+                      <span>-₹{bulkDiscount.toFixed(2)}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-lg pt-4 border-t border-hemp font-medium">
                     <span>Subtotal</span>
                     <span>₹{getSubtotal().toFixed(2)}</span>

@@ -35,12 +35,12 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
         {/* Global Announcement Utility Bar (Highlighted Section) */}
         <div className="w-full bg-loam text-linen py-2 px-4 overflow-hidden border-b border-hemp shadow-sm">
           <div className="flex whitespace-nowrap animate-marquee-slow font-mono text-[10px] uppercase tracking-widest items-center gap-10">
-            <span>{"//"} BESPOKE CONTINUOUS CUTS FROM 0.5 METERS. SWATCH SAMPLING FEES ARE 100% CREDITED AGAINST YOUR CONTINUOUS YARDAGE ORDER.</span>
-            <span>{"//"} DIRECT MILL PROVENANCE: FRENCH NORMANDY LINENS, COMO SILK SATINS, AND YORKSHIRE WORSTED WOOLS.</span>
-            <span>{"//"} SINGLE-DYE LOT INTEGRITY: CONTINUOUS UNBROKEN RUNS GUARANTEED.</span>
-            <span>{"//"} BESPOKE CONTINUOUS CUTS FROM 0.5 METERS. SWATCH SAMPLING FEES ARE 100% CREDITED AGAINST YOUR CONTINUOUS YARDAGE ORDER.</span>
-            <span>{"//"} DIRECT MILL PROVENANCE: FRENCH NORMANDY LINENS, COMO SILK SATINS, AND YORKSHIRE WORSTED WOOLS.</span>
-            <span>{"//"} SINGLE-DYE LOT INTEGRITY: CONTINUOUS UNBROKEN RUNS GUARANTEED.</span>
+            <span>{"//"} RETAIL CUTS FROM 0.5M • GET 15% OFF AUTOMATICALLY ON 10M+ ORDERS.</span>
+            <span>{"//"} NEED 20M+, FULL FRESH ROLLS OR SURPLUS WHOLESALE? VISIT MITHILAENTERPRISES.CO.IN.</span>
+            <span>{"//"} FABRICLICIOUS IS THE ONLINE RETAIL STORE OF MITHILA ENTERPRISES (EST. 1984).</span>
+            <span>{"//"} RETAIL CUTS FROM 0.5M • GET 15% OFF AUTOMATICALLY ON 10M+ ORDERS.</span>
+            <span>{"//"} NEED 20M+, FULL FRESH ROLLS OR SURPLUS WHOLESALE? VISIT MITHILAENTERPRISES.CO.IN.</span>
+            <span>{"//"} FABRICLICIOUS IS THE ONLINE RETAIL STORE OF MITHILA ENTERPRISES (EST. 1984).</span>
           </div>
         </div>
 
@@ -61,7 +61,14 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
             <Link href="/journal" className="hover:text-loam transition-colors">Journal</Link>
             <Link href="/swatches" className="hover:text-loam transition-colors">Swatches</Link>
             <Link href="/about" className="hover:text-loam transition-colors">Our Legacy</Link>
-            <Link href="/admin/products/new" className="hover:text-loam transition-colors">Admin</Link>
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-loam transition-colors text-loam/90 font-semibold"
+            >
+              Wholesale (20m+) ↗
+            </a>
             <Link href="/login" className="hover:text-loam transition-colors">Client Access</Link>
           </nav>
 
@@ -152,14 +159,16 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                   <span>Our Legacy</span>
                   <ArrowRight size={14} className="text-bark" />
                 </Link>
-                <Link 
-                  href="/admin/products/new" 
-                  onClick={() => setIsMobileNavOpen(false)} 
-                  className="py-2.5 border-b border-hemp/20 hover:text-loam transition-colors flex items-center justify-between"
+                <a
+                  href="https://mithilaenterprises.co.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileNavOpen(false)}
+                  className="py-2.5 border-b border-hemp/20 text-loam font-semibold hover:text-umber transition-colors flex items-center justify-between"
                 >
-                  <span>Admin</span>
-                  <ArrowRight size={14} className="text-bark" />
-                </Link>
+                  <span>Wholesale 20m+ (Mithila) ↗</span>
+                  <ArrowRight size={14} className="text-loam" />
+                </a>
                 <Link 
                   href="/login" 
                   onClick={() => setIsMobileNavOpen(false)} 
@@ -200,11 +209,29 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                     imgClassName="h-12 sm:h-14 md:h-16 w-auto object-contain" 
                   />
                 </Link>
-                <p className="font-sans text-sm md:text-base text-linen/60 max-w-md leading-relaxed mb-2">
-                  The digital fabric store of <strong className="text-linen font-medium">Mithila Enterprises</strong>.
+                <p className="font-sans text-sm md:text-base text-linen/70 max-w-md leading-relaxed mb-3">
+                  The online retail fabric store of{" "}
+                  <a
+                    href="https://mithilaenterprises.co.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-linen font-medium underline decoration-linen/40 underline-offset-4 hover:decoration-linen"
+                  >
+                    Mithila Enterprises
+                  </a>{" "}
+                  (Est. 1984).
                 </p>
                 <p className="font-sans text-xs md:text-sm text-linen/60 max-w-md leading-relaxed">
-                  Four decades of honest textile expertise. Made for tailors, designers, and home sewers.
+                  Buy continuous retail cuts from 0.5m with <strong className="text-linen/90 font-medium">15% off on 10m+ orders</strong>. Need <strong className="text-linen/90 font-medium">20m+ fresh fabric rolls or surplus lots</strong> at wholesale prices? Visit{" "}
+                  <a
+                    href="https://mithilaenterprises.co.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-linen/90 underline decoration-linen/30 underline-offset-4 hover:text-linen"
+                  >
+                    mithilaenterprises.co.in ↗
+                  </a>
+                  .
                 </p>
               </div>
             </div>
@@ -218,6 +245,16 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                   <li><Link href="/journal" className="hover:text-linen transition-colors">Editorial Journal</Link></li>
                   <li><Link href="/swatches" className="hover:text-linen transition-colors">Order Swatches</Link></li>
                   <li><Link href="/about" className="hover:text-linen transition-colors">Our Heritage</Link></li>
+                  <li>
+                    <a
+                      href="https://mithilaenterprises.co.in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-linen transition-colors text-linen/90"
+                    >
+                      Wholesale (20m+) ↗
+                    </a>
+                  </li>
                 </ul>
               </div>
 

@@ -53,8 +53,19 @@ export default function SwatchesPage() {
           </div>
           <div className="space-y-1">
             <span className="font-mono text-xs text-loam uppercase">Step 03</span>
-            <h4 className="font-serif text-xl text-umber">100% Investment Credit</h4>
-            <p className="font-sans text-xs text-umber/70">Order 2.0 meters or more of sampled fabric, and your sampling fee is automatically deducted.</p>
+            <h4 className="font-serif text-xl text-umber">100% Credit + Volume Deals</h4>
+            <p className="font-sans text-xs text-umber/70">
+              Order <strong>2m+</strong> for 100% swatch credit, <strong>10m+</strong> for <strong>15% OFF</strong> retail, or <strong>20m+</strong> fresh/surplus rolls at{" "}
+              <a
+                href="https://mithilaenterprises.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-loam underline hover:text-umber"
+              >
+                Mithila Enterprises ↗
+              </a>
+              .
+            </p>
           </div>
         </div>
 

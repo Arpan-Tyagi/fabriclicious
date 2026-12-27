@@ -15,7 +15,16 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="font-sans text-sm text-umber/70 leading-relaxed">
-            At Fabriclicious (a venture of Mithila Enterprises), we hold our clients&apos; bespoke commissions and pattern selections in strictest confidence.
+            At Fabriclicious (the online retail fabric store of{" "}
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-loam underline hover:text-umber"
+            >
+              Mithila Enterprises
+            </a>
+            ), we hold our customers&apos; retail orders and account information in strict confidence.
           </p>
         </header>
 

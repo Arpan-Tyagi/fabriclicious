@@ -451,6 +451,18 @@ export default async function JournalDetailPage({
               Explore Full Fabric Archive
             </Link>
           </div>
+          <p className="font-sans text-xs text-umber/70 pt-3 border-t border-hemp/60">
+            <strong>Retail Offer:</strong> Get <strong>15% OFF</strong> automatically on 10m+ combined orders on Fabriclicious. Need <strong>20m+ fresh fabric rolls or surplus lots</strong> at wholesale prices? Visit our parent company,{" "}
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-loam font-semibold underline underline-offset-2 hover:text-umber"
+            >
+              Mithila Enterprises ↗
+            </a>
+            .
+          </p>
         </div>
 
         {/* Related Masterclasses Section */}

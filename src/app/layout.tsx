@@ -90,14 +90,18 @@ const organizationSchema = {
       url: "https://www.fabriclicious.com",
       logo: "https://www.fabriclicious.com/images/logo-horizontal.svg",
       description:
-        "Online fabric store specializing in continuous, natural fabric cuts direct from heritage textile mills.",
+        "Online retail fabric store of Mithila Enterprises. Buy continuous natural fabric cuts from 0.5m to 19.9m with 15% off on 10m+ orders. For 20m+ fresh fabric rolls and surplus wholesale lots, visit mithilaenterprises.co.in.",
       parentOrganization: {
         "@type": "Organization",
         name: "Mithila Enterprises",
+        url: "https://mithilaenterprises.co.in",
+        description:
+          "Wholesale textile parent company offering fresh fabric rolls (20m+) and surplus fabric lots at wholesale prices.",
       },
       sameAs: [
         "https://instagram.com/fabriclicious",
         "https://www.linkedin.com/company/fabriclicious",
+        "https://mithilaenterprises.co.in",
       ],
     },
     {

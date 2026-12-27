@@ -29,7 +29,13 @@ export function FabricCutSelector({ product, variant }: { product: any, variant:
   const totalMetersAvailable = variant.total_meters_available || 0;
   const remainingMetersAvailable = Math.max(0, totalMetersAvailable - yardageInCart);
   const maxSelectable = Math.min(remainingMetersAvailable, 50.0);
-  const calculatedYardagePrice = Math.round((length * product.base_price_per_meter) * 100) / 100;
+  const baseYardagePrice = Math.round((length * product.base_price_per_meter) * 100) / 100;
+  const qualifiesForBulkDiscount = length >= 10;
+  const bulkSavings = qualifiesForBulkDiscount
+    ? Math.round(baseYardagePrice * 0.15 * 100) / 100
+    : 0;
+  const calculatedYardagePrice = Math.round((baseYardagePrice - bulkSavings) * 100) / 100;
+  const isWholesaleQuantity = length >= 20;
 
   const updateLength = (newLength: number) => {
     const clamped = Math.max(product.minimum_cut, Math.min(newLength, maxSelectable));
@@ -45,14 +51,14 @@ export function FabricCutSelector({ product, variant }: { product: any, variant:
       price: calculatedYardagePrice,
       quantity: 1,
     });
-    await addItem({
+      await addItem({
       id: crypto.randomUUID(),
       variantId: variant.id,
       title: product.title,
       colorName: variant.color_name,
       isSwatch: false,
       lengthMeters: length,
-      price: calculatedYardagePrice,
+      price: baseYardagePrice,
       image: variant.images?.[0] || "/placeholder-fabric.jpg"
     });
   };
@@ -87,9 +93,30 @@ export function FabricCutSelector({ product, variant }: { product: any, variant:
     <div className="space-y-8 bg-limestone p-8 rounded-[2rem] border border-hemp shadow-sm">
       <div>
         <h3 className="font-mono text-xs uppercase tracking-widest text-umber mb-1">Select Cut Length (Continuous Meters)</h3>
-        <p className="font-sans text-xs text-umber/60 mb-6">
-          Cut from single Bolt #SLK-042. Minimum order: 0.5m. Adjusts in 0.1m increments. Orders over 2.0m qualify for automatic swatch credit redemption.
+        <p className="font-sans text-xs text-umber/60 mb-4">
+          Retail continuous cuts from 0.5m in 0.1m steps. Orders over 2.0m credit 100% of your swatch fee automatically.
         </p>
+
+        {/* 3-Tier Retail & Wholesale Pricing Strip */}
+        <div className="grid grid-cols-3 gap-2 mb-6 text-center font-mono text-[10px] uppercase tracking-wider">
+          <div className={`p-2.5 rounded-xl border ${!qualifiesForBulkDiscount ? "border-umber bg-linen text-umber font-bold" : "border-hemp/60 bg-linen/50 text-umber/60"}`}>
+            <div>0.5 – 9.9m</div>
+            <div className="text-[9px] font-sans normal-case font-normal mt-0.5">Standard Retail</div>
+          </div>
+          <div className={`p-2.5 rounded-xl border ${qualifiesForBulkDiscount && !isWholesaleQuantity ? "border-laurel bg-laurel/15 text-umber font-bold" : "border-hemp/60 bg-linen/50 text-umber/70"}`}>
+            <div>10 – 19.9m</div>
+            <div className="text-[9px] font-sans normal-case font-semibold text-loam mt-0.5">15% OFF Auto</div>
+          </div>
+          <a
+            href="https://mithilaenterprises.co.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`p-2.5 rounded-xl border block transition-colors ${isWholesaleQuantity ? "border-loam bg-loam text-linen font-bold" : "border-hemp/60 bg-linen/50 text-umber/70 hover:border-loam"}`}
+          >
+            <div>20m+ ↗</div>
+            <div className="text-[9px] font-sans normal-case mt-0.5 opacity-90">Wholesale / Surplus</div>
+          </a>
+        </div>
         <div className="flex items-center gap-6">
           <CursorTarget mode="stepper" text="-">
             <button 
@@ -122,6 +149,30 @@ export function FabricCutSelector({ product, variant }: { product: any, variant:
             className="w-full accent-umber bg-hemp rounded-lg h-2 cursor-pointer"
           />
         </CursorTarget>
+        {qualifiesForBulkDiscount && (
+          <div className="mt-4 p-3 rounded-xl bg-laurel/15 border border-laurel/40 text-xs font-sans text-umber flex items-center justify-between">
+            <span><strong>15% Bulk Retail Savings</strong> applied on 10m+</span>
+            <span className="font-mono font-bold text-loam">-₹{bulkSavings.toFixed(2)}</span>
+          </div>
+        )}
+
+        {isWholesaleQuantity && (
+          <div className="mt-3 p-4 rounded-xl bg-umber text-linen text-xs font-sans space-y-1.5">
+            <p className="font-semibold">Ordering 20m or more?</p>
+            <p className="text-linen/80 leading-relaxed">
+              Get wholesale pricing on <strong>fresh factory rolls &amp; surplus fabric lots</strong> from our parent company, Mithila Enterprises.
+            </p>
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block font-mono text-[10px] uppercase tracking-widest underline underline-offset-4 text-mint hover:text-linen pt-1"
+            >
+              Visit Mithila Enterprises Wholesale ↗
+            </a>
+          </div>
+        )}
+
         <p className="font-sans text-xs text-umber/60 mt-4 italic">
           Need cutting advice? Bias cuts require 20–30% additional yardage for diagonal pattern alignment.
         </p>

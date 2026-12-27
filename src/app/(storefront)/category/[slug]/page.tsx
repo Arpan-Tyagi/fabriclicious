@@ -208,9 +208,20 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
             {currentEditorial.aeoAnswer}
           </p>
           <div className="pt-2 flex flex-wrap gap-6 text-xs font-mono text-umber/60">
-            <span>• CUT POLICY: From 0.5 unbroken meters</span>
-            <span>• DYE INTEGRITY: 100% Single Dye Lot</span>
-            <span>• SAMPLING: Swatch fee credited on yardage</span>
+            <span>• RETAIL CUTS: 0.5m–19.9m unbroken</span>
+            <span className="text-loam font-semibold">• 10M+ OFFER: 15% OFF automatically</span>
+            <span>• SAMPLING: Swatch fee credited on 2m+</span>
+            <span>
+              • 20M+ WHOLESALE:{" "}
+              <a
+                href="https://mithilaenterprises.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-umber"
+              >
+                Mithila Enterprises ↗
+              </a>
+            </span>
           </div>
         </div>
       </section>
@@ -258,18 +269,18 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         </div>
       </section>
 
-      {/* B2B Bulk Sourcing & Swatch Bridge Banner */}
+      {/* Mithila Enterprises Wholesale & Surplus Bridge Banner */}
       <section className="bg-loam text-linen py-16 px-6 md:px-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-4">
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-linen/60">
-              B2B Wholesale & Custom Bolt Runs
+            <span className="font-mono text-xs uppercase tracking-[0.24em] text-linen/70">
+              Wholesale 20m+ &amp; Surplus • Mithila Enterprises
             </span>
             <h3 className="font-serif text-3xl md:text-4xl text-linen">
-              Sourcing {formattedName} in Bulk for Boutique Collections?
+              Buying 20m+ or Surplus {formattedName} Rolls at Wholesale Prices?
             </h3>
-            <p className="font-sans text-sm md:text-base text-linen/80 leading-relaxed font-light">
-              We allocate full unbroken factory rolls (20 to 100+ meters) for fashion houses, sewing studios, and independent apparel labels. Benefit from tiered volume pricing, single dye-lot guarantees, and GST-compliant commercial invoicing.
+            <p className="font-sans text-sm md:text-base text-linen/85 leading-relaxed font-light">
+              Fabriclicious is the retail arm of <strong>Mithila Enterprises</strong> (Est. 1984) for cuts up to 19.9m (with <strong>15% OFF on 10m+</strong>). For <strong>20m+ fresh factory rolls and discounted surplus fabric lots</strong>, visit our parent wholesale website for the best deal.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-start md:justify-end">
@@ -277,14 +288,16 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               href="/swatches"
               className="inline-flex items-center justify-center bg-linen text-umber px-8 py-4 rounded-full font-mono text-xs uppercase tracking-widest hover:bg-limestone transition-colors text-center"
             >
-              Order Swatch Specimen Tray
+              Order Sample Swatches
             </Link>
-            <Link
-              href="/about"
-              className="inline-flex items-center justify-center border border-linen/40 text-linen px-8 py-4 rounded-full font-mono text-xs uppercase tracking-widest hover:border-linen transition-colors text-center"
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center border border-linen/50 text-linen px-8 py-4 rounded-full font-mono text-xs uppercase tracking-widest hover:border-linen hover:bg-linen/10 transition-colors text-center"
             >
-              Inquire for Wholesale Bolts
-            </Link>
+              Visit Mithila Enterprises Wholesale ↗
+            </a>
           </div>
         </div>
       </section>

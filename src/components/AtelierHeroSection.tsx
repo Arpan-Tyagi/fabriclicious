@@ -111,12 +111,21 @@ export const AtelierHeroSection: React.FC = () => {
                     <span className="font-mono text-[8.5px] uppercase tracking-[0.24em] text-loam">
                       Cutting Standard
                     </span>
-                    <span className="font-mono text-[8.5px] uppercase tracking-[0.2em] text-linen/50">
-                      Standard 0.5m &ndash; 25m+
+                    <span className="font-mono text-[8.5px] uppercase tracking-[0.2em] text-linen/60">
+                      Retail 0.5m–19.9m • 15% Off 10m+
                     </span>
                   </div>
                   <p className="font-sans text-xs leading-relaxed text-linen/80 font-light">
-                    Every order is hand-inspected under balanced daylight lamps, relaxed for 24 hours on hardwood cutting tables, and sliced along the true grainline to preserve pattern stability.
+                    Online retail fabric store of <strong className="text-linen font-medium">Mithila Enterprises</strong>. Order continuous cuts from 0.5m with <strong className="text-linen font-medium">15% off on 10m+</strong>. Need 20m+ fresh or surplus wholesale rolls? Visit{" "}
+                    <a
+                      href="https://mithilaenterprises.co.in"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 text-linen hover:text-mint"
+                    >
+                      mithilaenterprises.co.in ↗
+                    </a>
+                    .
                   </p>
                 </div>
 

@@ -15,7 +15,16 @@ export default function ReturnsPage() {
             Return &amp; Replacement Policy
           </h1>
           <p className="font-sans text-sm text-umber/70 leading-relaxed">
-            Because natural textiles are custom cut to the exact centimeter per bespoke order, standard returns differ from off-the-rack garments. We hold our textiles to rigorous artisanal inspection standards.
+            Because retail textiles on Fabriclicious (0.5m–19.9m, 15% off on 10m+) are custom cut to the exact centimeter per order, standard returns differ from off-the-rack garments. For 20m+ wholesale fresh or surplus roll returns, please refer to{" "}
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-loam underline hover:text-umber"
+            >
+              Mithila Enterprises ↗
+            </a>
+            .
           </p>
         </header>
 

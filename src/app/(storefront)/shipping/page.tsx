@@ -15,7 +15,16 @@ export default function ShippingPage() {
             Shipping &amp; Secure Freight
           </h1>
           <p className="font-sans text-sm text-umber/70 leading-relaxed">
-            Every continuous cut from Fabriclicious is wrapped in breathable acid-free glassine paper, secured on rolling tubes for delicate silks and wools, and protected in moisture-resistant exterior casing.
+            Every retail continuous cut (0.5m–19.9m, with 15% off on 10m+) from Fabriclicious is wrapped in breathable acid-free glassine paper, secured on rolling tubes for delicate silks and wools, and protected in moisture-resistant exterior casing. For <strong>20m+ fresh rolls and surplus wholesale dispatches</strong>, visit{" "}
+            <a
+              href="https://mithilaenterprises.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-loam underline hover:text-umber"
+            >
+              Mithila Enterprises ↗
+            </a>
+            .
           </p>
         </header>
 

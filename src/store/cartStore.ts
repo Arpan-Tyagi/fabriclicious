@@ -21,6 +21,8 @@ interface CartState {
   removeItem: (id: string) => void;
   applyDiscount: (amount: number) => void;
   getSwatchCount: () => number;
+  getTotalMeters: () => number;
+  getBulkDiscountAmount: () => number;
   getSubtotal: () => number;
   openCart: () => void;
   closeCart: () => void;
@@ -60,11 +62,31 @@ export const useCartStore = create<CartState>()(
       applyDiscount: (amount) => set({ discountAmount: amount }),
       
       getSwatchCount: () => get().items.filter(i => i.isSwatch).length,
+
+      getTotalMeters: () => {
+        const total = get().items
+          .filter(i => !i.isSwatch)
+          .reduce((acc, item) => acc + (item.lengthMeters || 0), 0);
+        return Math.round(total * 10) / 10;
+      },
+
+      getBulkDiscountAmount: () => {
+        const state = get();
+        const totalMeters = state.items
+          .filter(i => !i.isSwatch)
+          .reduce((acc, item) => acc + (item.lengthMeters || 0), 0);
+        if (totalMeters < 10) return 0;
+        const fabricSubtotal = state.items
+          .filter(i => !i.isSwatch)
+          .reduce((acc, item) => acc + item.price, 0);
+        return Math.round(fabricSubtotal * 0.15 * 100) / 100;
+      },
       
       getSubtotal: () => {
         const state = get();
         const base = state.items.reduce((acc, item) => acc + item.price, 0);
-        return Math.max(0, base - state.discountAmount);
+        const bulkDiscount = state.getBulkDiscountAmount();
+        return Math.max(0, base - bulkDiscount - state.discountAmount);
       },
 
       openCart: () => set({ isCartOpen: true }),

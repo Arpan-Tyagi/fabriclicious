@@ -17,8 +17,8 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
   linen: {
     slug: "linen",
     title: "Linen.",
-    metaTitle: "Buy Pure Linen Fabric Online by the Meter | Wholesale & Retail | Fabriclicious",
-    metaDescription: "Buy 100% pure Normandy flax linen fabric online by the meter. Continuous fractional cuts from 0.5m & wholesale rolls. Single-dye lot integrity with 100% credited swatches.",
+    metaTitle: "Buy Pure Linen Fabric Online by the Meter | 15% Off 10m+ | Fabriclicious",
+    metaDescription: "Buy 100% pure Normandy flax linen fabric online by the meter (0.5m–19.9m). Get 15% off on 10m+ orders. For 20m+ fresh & surplus wholesale rolls, visit Mithila Enterprises.",
     targetKeyword: "buy linen fabric online by the meter",
     gsmRange: "160–240 GSM",
     description: "Linen is made from natural flax plants and is the best fabric for warm weather. It is super breathable, stays cool against your skin, and naturally lets air pass through to keep you comfortable all day.",
