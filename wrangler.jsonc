@@ -8,6 +8,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "routes": [
+    { "pattern": "fabriclicious.com", "custom_domain": true },
+    { "pattern": "www.fabriclicious.com", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true,
     "traces": {
