@@ -15,13 +15,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = FABRIC_JOURNAL_ARTICLES[slug];
 
-  const title = article ? article.title : slug.replace(/-/g, " ");
-  const description = article
+  let title = article ? article.title : slug.replace(/-/g, " ");
+  let description = article
     ? article.excerpt
-    : "Sewing masterclasses, fabric guides, and tailoring tips by Fabriclicious.";
+    : "Sewing guides, fabric charts, and buying tips by Fabriclicious.";
+
+  if (!article) {
+    const supabase = await createClient();
+    const { data: dbBlog } = await supabase
+      .from("blog_posts")
+      .select("title, excerpt")
+      .eq("slug", slug)
+      .single();
+
+    if (dbBlog) {
+      title = dbBlog.title || title;
+      description = dbBlog.excerpt || description;
+    }
+  }
 
   return {
-    title: `${title} | Fabriclicious Editorial Masterclass`,
+    title: `${title} | Fabriclicious`,
     description,
     alternates: {
       canonical: `/journal/${slug}`,
@@ -131,17 +145,22 @@ export default async function JournalDetailPage({
   const otherArticles = allArticles.filter((a) => a.category !== category);
   const relatedArticles = [...sameCategory, ...otherArticles].slice(0, 3);
 
+  const publishTimestamp =
+    publishSlot === "Evening"
+      ? `${publishDate}T18:00:00+05:30`
+      : `${publishDate}T08:00:00+05:30`;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: title,
     description: excerpt,
     url: `https://www.fabriclicious.com/journal/${slug}`,
-    datePublished: `${publishDate}T08:00:00Z`,
-    dateModified: `${publishDate}T08:00:00Z`,
+    datePublished: publishTimestamp,
+    dateModified: publishTimestamp,
     author: {
       "@type": "Organization",
-      name: "Fabriclicious Master Archivists",
+      name: "Fabriclicious Editorial Team",
       url: "https://www.fabriclicious.com",
     },
     publisher: {

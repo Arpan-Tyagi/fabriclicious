@@ -4,15 +4,15 @@ export const BATCH_1_ARTICLES: Record<string, JournalArticle> = {
   // ================= DAY 1 (MONDAY, NOV 17, 2026 - MORNING) =================
   "anatomy-of-drape-silk-satin": {
     slug: "anatomy-of-drape-silk-satin",
-    title: "How to Work with Silk Satin Fabric: Cutting, Needles, and Sewing Clean Seams",
+    title: "How to Cut & Sew Silk Satin Without Slipping (Complete Guide)",
     category: "Textile Physics",
     readTime: "9 min read",
     publishDay: "Monday",
     publishSlot: "Morning",
     publishDate: "2026-11-17",
-    targetKeyword: "mulberry silk satin drape physics",
+    targetKeyword: "how to cut silk satin without slipping",
     pastel: "bg-pastel-rose/40",
-    excerpt: "Learn how to cut and sew pure Mulberry silk satin without slipping, pulling threads, or puckering seams.",
+    excerpt: "Stop silk satin from sliding, snagging, or puckering. Exact needle sizes, cutting tools, and seam tips for pure Mulberry silk satin.",
     content: `
 Silk satin is one of the most beautiful fabrics you can touch. When made from pure Mulberry silk, it feels cool, smooth, and flows like liquid water around the body. People love wearing silk satin for wedding dresses, evening gowns, luxury blouses, and soft pillowcases.
 
@@ -115,15 +115,15 @@ Ready to choose your fabric? Order 10x10 cm hand samples through the [Fabriclici
   // ================= DAY 1 (MONDAY, NOV 17, 2026 - EVENING) =================
   "mastering-true-bias": {
     slug: "mastering-true-bias",
-    title: "Mastering the True Bias: How to Cut and Sew Silk Charmeuse on the Bias",
+    title: "How to Cut Fabric on the Bias: Step-by-Step Guide for Silk & Dresses",
     category: "Craftsmanship",
     readTime: "9 min read",
     publishDay: "Monday",
     publishSlot: "Evening",
     publishDate: "2026-11-17",
-    targetKeyword: "cutting silk charmeuse true bias",
+    targetKeyword: "how to cut fabric on the bias",
     pastel: "bg-pastel-sky/40",
-    excerpt: "Learn how cutting fabric at a 45-degree angle turns non-stretch silk into a flowing dress that molds to your body.",
+    excerpt: "Step-by-step guide to cutting silk charmeuse and satin at a 45-degree bias angle — including extra meterage formulas and wavy-seam fixes.",
     content: `
 Have you ever looked at a 1930s Hollywood evening gown or a modern slip dress and wondered why it flows so effortlessly around the body? The dress seems to stretch and move with every step, yet the fabric has zero elastane or plastic spandex in it.
 
@@ -329,15 +329,15 @@ Experience the texture and colors of real Normandy flax for yourself. Order samp
   // ================= DAY 2 (TUESDAY, NOV 18, 2026 - EVENING) =================
   "fabric-gsm-weight-selection-guide": {
     slug: "fabric-gsm-weight-selection-guide",
-    title: "Fabric GSM Guide: How to Choose the Right Fabric Weight for Any Project",
+    title: "Fabric GSM Chart & Weight Guide (80–500 GSM): Simple Explanation",
     category: "Buying Guides",
     readTime: "10 min read",
     publishDay: "Tuesday",
     publishSlot: "Evening",
     publishDate: "2026-11-18",
-    targetKeyword: "fabric gsm guide for apparel",
+    targetKeyword: "fabric gsm chart weight guide",
     pastel: "bg-pastel-sky/40",
-    excerpt: "Everything you need to know about fabric GSM weights, from sheer silks to heavy woolens, explained in simple words.",
+    excerpt: "Plain-language fabric GSM chart for shirts, kurtas, trousers, dresses, and coats. Know exactly what weight to buy before you order online.",
     content: `
 When you shop for fabric in a physical store, you can reach out your hand, touch the cloth, pick it up, and instantly feel how heavy or light it is. You immediately know: *"This is thin enough for a summer shirt,"* or *"This is heavy enough for a winter jacket."*
 

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { X, Trash2 } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
+import { trackBeginCheckout } from "@/lib/analytics";
 
 export function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { items, removeItem, getSubtotal, getSwatchCount } = useCartStore();
@@ -62,7 +63,7 @@ export function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                         </p>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-sm">${item.price.toFixed(2)}</span>
+                        <span className="font-mono text-sm">₹{item.price.toFixed(2)}</span>
                         <button 
                           onClick={() => removeItem(item.id)}
                           className="text-umber/40 hover:text-loam transition-colors"
@@ -102,7 +103,7 @@ export function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                   </div>
                   <div className="flex justify-between text-lg pt-4 border-t border-hemp font-medium">
                     <span>Subtotal</span>
-                    <span>${getSubtotal().toFixed(2)}</span>
+                    <span>₹{getSubtotal().toFixed(2)}</span>
                   </div>
                 </div>
 
@@ -118,7 +119,24 @@ export function CartDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                   </p>
                 </div>
 
-                <Link href="/checkout" onClick={onClose} className="luxury-button w-full block text-center">
+                <Link
+                  href="/checkout"
+                  onClick={() => {
+                    trackBeginCheckout(
+                      items.map((item) => ({
+                        item_id: item.variantId,
+                        item_name: item.title,
+                        item_variant: item.colorName,
+                        item_category: item.isSwatch ? "Swatch" : "Continuous Cut",
+                        price: item.price,
+                        quantity: 1,
+                      })),
+                      getSubtotal()
+                    );
+                    onClose();
+                  }}
+                  className="luxury-button w-full block text-center"
+                >
                   Proceed to Checkout
                 </Link>
               </div>

@@ -19,6 +19,35 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/category/pure-linen",
+        destination: "/category/linen",
+        permanent: true,
+      },
+      {
+        source: "/category/pure-cotton",
+        destination: "/category/cotton",
+        permanent: true,
+      },
+      {
+        source: "/category/pure-silk",
+        destination: "/category/viscose",
+        permanent: true,
+      },
+      {
+        source: "/category/silk",
+        destination: "/category/viscose",
+        permanent: true,
+      },
+      {
+        source: "/category/wool-suiting",
+        destination: "/category/wool",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

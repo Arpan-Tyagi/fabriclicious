@@ -1,15 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCartStore } from "@/store/cartStore";
 import { MagneticButton } from "@/components/MagneticButton";
 import { CursorTarget } from "@/components/CursorTarget";
+import { trackAddToCart, trackViewItem } from "@/lib/analytics";
 
 export function FabricCutSelector({ product, variant }: { product: any, variant: any }) {
   const [length, setLength] = useState(product.minimum_cut);
   const addItem = useCartStore(state => state.addItem);
   const items = useCartStore(state => state.items);
   const isSwatchDrawerFull = useCartStore(state => state.isSwatchDrawerFull);
+
+  useEffect(() => {
+    trackViewItem({
+      item_id: variant?.id || product.id,
+      item_name: product.title,
+      item_variant: variant?.color_name,
+      price: Number(product.base_price_per_meter || 0),
+      quantity: 1,
+    });
+  }, [product.id, product.title, product.base_price_per_meter, variant?.id, variant?.color_name]);
 
   const yardageInCart = items
     .filter(item => item.variantId === variant.id && !item.isSwatch)
@@ -26,6 +37,14 @@ export function FabricCutSelector({ product, variant }: { product: any, variant:
   };
 
   const handleAddYardage = async () => {
+    trackAddToCart({
+      item_id: variant.id,
+      item_name: product.title,
+      item_variant: variant.color_name,
+      item_category: "Continuous Cut",
+      price: calculatedYardagePrice,
+      quantity: 1,
+    });
     await addItem({
       id: crypto.randomUUID(),
       variantId: variant.id,
@@ -40,6 +59,15 @@ export function FabricCutSelector({ product, variant }: { product: any, variant:
 
   const handleAddSwatch = async () => {
     if (isSwatchDrawerFull) return;
+
+    trackAddToCart({
+      item_id: `${variant.id}-swatch`,
+      item_name: `${product.title} Swatch`,
+      item_variant: variant.color_name,
+      item_category: "Swatch",
+      price: Number(product.swatch_price || 4),
+      quantity: 1,
+    });
     
     await addItem({
       id: crypto.randomUUID(),

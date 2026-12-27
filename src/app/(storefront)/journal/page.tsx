@@ -28,23 +28,34 @@ export default async function StorefrontJournalPage({ searchParams }: JournalPag
     .eq("is_published", true)
     .order("created_at", { ascending: false });
 
-  // Fallback to our masterclasses, sorted in reverse chronological order with slot tie-breaking
-  const rawArticles: JournalArticle[] =
-    dbBlogs && dbBlogs.length > 0
-      ? dbBlogs.map((b) => ({
-          slug: b.slug,
-          title: b.title,
-          category: "Fabric Guide",
-          readTime: "7 min read",
-          excerpt: b.excerpt,
-          publishDay: "Archived",
-          publishSlot: "Morning" as const,
-          publishDate: b.created_at ? b.created_at.split("T")[0] : "2026-11-24",
-          targetKeyword: "bespoke fabric tailoring",
-          pastel: "bg-pastel-sky/40",
-          content: b.content_markdown,
-        }))
-      : Object.values(FABRIC_JOURNAL_ARTICLES);
+  // Merge Supabase published posts with static journal articles by slug (never drop static articles)
+  const mergedMap = new Map<string, JournalArticle>();
+  Object.values(FABRIC_JOURNAL_ARTICLES).forEach((article) => {
+    mergedMap.set(article.slug, article);
+  });
+
+  if (dbBlogs && dbBlogs.length > 0) {
+    dbBlogs.forEach((b) => {
+      const existing = mergedMap.get(b.slug);
+      mergedMap.set(b.slug, {
+        slug: b.slug,
+        title: b.title || existing?.title || "",
+        category: existing?.category || "Fabric Guide",
+        readTime: existing?.readTime || "7 min read",
+        excerpt: b.excerpt || existing?.excerpt || "",
+        publishDay: existing?.publishDay || "Published",
+        publishSlot: existing?.publishSlot || ("Morning" as const),
+        publishDate: b.created_at
+          ? b.created_at.split("T")[0]
+          : existing?.publishDate || "2026-12-27",
+        targetKeyword: existing?.targetKeyword || "natural fabric online India",
+        pastel: existing?.pastel || "bg-pastel-sky/40",
+        content: b.content_markdown || existing?.content || "",
+      });
+    });
+  }
+
+  const rawArticles: JournalArticle[] = Array.from(mergedMap.values());
 
   const sortedArticles = [...rawArticles].sort((a, b) => {
     const dateComp = b.publishDate.localeCompare(a.publishDate);
@@ -111,7 +122,7 @@ export default async function StorefrontJournalPage({ searchParams }: JournalPag
               >
                 <div className="space-y-2">
                   <span className="font-serif italic text-3xl text-umber/80">
-                    &ldquo;Haute Couture begins at the loom.&rdquo;
+                    &ldquo;Great garments start with great fabric.&rdquo;
                   </span>
                   <p className="font-mono text-[10px] uppercase text-umber/50 tracking-widest">
                     {featured.category} {"//"} Sewing Guide

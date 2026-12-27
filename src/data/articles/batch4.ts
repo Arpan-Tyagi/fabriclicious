@@ -220,15 +220,15 @@ Start curating your permanent wardrobe today. Order 10x10 cm hand swatches throu
   // ================= DAY 8 (TODAY: TUESDAY, NOV 24, 2026 - MORNING) =================
   'buy-linen-fabric-online-meter-guide': {
     slug: 'buy-linen-fabric-online-meter-guide',
-    title: 'How to Buy Linen Fabric Online by the Meter: A Simple Beginner\'s Guide',
+    title: 'Linen Fabric Buying Guide: GSM, Meterage & Quality Checklist (India)',
     category: 'Buying Guides',
     readTime: '9 min read',
     publishDay: 'Tuesday',
     publishSlot: 'Morning',
     publishDate: '2026-11-24',
-    targetKeyword: 'buy linen fabric online by the meter',
+    targetKeyword: 'linen fabric buying guide gsm meterage India',
     pastel: 'bg-pastel-sage/40',
-    excerpt: 'Everything you need to know to buy 100% pure linen fabric online by the meter with zero mistakes, explained simply.',
+    excerpt: '5-step linen buying checklist covering European flax, GSM weights for Indian summers, shrinkage estimates, and exact meterage tips.',
     content: `
 Buying fabric online by the meter is one of the best conveniences of modern life. You no longer have to spend hours driving to crowded wholesale fabric markets, searching through dusty bolts, or getting stuck with high minimum order requirements. With a few clicks on your phone or computer, you can order the world's finest cloth delivered straight to your door.
 

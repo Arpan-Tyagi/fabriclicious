@@ -27,22 +27,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.fabriclicious.com"),
   title: {
-    default: "Fabriclicious | Haute Couture & Bespoke Natural Textiles",
+    default: "Fabriclicious | Premium Natural Fabrics Online by the Meter",
     template: "%s | Fabriclicious",
   },
   description:
-    "Online natural fabric store offering continuous cuts from 0.5 meters. Quality linen, cotton, silk, and wool direct from heritage textile mills.",
-  keywords: [
-    "luxury fabrics",
-    "couture textiles",
-    "fractional cuts",
-    "French Normandy Linen",
-    "Como Silk",
-    "Yorkshire Wool",
-    "bespoke tailoring fabrics",
-    "natural fiber cloth",
-    "fabric swatches",
-  ],
+    "Online natural fabric store offering continuous cuts from 0.5 meters. Quality linen, cotton, silk, viscose, and wool direct from heritage textile mills.",
   authors: [{ name: "Fabriclicious" }],
   creator: "Fabriclicious",
   publisher: "Mithila Enterprises",
@@ -51,12 +40,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: "https://www.fabriclicious.com",
     siteName: "Fabriclicious",
-    title: "Fabriclicious | Haute Couture & Bespoke Natural Textiles",
+    title: "Fabriclicious | Premium Natural Fabrics Online by the Meter",
     description:
-      "Ultra-luxury fabric house specializing in fractional continuous cuts from 0.5 meters. Direct mill provenance and single-dye lot integrity.",
+      "Online natural fabric store offering continuous cuts from 0.5 meters. Single-dye lot integrity and credited fabric swatches.",
     images: [
       {
         url: "/images/logo-horizontal.svg",
@@ -68,9 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fabriclicious | Haute Couture & Bespoke Natural Textiles",
+    title: "Fabriclicious | Premium Natural Fabrics Online by the Meter",
     description:
-      "Ultra-luxury fabric house specializing in fractional continuous cuts from 0.5 meters.",
+      "Online natural fabric store offering continuous cuts from 0.5 meters.",
     images: ["/images/logo-horizontal.svg"],
   },
   robots: {
@@ -136,15 +125,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable} ${jetbrains.variable}`}>
       <head>
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-KGPQG4NZ"
-          strategy="afterInteractive"
-        />
         <Script id="gtm-init" strategy="afterInteractive">
           {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-KGPQG4NZ');
           `}
         </Script>
         <script

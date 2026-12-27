@@ -67,8 +67,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Clean canonical category routes (e.g. /category/linen)
-  const categorySlugs = Object.keys(CATEGORY_EDITORIAL_DATA);
+  // Clean canonical category routes only (exclude aliases redirected in next.config.ts)
+  const categorySlugs = Object.keys(CATEGORY_EDITORIAL_DATA).filter(
+    (cat) => CATEGORY_EDITORIAL_DATA[cat].slug === cat
+  );
   const categoryRoutes: MetadataRoute.Sitemap = categorySlugs.map((cat) => ({
     url: `${baseUrl}/category/${cat}`,
     lastModified: new Date(),

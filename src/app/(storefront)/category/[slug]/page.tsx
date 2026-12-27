@@ -231,7 +231,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               href="/swatches"
               className="font-mono text-xs uppercase tracking-widest text-loam underline hover:text-umber transition-colors"
             >
-              Order Sample Swatch Tray ($4.00) &rarr;
+              Order Sample Swatch Tray (₹4.00) &rarr;
             </Link>
           </div>
 

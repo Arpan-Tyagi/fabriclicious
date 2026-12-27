@@ -44,7 +44,7 @@ export default function SwatchesPage() {
           <div className="space-y-1">
             <span className="font-mono text-xs text-loam uppercase">Step 01</span>
             <h4 className="font-serif text-xl text-umber">Curate Your Swatch Tray</h4>
-            <p className="font-sans text-xs text-umber/70">Select up to five 10&times;10 cm specimen swatches for a flat nominal fee of $4.00 each.</p>
+            <p className="font-sans text-xs text-umber/70">Select up to five 10&times;10 cm specimen swatches for a flat nominal fee of ₹4.00 each.</p>
           </div>
           <div className="space-y-1">
             <span className="font-mono text-xs text-loam uppercase">Step 02</span>
@@ -62,11 +62,11 @@ export default function SwatchesPage() {
         <div className="bg-loam text-linen rounded-3xl p-8 md:p-12 max-w-4xl mx-auto shadow-2xl relative overflow-hidden text-left">
           <div className="absolute inset-0 bg-[url('/noise.png')] opacity-10 mix-blend-overlay"></div>
           <div className="relative z-10 space-y-4">
-            <h3 className="font-serif text-2xl md:text-3xl text-center md:text-left">The Fabriclicious Swatch Sample Box ($20.00)</h3>
+            <h3 className="font-serif text-2xl md:text-3xl text-center md:text-left">The Fabriclicious Swatch Sample Box (₹20.00)</h3>
             <ul className="space-y-3 font-sans text-sm md:text-base text-linen/90 max-w-2xl mt-4 list-disc list-inside">
               <li>Five generous 10&times;10 cm swatches cut along the grainline.</li>
               <li>Specimen Cards detailing GSM, weave type, needle pairing, and shrinkage rates.</li>
-              <li>A unique, personalized $20.00 credit code automatically applied to your next continuous fabric purchase over 2.0 meters.</li>
+              <li>A unique, personalized ₹20.00 credit code automatically applied to your next continuous fabric purchase over 2.0 meters.</li>
             </ul>
           </div>
         </div>

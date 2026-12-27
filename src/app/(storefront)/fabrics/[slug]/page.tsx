@@ -7,22 +7,45 @@ export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const formattedTitle = slug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
+  const supabase = await createClient();
+  const { data: product } = await supabase
+    .from("products")
+    .select("title, description, gsm, weave, variants:product_variants (images)")
+    .eq("slug", slug)
+    .single();
+
+  const formattedTitle =
+    product?.title ||
+    slug
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+
+  const specSummary =
+    product?.gsm || product?.weave
+      ? ` (${[product.gsm ? `${product.gsm} GSM` : null, product.weave || null].filter(Boolean).join(", ")})`
+      : "";
+
+  const description =
+    product?.description?.slice(0, 155) ||
+    `Buy ${formattedTitle}${specSummary} online by the meter in India. Continuous cuts from 0.5m, single dye-lot matching, and credited swatch sampling.`;
+
+  const rawImage = product?.variants?.[0]?.images?.[0] || "/placeholder-fabric.jpg";
+  const ogImage = rawImage.startsWith("http")
+    ? rawImage
+    : `https://www.fabriclicious.com${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
 
   return {
-    title: `${formattedTitle} | Bespoke Continuous Textiles`,
-    description: `Bespoke continuous natural textile in ${formattedTitle}. Precision cut from 0.5m with 100% credited swatch sampling. Direct mill provenance and single-dye lot integrity.`,
+    title: `Buy ${formattedTitle} Online by the Meter`,
+    description,
     alternates: {
       canonical: `/fabrics/${slug}`,
     },
     openGraph: {
-      title: `${formattedTitle} | Fabriclicious`,
-      description: `Bespoke natural textile cut continuously from 0.5m. Swatch fee 100% credited on continuous yardage.`,
+      title: `Buy ${formattedTitle} Online by the Meter | Fabriclicious`,
+      description,
       url: `https://www.fabriclicious.com/fabrics/${slug}`,
-      images: ["/placeholder-fabric.jpg"],
+      images: [ogImage],
     },
   };
 }
@@ -49,14 +72,17 @@ export default async function ProductDetailPage({
   }
 
   const defaultImage = product.variants?.[0]?.images?.[0] || "/placeholder-fabric.jpg";
-  const pricePerMeter = product.variants?.[0]?.price_per_meter || 48.0;
+  const absoluteImageUrl = defaultImage.startsWith("http")
+    ? defaultImage
+    : `https://www.fabriclicious.com${defaultImage.startsWith("/") ? "" : "/"}${defaultImage}`;
+  const pricePerMeter = product.base_price_per_meter || product.variants?.[0]?.price_per_meter || 0;
 
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title || "Premium Continuous Fabric",
-    description: product.description || "Continuous luxury textile cut from 0.5 meters.",
-    image: `https://www.fabriclicious.com${defaultImage}`,
+    description: product.description || "Continuous natural fabric cut from 0.5 meters.",
+    image: absoluteImageUrl,
     brand: {
       "@type": "Brand",
       name: "Fabriclicious",
@@ -65,14 +91,14 @@ export default async function ProductDetailPage({
     offers: {
       "@type": "Offer",
       url: `https://www.fabriclicious.com/fabrics/${slug}`,
-      priceCurrency: "USD",
+      priceCurrency: "INR",
       price: pricePerMeter,
       priceValidUntil: "2027-12-31",
       itemCondition: "https://schema.org/NewCondition",
       availability: "https://schema.org/InStock",
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
-        applicableCountry: "US",
+        applicableCountry: "IN",
         returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
         merchantReturnDays: 14,
         returnMethod: "https://schema.org/ReturnByMail",

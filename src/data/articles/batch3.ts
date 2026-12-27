@@ -291,15 +291,15 @@ Order sample swatches of certified Italian silk in the [Fabriclicious Swatch Stu
   // ================= DAY 6 (SATURDAY, NOV 22, 2026 - EVENING) =================
   "architectural-velvet-pile-direction": {
     slug: "architectural-velvet-pile-direction",
-    title: "How to Sew Velvet Fabric: Understanding Pile Direction and Preventing Crush",
+    title: "How to Lay, Cut & Sew Velvet Fabric (Nap Up vs Nap Down Guide)",
     category: "Craftsmanship",
     readTime: "9 min read",
     publishDay: "Saturday",
     publishSlot: "Evening",
     publishDate: "2026-11-22",
-    targetKeyword: "cotton velvet pile direction nap layout",
+    targetKeyword: "how to lay velvet fabric nap direction",
     pastel: "bg-pastel-sky/40",
-    excerpt: "Learn how to choose velvet pile direction (nap up vs nap down), cut without shifting, and press without crushing the soft fibers.",
+    excerpt: "Choose the right velvet nap direction, lay out pattern pieces with zero color shift, pin without shifting, and press without crushing the pile.",
     content: `
 Velvet is one of the most regal and opulent fabrics in the world. When you wear a pure cotton or silk velvet jacket, evening gown, or sherwani, the fabric absorbs light deeply, producing rich, glowing colors that look expensive and celebratory.
 

@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { CatalogClient } from "@/components/CatalogClient";
 import { CategoryEditorial } from "@/components/CategoryEditorial";
 import { CATEGORY_EDITORIAL_DATA } from "@/data/categoryEditorial";
+
+export const metadata: Metadata = {
+  title: "Buy Natural Fabrics Online by the Meter | Linen, Cotton, Silk & Wool",
+  description:
+    "Shop linen, cotton, viscose, silk, wool, tweed, velvet, corduroy, flannel, suede, and fleece fabrics online by the meter. Cut continuously from 0.5m with credited swatches.",
+  alternates: {
+    canonical: "/fabrics",
+  },
+};
 
 export const revalidate = 300;
 
