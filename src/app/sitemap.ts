@@ -4,7 +4,7 @@ import { CATEGORY_EDITORIAL_DATA } from "@/data/categoryEditorial";
 import { createClient } from "@supabase/supabase-js";
 import { env } from "@/env";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.fabriclicious.com";

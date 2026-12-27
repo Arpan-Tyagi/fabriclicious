@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { FABRIC_JOURNAL_ARTICLES } from "@/data/journalArticles";
 
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return Object.keys(FABRIC_JOURNAL_ARTICLES).map((slug) => ({
@@ -114,15 +114,18 @@ export default async function JournalDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const supabase = await createClient();
-
-  const { data: dbBlog } = await supabase
-    .from("blog_posts")
-    .select("*")
-    .eq("slug", slug)
-    .single();
-
   const article = FABRIC_JOURNAL_ARTICLES[slug];
+
+  let dbBlog: { title?: string; excerpt?: string; content_markdown?: string; created_at?: string } | null = null;
+  if (!article) {
+    const supabase = await createClient();
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("slug", slug)
+      .single();
+    dbBlog = data;
+  }
 
   if (!dbBlog && !article) {
     notFound();

@@ -5,7 +5,7 @@ import { CategoryEditorial } from "@/components/CategoryEditorial";
 import { CatalogClient } from "@/components/CatalogClient";
 import { CATEGORY_EDITORIAL_DATA } from "@/data/categoryEditorial";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export async function generateStaticParams() {
   return Object.keys(CATEGORY_EDITORIAL_DATA).map((slug) => ({
