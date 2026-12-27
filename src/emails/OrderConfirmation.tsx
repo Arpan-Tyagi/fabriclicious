@@ -48,11 +48,11 @@ export const OrderConfirmationEmail = ({
                         <tr>
                           <td style={{ borderBottom: `1px solid ${border}`, fontSize: "14px", fontFamily: "sans-serif" }}>Normandy Dry-Retted Flax</td>
                           <td align="right" style={{ borderBottom: `1px solid ${border}`, fontSize: "14px", fontFamily: "monospace" }}>3.5m</td>
-                          <td align="right" style={{ borderBottom: `1px solid ${border}`, fontSize: "14px", fontFamily: "monospace" }}>$115.50</td>
+                          <td align="right" style={{ borderBottom: `1px solid ${border}`, fontSize: "14px", fontFamily: "monospace" }}>₹115.50</td>
                         </tr>
                         <tr>
                           <td colSpan={2} align="right" style={{ paddingTop: "16px", fontSize: "12px", fontFamily: "monospace", textTransform: "uppercase", letterSpacing: "1px", color: accent }}>Subtotal</td>
-                          <td align="right" style={{ paddingTop: "16px", fontSize: "14px", fontFamily: "monospace", fontWeight: "bold" }}>$115.50</td>
+                          <td align="right" style={{ paddingTop: "16px", fontSize: "14px", fontFamily: "monospace", fontWeight: "bold" }}>₹115.50</td>
                         </tr>
                       </tbody>
                     </table>

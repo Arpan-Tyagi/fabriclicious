@@ -181,7 +181,7 @@ export default function Home() {
           <h2 className="font-serif text-3xl md:text-5xl tracking-tight mb-8">Never Guess a Drape. Inspect the Fiber First.</h2>
           <div className="bg-loam/20 p-6 rounded-xl border border-linen/20 mb-12">
             <p className="font-sans text-sm md:text-base leading-relaxed text-linen/90">
-              To eliminate the uncertainty of purchasing high-end fabrics online, Fabriclicious provides 10&times;10 cm specimen swatches for a nominal fee of $4.00. When you place a subsequent order of 2.0 meters or more of any sampled fabric, your sampling investment is automatically credited to your order.
+              To eliminate the uncertainty of purchasing high-end fabrics online, Fabriclicious provides 10&times;10 cm specimen swatches for a nominal fee of ₹4.00. When you place a subsequent order of 2.0 meters or more of any sampled fabric, your sampling investment is automatically credited to your order.
             </p>
           </div>
           
