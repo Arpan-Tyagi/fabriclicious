@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { FABRIC_JOURNAL_ARTICLES, JournalArticle } from "@/data/journalArticles";
+import { getTodayIST, isArticlePublished } from "@/lib/journalVisibility";
 
 export const metadata = {
   title: "Fabric Journal & Sewing Guides | Fabriclicious",
@@ -55,7 +56,10 @@ export default async function StorefrontJournalPage({ searchParams }: JournalPag
     });
   }
 
-  const rawArticles: JournalArticle[] = Array.from(mergedMap.values());
+  const today = getTodayIST();
+  const rawArticles: JournalArticle[] = Array.from(mergedMap.values()).filter((a) =>
+    isArticlePublished(a.publishDate, today)
+  );
 
   const sortedArticles = [...rawArticles].sort((a, b) => {
     const dateComp = b.publishDate.localeCompare(a.publishDate);

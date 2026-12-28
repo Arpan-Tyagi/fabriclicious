@@ -2,18 +2,30 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { FABRIC_JOURNAL_ARTICLES } from "@/data/journalArticles";
+import { getTodayIST, isArticlePublished } from "@/lib/journalVisibility";
 
 export const revalidate = 86400;
 
 export async function generateStaticParams() {
-  return Object.keys(FABRIC_JOURNAL_ARTICLES).map((slug) => ({
-    slug,
-  }));
+  const today = getTodayIST();
+  return Object.values(FABRIC_JOURNAL_ARTICLES)
+    .filter((article) => isArticlePublished(article.publishDate, today))
+    .map((article) => ({
+      slug: article.slug,
+    }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = FABRIC_JOURNAL_ARTICLES[slug];
+  const today = getTodayIST();
+
+  if (article && !isArticlePublished(article.publishDate, today)) {
+    return {
+      title: "Not Found | Fabriclicious",
+      robots: { index: false, follow: false },
+    };
+  }
 
   let title = article ? article.title : slug.replace(/-/g, " ");
   let description = article
@@ -115,6 +127,11 @@ export default async function JournalDetailPage({
 }) {
   const { slug } = await params;
   const article = FABRIC_JOURNAL_ARTICLES[slug];
+  const today = getTodayIST();
+
+  if (article && !isArticlePublished(article.publishDate, today)) {
+    notFound();
+  }
 
   let dbBlog: { title?: string; excerpt?: string; content_markdown?: string; created_at?: string } | null = null;
   if (!article) {
@@ -142,8 +159,14 @@ export default async function JournalDetailPage({
     article?.publishDate ||
     (dbBlog?.created_at ? dbBlog.created_at.split("T")[0] : "2026-11-24");
 
-  // Related articles calculation
-  const allArticles = Object.values(FABRIC_JOURNAL_ARTICLES).filter((a) => a.slug !== slug);
+  if (!isArticlePublished(publishDate, today)) {
+    notFound();
+  }
+
+  // Related articles calculation (only published articles <= today)
+  const allArticles = Object.values(FABRIC_JOURNAL_ARTICLES).filter(
+    (a) => a.slug !== slug && isArticlePublished(a.publishDate, today)
+  );
   const sameCategory = allArticles.filter((a) => a.category === category);
   const otherArticles = allArticles.filter((a) => a.category !== category);
   const relatedArticles = [...sameCategory, ...otherArticles].slice(0, 3);

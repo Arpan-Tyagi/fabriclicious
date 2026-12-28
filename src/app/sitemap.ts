@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { FABRIC_JOURNAL_ARTICLES } from "@/data/journalArticles";
 import { CATEGORY_EDITORIAL_DATA } from "@/data/categoryEditorial";
+import { getTodayIST, isArticlePublished } from "@/lib/journalVisibility";
 import { createClient } from "@supabase/supabase-js";
 import { env } from "@/env";
 
@@ -78,8 +79,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  // Fabric Journal routes
-  const journalSlugs = new Set(Object.keys(FABRIC_JOURNAL_ARTICLES));
+  // Fabric Journal routes (only published on or before today in IST)
+  const today = getTodayIST();
+  const journalSlugs = new Set(
+    Object.values(FABRIC_JOURNAL_ARTICLES)
+      .filter((article) => isArticlePublished(article.publishDate, today))
+      .map((article) => article.slug)
+  );
 
   // Dynamic Product and Blog routes from Supabase
   let dynamicProductRoutes: MetadataRoute.Sitemap = [];
