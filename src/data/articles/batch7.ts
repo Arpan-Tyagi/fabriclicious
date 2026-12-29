@@ -161,7 +161,7 @@ Under **CGST Rule 46**, ensure every supplier invoice includes these details so 
 2. **Supplier & Buyer GSTIN**, legal name, and billing/shipping state codes.
 3. **Accurate HSN code** (4–6 digits) matching the fiber category (e.g., cotton, linen, wool, silk).
 4. **Clear quantity in meters**, taxable value, and exact split (**CGST 2.5% + SGST 2.5%** for intra-state, or **IGST 5%** for inter-state).
-5. **Credit Note (Section 34)** for any post-invoice return or refund adjustments.
+5. **Place of supply, invoice date, and authorized signature** (and a separate **Section 34 Credit Note** issued later for any post-invoice return or refund adjustments).
 
 ---
 
@@ -207,7 +207,7 @@ Even with careful quality checks, returns or meterage adjustments sometimes happ
 Yes. Unstitched natural and blended fabrics under Chapters 50–60 carry a flat **5% GST rate** whether you order 1 meter for a sample garment or 50 meters for boutique production.
 
 **What happens when a boutique stitches the fabric into a ₹3,200 dress?**  
-While the raw unstitched fabric carried 5% GST, finished stitched apparel priced **above ₹2,500 per piece** falls under the **18% GST slab**. You can still claim Input Tax Credit on the 5% GST paid on your raw fabric rolls.
+While the raw unstitched fabric carried 5% GST, finished stitched apparel priced **above ₹2,500 per piece** falls under the **18% GST slab**—and the 18% applies to the **entire ₹3,200 value** (evaluated per piece, not per invoice total). You can still claim Input Tax Credit on the 5% GST paid on your raw fabric rolls.
 
 **Can unregistered home tailors still buy from Fabriclicious?**  
 Absolutely! You receive a standard compliant tax invoice showing full GST breakup—you only need to enter a GSTIN if you are claiming B2B Input Tax Credit.
