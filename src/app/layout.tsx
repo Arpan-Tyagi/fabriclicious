@@ -5,7 +5,6 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { Newsreader, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-import { PagePreloader } from "@/components/PagePreloader";
 import { FloatingChatWrapper } from "@/components/FloatingChatWrapper";
 
 const newsreader = Newsreader({
@@ -172,7 +171,6 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <NonceAnalyticsAndSchema />
         </Suspense>
-        <PagePreloader />
         <SmoothScrollProvider>
           {children}
           <FloatingChatWrapper />

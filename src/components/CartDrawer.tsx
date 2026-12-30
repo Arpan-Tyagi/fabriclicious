@@ -64,7 +64,7 @@ export function CartDrawer({
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
             className="fixed inset-0 bg-[#1C1A18]/55 z-[100]"
@@ -78,7 +78,11 @@ export function CartDrawer({
               shouldReduceMotion ? { opacity: 0 } : { x: "100%" }
             }
             animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0, pointerEvents: "none" }
+                : { x: "100%", pointerEvents: "none" }
+            }
             transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}
             className="fixed top-0 right-0 h-[100dvh] w-full max-w-md bg-[#EAE6DD] text-[#1C1A18] z-[101] flex flex-col border-l border-[#ACA392]"
           >

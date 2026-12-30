@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Search, X } from "lucide-react";
+import { useScrollLock } from "@/components/providers/SmoothScrollProvider";
 
 interface MacroWeaveLoupeProps {
   imageSrc: string;
@@ -20,6 +21,17 @@ export function MacroWeaveLoupe({
   const mousePos = useRef({ x: 0, y: 0 });
   const rafId = useRef<number | null>(null);
   const canvasSize = useRef({ w: 0, h: 0 });
+
+  useScrollLock(isTouchZoomOpen);
+
+  useEffect(() => {
+    if (!isTouchZoomOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsTouchZoomOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isTouchZoomOpen]);
 
   useEffect(() => {
     const img = new Image();
@@ -81,10 +93,23 @@ export function MacroWeaveLoupe({
     ctx.arc(mx, my, lr, 0, Math.PI * 2);
     ctx.clip();
 
-    const sx = (mousePos.current.x / w) * img.width;
-    const sy = (mousePos.current.y / h) * img.height;
-    const sWidth = (LOUPE_RADIUS * 2) / ZOOM;
-    const sHeight = (LOUPE_RADIUS * 2) / ZOOM;
+    // Fill warm limestone backing inside loupe aperture for clean edge sampling
+    ctx.fillStyle = "#DDD8CD";
+    ctx.fillRect(mx - lr, my - lr, lr * 2, lr * 2);
+
+    // Match CSS `object-cover` aspect-ratio crop & true 4x on-screen magnification
+    const natW = img.naturalWidth || img.width;
+    const natH = img.naturalHeight || img.height;
+    const coverScale = Math.max(w / natW, h / natH);
+    const visibleSourceW = w / coverScale;
+    const visibleSourceH = h / coverScale;
+    const cropOffsetX = (natW - visibleSourceW) / 2;
+    const cropOffsetY = (natH - visibleSourceH) / 2;
+
+    const sx = cropOffsetX + (mousePos.current.x / w) * visibleSourceW;
+    const sy = cropOffsetY + (mousePos.current.y / h) * visibleSourceH;
+    const sWidth = (LOUPE_RADIUS * 2) / (ZOOM * coverScale);
+    const sHeight = (LOUPE_RADIUS * 2) / (ZOOM * coverScale);
 
     ctx.drawImage(
       img,
@@ -222,6 +247,9 @@ export function MacroWeaveLoupe({
           aria-modal="true"
           aria-label="4× Macro Weave Inspection"
           data-lenis-prevent
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsTouchZoomOpen(false);
+          }}
           className="fixed inset-0 z-[90] bg-[#1C1A18]/90 flex flex-col p-4 md:p-8"
         >
           <div className="flex items-center justify-between text-[#E6E2D8] pb-4 max-w-4xl w-full mx-auto">
@@ -237,7 +265,7 @@ export function MacroWeaveLoupe({
               type="button"
               onClick={() => setIsTouchZoomOpen(false)}
               aria-label="Close macro inspection"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center border border-[#7A7165] text-[#E6E2D8] hover:bg-[#282522]"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center border border-[#7A7165] text-[#E6E2D8] hover:bg-[#282522] transition-colors duration-150"
             >
               <X className="w-5 h-5" />
             </button>
@@ -247,10 +275,10 @@ export function MacroWeaveLoupe({
             data-lenis-prevent
             className="flex-1 overflow-auto max-w-4xl w-full mx-auto border border-[#7A7165] bg-[#282522]"
           >
-            { }
             <img
               src={imageSrc}
               alt={`${altText} — 4× enlarged`}
+              crossOrigin="anonymous"
               className="w-[220%] max-w-none h-auto"
             />
           </div>

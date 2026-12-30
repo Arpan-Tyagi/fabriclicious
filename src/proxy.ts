@@ -2,7 +2,11 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { env, getSupabasePublishableKey } from "./env";
 
-function buildCspHeader(nonce: string, supabaseOrigin: string): string {
+function buildCspHeader(
+  nonce: string,
+  supabaseOrigin: string,
+  isLoopbackHttp: boolean
+): string {
   const isDev = process.env.NODE_ENV === "development";
   const supabaseWsHost = (() => {
     try {
@@ -25,7 +29,7 @@ function buildCspHeader(nonce: string, supabaseOrigin: string): string {
     `base-uri 'self'`,
     `form-action 'self'`,
     `frame-ancestors 'none'`,
-    ...(isDev ? [] : [`upgrade-insecure-requests`]),
+    ...(isDev || isLoopbackHttp ? [] : [`upgrade-insecure-requests`]),
   ];
 
   return directives.join("; ");
@@ -68,7 +72,11 @@ export async function proxy(request: NextRequest) {
     }
   })();
 
-  const cspHeader = buildCspHeader(nonce, supabaseOrigin);
+  const isLoopbackHttp =
+    request.nextUrl.protocol === "http:" &&
+    (request.nextUrl.hostname === "127.0.0.1" ||
+      request.nextUrl.hostname === "localhost");
+  const cspHeader = buildCspHeader(nonce, supabaseOrigin, isLoopbackHttp);
   const pathname = request.nextUrl.pathname;
   const isAdminRoute = pathname.startsWith("/admin");
   const isAccountRoute = pathname.startsWith("/account");

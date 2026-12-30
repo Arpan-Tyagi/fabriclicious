@@ -188,9 +188,11 @@ export function HomeAtelierProcessSection() {
             duration: 0.55,
             stagger: 0.08,
             ease: "power2.out",
+            clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: "top 80%",
+              start: "clamp(top 85%)",
+              fastScrollEnd: true,
               once: true,
             },
           });

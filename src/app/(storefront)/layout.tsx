@@ -108,6 +108,12 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
   useScrollLock(isMobileNavOpen);
 
   useEffect(() => {
+    if (!isSearchOpen) return;
+    const input = document.getElementById("header-q-input");
+    input?.focus();
+  }, [isSearchOpen]);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setIsMobileNavOpen(false);
@@ -321,7 +327,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              exit={{ opacity: 0, pointerEvents: "none" }}
               transition={{ duration: 0.18 }}
               onClick={() => setIsMobileNavOpen(false)}
               className="fixed inset-0 top-[104px] bg-[#1C1A18]/50 z-40 xl:hidden"
@@ -336,7 +342,11 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                 shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }
               }
               animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0, pointerEvents: "none" }
+                  : { opacity: 0, y: -8, pointerEvents: "none" }
+              }
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
               className="fixed top-[104px] left-0 right-0 bg-[#EAE6DD] border-b border-[#ACA392] z-50 xl:hidden px-6 py-6 flex flex-col gap-5 max-h-[calc(100dvh-104px)] overflow-y-auto overscroll-contain"
             >

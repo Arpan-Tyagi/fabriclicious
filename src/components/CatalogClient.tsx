@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, SlidersHorizontal, X } from "lucide-react";
 import { usePreferencesStore } from "@/store/preferencesStore";
@@ -48,6 +48,15 @@ export function CatalogClient({
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   useScrollLock(isMobileFilterOpen);
+
+  useEffect(() => {
+    if (!isMobileFilterOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileFilterOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isMobileFilterOpen]);
 
   const currency = usePreferencesStore((s) => s.currency);
   const lengthUnit = usePreferencesStore((s) => s.lengthUnit);

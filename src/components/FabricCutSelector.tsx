@@ -316,8 +316,8 @@ export function FabricCutSelector({
         </div>
         <div className="w-full h-1.5 bg-[#CBC4B5] overflow-hidden">
           <div
-            className="h-full bg-[#5C4D3E]"
-            style={{ width: `${progressPct}%` }}
+            className="h-full bg-[#5C4D3E] origin-left transition-transform duration-200 ease-atelier-out"
+            style={{ transform: `scaleX(${progressPct / 100})` }}
           />
         </div>
         <p className="text-[11px] text-[#544E46]">

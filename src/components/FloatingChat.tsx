@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { MessageSquare, Send, X } from "lucide-react";
-import { useScrollLock } from "@/components/providers/SmoothScrollProvider";
 
 export function FloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,8 +12,6 @@ export function FloatingChat() {
   >([]);
   const [isLoading, setIsLoading] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-
-  useScrollLock(isOpen);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -88,12 +85,13 @@ export function FloatingChat() {
             animate={{ scale: 1, opacity: 1 }}
             exit={
               shouldReduceMotion
-                ? { opacity: 0 }
-                : { scale: 0.94, opacity: 0 }
+                ? { opacity: 0, pointerEvents: "none" }
+                : { scale: 0.94, opacity: 0, pointerEvents: "none" }
             }
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-[90] min-w-[52px] min-h-[52px] bg-pine text-[#EAE6DD] rounded-full flex items-center justify-center border border-[#EAE6DD]/20 hover:bg-pineHover active:scale-[0.97] transition-[background-color,transform] duration-200"
+            className="fixed bottom-6 right-6 z-[90] min-w-[52px] min-h-[52px] bg-pine text-[#EAE6DD] rounded-full flex items-center justify-center border border-[#EAE6DD]/20 hover:bg-pineHover transition-colors duration-200"
           >
             <MessageSquare size={21} strokeWidth={1.6} />
           </motion.button>
@@ -102,34 +100,24 @@ export function FloatingChat() {
 
       <AnimatePresence>
         {isOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-[95] bg-[#1C1A18]/40"
-            />
-
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Fabriclicious textile assistant"
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: 14, scale: 0.96 }
-              }
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, y: 10, scale: 0.96 }
-              }
-              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="fixed bottom-6 right-6 z-[100] w-[calc(100vw-3rem)] max-w-[370px] h-[500px] max-h-[80dvh] bg-[#EAE6DD] border border-[#ACA392] rounded-2xl flex flex-col overflow-hidden"
-            >
+          <motion.div
+            role="dialog"
+            aria-modal="false"
+            aria-label="Fabriclicious textile assistant"
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 14, scale: 0.96 }
+            }
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0, pointerEvents: "none" }
+                : { opacity: 0, y: 10, scale: 0.96, pointerEvents: "none" }
+            }
+            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+            className="fixed bottom-6 right-6 z-[95] w-[calc(100vw-3rem)] max-w-[370px] h-[500px] max-h-[80dvh] bg-[#EAE6DD] border border-[#ACA392] rounded-2xl flex flex-col overflow-hidden shadow-[0_16px_40px_rgba(28,26,24,0.18)]"
+          >
               <div className="bg-[#1C1A18] text-[#E6E2D8] px-5 py-4 flex justify-between items-center">
                 <div>
                   <h2 className="font-serif text-lg leading-tight">
@@ -214,7 +202,6 @@ export function FloatingChat() {
                 </button>
               </form>
             </motion.div>
-          </>
         )}
       </AnimatePresence>
     </>
