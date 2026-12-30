@@ -7,7 +7,7 @@
  */
 
 export const FORMULA_TRIGGERS = ['=', '+', '-', '@', '\t', '\r', '\n', '＝', '＋', '－', '＠'];
-const FORMULA_REGEX = /(?:^|["',])\s*[=+\-@\t\r\n＝＋－＠]/;
+const FORMULA_REGEX = /(?:^|["',\r\n])\s*[=+\-@\t\r\n＝＋－＠]/;
 
 /**
  * Sanitizes a single cell value for CSV export.
@@ -55,11 +55,11 @@ export function convertToSanitizedCSV<T extends Record<string, unknown>>(
 ): string {
   if (rows.length === 0) {
     if (!headers || headers.length === 0) return '';
-    return headers.map(h => `"${h.label.replace(/"/g, '""')}"`).join(',') + '\r\n';
+    return headers.map(h => sanitizeSpreadsheetCell(h.label)).join(',') + '\r\n';
   }
 
   const cols = headers || Object.keys(rows[0]).map(k => ({ key: k as keyof T, label: k }));
-  const headerLine = cols.map(c => `"${c.label.replace(/"/g, '""')}"`).join(',');
+  const headerLine = cols.map(c => sanitizeSpreadsheetCell(c.label)).join(',');
 
   const dataLines = rows.map(row => {
     return cols.map(col => sanitizeSpreadsheetCell(row[col.key])).join(',');

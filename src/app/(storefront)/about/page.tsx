@@ -1,158 +1,179 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { MessageCircle } from "lucide-react";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+export const metadata: Metadata = {
+  title: "Our Delhi Cutting Studio & Mithila Heritage (Est. 1984)",
+  description:
+    "Grounded in four decades of Delhi textile trading (Mithila Enterprises, Est. 1984, Okhla & Gandhi Nagar). Calibrated GSM, honest fiber disclosure, and unbroken single-bolt retail cuts.",
+  alternates: { canonical: "/about" },
+};
 
-gsap.registerPlugin(ScrollTrigger);
-
-export default function AboutPage() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!containerRef.current) return;
-
-    // Header Animation
-    gsap.fromTo(".about-header-text",
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: "power3.out", delay: 0.1 }
-    );
-
-    // Section Reveals
-    const sections = gsap.utils.toArray<HTMLElement>(".reveal-section");
-    sections.forEach(section => {
-      gsap.fromTo(section,
-        { y: 50, opacity: 0 },
-        { 
-          y: 0, 
-          opacity: 1, 
-          duration: 1, 
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-    });
-
-  }, { scope: containerRef });
-
+export default function AboutStudioPage() {
   return (
-    <div ref={containerRef} className="bg-linen text-umber min-h-screen pt-32 pb-24 px-6 md:px-10 selection:bg-loam selection:text-linen">
-      
-      {/* Header */}
-      <header className="max-w-4xl mx-auto text-center mb-32">
-        <h1 className="about-header-text font-serif text-5xl md:text-7xl lg:text-[6rem] leading-[0.9] tracking-tighter mb-8">
-          Pure Natural Fabrics <br className="hidden md:block" />
-          for <span className="text-loam italic">Every Maker.</span>
-        </h1>
-        <p className="about-header-text font-sans text-lg md:text-xl text-umber/80 max-w-3xl mx-auto leading-relaxed font-light">
-          Most clothes today are made from cheap plastic polyester that feels sweaty and wears out in a few months. Fabriclicious was built on one simple belief: great clothes start with pure, natural, honest fabrics.
-        </p>
-      </header>
-
-      {/* The Three Tenets */}
-      <section className="max-w-5xl mx-auto mb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
-          <div className="reveal-section space-y-6">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-loam">Pillar 01</span>
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight">100% Pure Natural Fibers</h2>
-            <p className="font-sans text-umber/80 leading-relaxed text-sm md:text-base">
-              We say no to plastic polyester, scratchy nylon, and fake softening chemicals. We only source pure natural fibers that people have loved for thousands of years: breathable French Normandy linen, soft virgin wool, long-staple cotton, and real mulberry silk.
+    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1200px] mx-auto space-y-16">
+        {/* Asymmetric Hero */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-[#DFDAD0] pb-14">
+          <div className="lg:col-span-7 space-y-5">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+              New Delhi Cutting Studio • Backed by Mithila Enterprises (Est. 1984)
             </p>
-          </div>
-          <div className="reveal-section aspect-[4/5] bg-limestone overflow-hidden rounded-[2rem]">
-            <img src="/vintage_loom.jpg" alt="Natural Fibers" className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" />
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-5xl mx-auto mb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
-          <div className="reveal-section aspect-[4/5] bg-limestone overflow-hidden rounded-[2rem] order-2 md:order-1">
-            <img src="/tailoring_shears.jpg" alt="Direct Mill Partnerships" className="w-full h-full object-cover hover:scale-105 transition-all duration-[2s]" />
-          </div>
-          <div className="reveal-section space-y-6 order-1 md:order-2">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-loam">Pillar 02</span>
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight">Direct from Real Weavers</h2>
-            <p className="font-sans text-umber/80 leading-relaxed text-sm md:text-base">
-              We source directly from heritage textile mills in France, Italy, Belgium, and India. By cutting out brokers and middlemen, we offer luxury fabrics with low minimums, clear prices, and fast delivery straight to your cutting table.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-5xl mx-auto mb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
-          <div className="reveal-section space-y-6">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-loam">Pillar 03</span>
-            <h2 className="font-serif text-3xl md:text-4xl leading-tight">Continuous Cuts with Zero Stress</h2>
-            <p className="font-sans text-umber/80 leading-relaxed text-sm md:text-base">
-              We let all our fabric bolts rest flat on wooden tables for 24 hours so the fibers relax before cutting. When your project needs 2.5 or 3.4 meters, you receive one single continuous cut from the same dye roll, cut straight along the weave.
-            </p>
-          </div>
-          <div className="reveal-section aspect-[4/5] bg-limestone overflow-hidden rounded-[2rem]">
-            <img src="/paper_pattern.jpg" alt="Cutter's Table" className="w-full h-full object-cover hover:scale-105 transition-all duration-[2s]" />
-          </div>
-        </div>
-      </section>
-
-      {/* Our Family: Fabriclicious & Mithila Enterprises */}
-      <section className="max-w-5xl mx-auto mb-32">
-        <div className="bg-limestone border border-hemp rounded-[2rem] p-8 md:p-14 space-y-10 reveal-section">
-          <div className="max-w-2xl space-y-4">
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-loam">
-              Our Family &amp; Relationship
-            </span>
-            <h2 className="font-serif text-3xl md:text-5xl text-umber leading-tight">
-              Fabriclicious &amp; Mithila Enterprises
-            </h2>
-            <p className="font-sans text-sm md:text-base text-umber/80 leading-relaxed">
-              <strong>Fabriclicious</strong> is the dedicated online retail fabric store of <strong>Mithila Enterprises</strong> (Est. 1984). Together, we serve everyone—from home sewers buying 1 meter to fashion brands sourcing full wholesale rolls.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-linen border border-hemp rounded-2xl p-8 space-y-4">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-loam">
-                Online Retail Store • fabriclicious.com
-              </span>
-              <h3 className="font-serif text-2xl text-umber">Fabriclicious (0.5m – 19.9m)</h3>
-              <ul className="space-y-2 font-sans text-sm text-umber/80 list-disc list-inside">
-                <li>Continuous cuts from <strong>0.5 meters</strong> in 0.1m steps</li>
-                <li><strong>Automatic 15% OFF</strong> when you buy 10m+ combined</li>
-                <li>Credited 10×10 cm sample swatches before you cut</li>
-                <li>Single dye-lot guarantee &amp; GST invoices</li>
-              </ul>
-            </div>
-
-            <div className="bg-umber text-linen border border-umber rounded-2xl p-8 space-y-4">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-mint">
-                Parent Company &amp; Wholesale • Est. 1984
-              </span>
-              <h3 className="font-serif text-2xl text-linen">Mithila Enterprises (20m+)</h3>
-              <ul className="space-y-2 font-sans text-sm text-linen/85 list-disc list-inside">
-                <li>Built for <strong>20m+ wholesale quantities</strong></li>
-                <li><strong>Fresh factory fabric rolls</strong> at direct mill pricing</li>
-                <li><strong>Surplus fabric lots</strong> for maximum value deals</li>
-                <li>Ideal for boutiques, manufacturers &amp; bulk traders</li>
-              </ul>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.06]">
+              Four decades of Delhi textile trading, opened to individual makers
+              by the tenth of a meter.
+            </h1>
+            <p className="text-base text-[#524E47] leading-relaxed max-w-2xl">
+              Since 1984, our parent trading house{" "}
               <a
                 href="https://mithilaenterprises.co.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center bg-linen text-umber px-6 py-3 rounded-full font-mono text-xs uppercase tracking-widest hover:bg-limestone transition-colors font-semibold mt-2"
+                className="underline text-[#1F1D1A]"
               >
-                Visit Mithila Enterprises ↗
-              </a>
+                Mithila Enterprises
+              </a>{" "}
+              has supplied sealed bolts across Gandhi Nagar and Okhla to garment
+              workshops and export houses. We built{" "}
+              <strong>Fabriclicious</strong> so independent tailors, home
+              sewists, and small studios can order{" "}
+              <strong>0.5m to 19.9m continuous single-bolt cuts</strong> with
+              the exact technical honesty previously reserved for mill trade
+              buyers.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 aspect-[4/3] bg-[#EFECE4] border border-[#DFDAD0] overflow-hidden">
+            { }
+            <img
+              src="/vintage_loom.jpg"
+              alt="Woven natural cloth inspection on the cutting table"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </section>
+
+        {/* 4 Radical Honesty Pillars */}
+        <section className="space-y-6">
+          <h2 className="font-serif text-3xl">
+            Our Four Cutting-Table Commitments
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 border border-[#DFDAD0] bg-[#FCFAF6] divide-y md:divide-y-0 md:divide-x divide-[#DFDAD0]">
+            <div className="p-7 space-y-2.5">
+              <span className="font-mono text-xs text-[#69645B]">
+                01 / EXACT FIBER DISCLOSURE
+              </span>
+              <h3 className="font-serif text-2xl">
+                Nothing disguised, nothing exaggerated.
+              </h3>
+              <p className="text-sm text-[#524E47] leading-relaxed">
+                Every bolt lists true fiber percentages summing to 100%, actual
+                mill or weaving-cluster origin, and 8-digit HSN tariff codes.
+                Pure flax, combed cotton, and virgin wool are labeled natural;
+                beechwood modal viscose and specialty microfiber suedes are
+                disclosed plainly—never passed off as mulberry silk or false
+                European imports.
+              </p>
+            </div>
+
+            <div className="p-7 space-y-2.5">
+              <span className="font-mono text-xs text-[#69645B]">
+                02 / CALIBRATED GSM &amp; USABLE PANNA
+              </span>
+              <h3 className="font-serif text-2xl">
+                Both total roll width and stitchable width printed.
+              </h3>
+              <p className="text-sm text-[#524E47] leading-relaxed">
+                Every roll arriving at Okhla is weighed on a circular GSM cutter
+                scale (±5% tolerance) and measured inside the selvedge
+                pin-holes so your pattern marker never comes up 4 centimeters
+                short.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 border border-[#DFDAD0] bg-[#FCFAF6] divide-y md:divide-y-0 md:divide-x divide-[#DFDAD0]">
+            <div className="p-7 space-y-2.5">
+              <span className="font-mono text-xs text-[#69645B]">
+                03 / ONE UNBROKEN BOLT &amp; DYE LOT
+              </span>
+              <h3 className="font-serif text-2xl">
+                Never two spliced offcuts in one garment.
+              </h3>
+              <p className="text-sm text-[#524E47] leading-relaxed">
+                Our database locks an exact physical bolt (`roll_code` and
+                `dye_lot`) for 15 minutes during checkout before payment capture.
+                When a bolt drops under 0.8m, it moves automatically to{" "}
+                <Link href="/remnants" className="underline text-[#1F1D1A]">
+                  /remnants
+                </Link>{" "}
+                at 25%–35% off.
+              </p>
+            </div>
+
+            <div className="p-7 space-y-2.5">
+              <span className="font-mono text-xs text-[#69645B]">
+                04 / CLEAR B2C VS. B2B VOLUME TIERS
+              </span>
+              <h3 className="font-serif text-2xl">
+                0.5m–19.9m here • 20m+ at Mithila Enterprises.
+              </h3>
+              <p className="text-sm text-[#524E47] leading-relaxed">
+                Order 0.5m–9.9m at standard retail, unlock an automatic{" "}
+                <strong>15% discount on 10.0m–19.9m</strong> combined bags, or
+                step directly to{" "}
+                <a
+                  href="https://mithilaenterprises.co.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline text-[#1F1D1A]"
+                >
+                  mithilaenterprises.co.in
+                </a>{" "}
+                for 20m+ sealed wholesale rolls and export surplus lots.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Verified Delhi Locations & Direct WhatsApp */}
+        <section className="bg-[#1C1B18] text-[#F4F1EA] p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-3">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#C9C3B8]">
+              Verified Physical Presence • GSTIN 07AGUPM2548P1ZH
+            </p>
+            <h2 className="font-serif text-3xl">
+              Okhla Estate Marg Warehouse &amp; Gandhi Nagar Office
+            </h2>
+            <p className="text-sm text-[#C9C3B8] leading-relaxed">
+              <strong>Cutting &amp; Dispatch Warehouse:</strong> TA-106, Okhla
+              Estate Marg, Tughlakabad Extension, Alaknanda, New Delhi - 110019
+              <br />
+              <strong>Registered Office:</strong> X-3458/7, Street-1, Raghubar
+              Pura-2, Gandhi Nagar, Delhi - 110031
+              <br />
+              <strong>Direct Contact:</strong> +91 98185 55220 •
+              mithlaenterprises11@gmail.com (Mon–Sat, 10:30 AM – 7:00 PM IST)
+            </p>
+          </div>
+          <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <a
+              href="https://wa.me/919818555220"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-[46px] px-5 py-3 bg-[#2D4239] text-[#F7F5F0] font-mono text-xs uppercase tracking-wider hover:bg-[#21322B] transition-colors inline-flex items-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" /> WhatsApp Studio
+            </a>
+            <Link
+              href="/fabrics"
+              className="min-h-[46px] px-5 py-3 border border-[#8B8478] text-[#F4F1EA] font-mono text-xs uppercase tracking-wider hover:bg-[#272521] transition-colors inline-flex items-center"
+            >
+              Browse Bolts
+            </Link>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

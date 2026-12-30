@@ -208,7 +208,7 @@ Read product descriptions carefully before clicking buy:
 - **"Linen Blend" without exact %:** Often only 10%–20% linen mixed with cheap synthetic yarn. Look for exact composition (**100% Linen** or exact **55% Linen / 45% Cotton**).
 - **Suspiciously low price per meter:** Genuine European flax costs more to grow, ret, spin, and weave than petroleum polyester.
 
-Learn more about fiber quality in our [Normandy Flax vs Commercial Linen Guide](/journal/normandy-flax-vs-commercial-linen) and [Linen Buying Checklist](/journal/buy-linen-fabric-online-meter-guide).
+Learn more about fiber quality in our [wet-spun pure flax linen vs Commercial Linen Guide](/journal/normandy-flax-vs-commercial-linen) and [Linen Buying Checklist](/journal/buy-linen-fabric-online-meter-guide).
 
 ---
 

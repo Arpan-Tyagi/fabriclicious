@@ -141,7 +141,7 @@ In this simple buyer's guide, we help you choose the exact right velvet weight, 
 
 ## Where to Buy Rich Wedding & Blazer Velvet by the Meter?
 
-Fabriclicious stocks dense, light-absorbing cotton-silk velvet (280–420 GSM) cut continuously from single dye lots—essential so lehenga panels, blouses, and dupattas match seamlessly in wedding lighting. Browse colors in our [Velvet Fabrics Collection](/category/velvet), or order physical samples first in our [Swatch Studio](/swatches).
+Fabriclicious stocks dense, light-absorbing cotton-silk velvet (280–420 GSM) cut continuously from single dye lots—essential so lehenga panels, blouses, and dupattas match cleanly in wedding lighting. Browse colors in our [Velvet Fabrics Collection](/category/velvet), or order physical samples first in our [Swatch Studio](/swatches).
 
 ---
 
@@ -250,7 +250,7 @@ In this plain-English guide, we explain exactly **what a fabric swatch is**, **h
 
 ## Where to Order Credited 10×10 cm Fabric Swatches?
 
-At Fabriclicious, you can order up to five **10×10 cm grainline-cut swatches** from our [Swatch Studio](/swatches) for a small nominal fee (₹4 each / ₹20 box). Even better: **100% of your swatch cost is automatically credited back** when you buy 2.0 meters or more of the same fabric.
+At Fabriclicious, you can order up to five **10×10 cm grainline-cut swatches** from our [Swatch Studio](/swatches) for a small nominal fee (₹149 each / ₹599 5-swatch box). Even better: **100% of your swatch cost is automatically credited back** when you buy 2.0 meters or more of the same fabric.
 
 ---
 
@@ -313,7 +313,7 @@ Do not guess colors or weights from phone photos. Pick up to five 10×10 cm samp
 ## 6. Frequently Asked Questions About Fabric Swatches
 
 **Is a fabric swatch refundable or free?**  
-At Fabriclicious, you pay a tiny nominal fee (**₹4 per 10×10 cm swatch / ₹20 for a 5-swatch box**), and **100% of that fee is automatically credited back** toward any continuous fabric order of 2.0 meters or more—making your swatches effectively free.
+At Fabriclicious, you pay a tiny nominal fee (**₹149 per 10×10 cm swatch / ₹599 for a 5-swatch box**), and **100% of that fee is automatically credited back** toward any continuous fabric order of 2.0 meters or more—making your swatches effectively free.
 
 **How fast do swatch envelopes arrive in India?**  
 Curated swatch sets ship within **24 business hours** and typically arrive across India in **2 to 4 business days** via express courier, so you can approve colors quickly without delaying your tailor.
@@ -423,7 +423,7 @@ Order 10×10 cm swatches from our [Swatch Studio](/swatches) to test drape and c
 1. **Full canvas vs. half canvas vs. fused?** Breathable wool suiting shines best with half- or full-canvas chest construction, allowing the jacket to mold naturally to your posture over years of wear.
 2. **Pleated or flat-front trousers?** Pleats add comfort and flow nicely in **260–310 GSM worsted wool**; slim flat fronts suit crisp **240–270 GSM** weaves.
 3. **Should I buy a second matching trouser length?** Yes! Trousers wear out twice as fast as jackets. Adding **1.4 meters extra** from the same continuous dye lot doubles the lifespan of your favorite suit.
-4. **What jacket lining should we pair?** Ask for breathable **viscose twill or Bemberg/silk lining** from our [Viscose & Silk Collection](/category/viscose)—avoid hot polyester linings that trap sweat.
+4. **What jacket lining should we pair?** Ask for breathable **viscose twill or cupro-viscose/silk lining** from our [Viscose & Silk Collection](/category/viscose)—avoid hot polyester linings that trap sweat.
 5. **What lapel & seam finish fits the weight?** Heavy winter wool looks great with hand-picked lapel edges; fine Super 120s shines with clean, sharp pressed seams.
 
 ---
@@ -625,7 +625,7 @@ Always pre-wash linen in the **exact same way you plan to wash the finished garm
 
 ## 3. Why You Should Never Buy Ultra-Cheap "Stiff" Linen
 
-If you want to understand why quality flax softens gracefully while cheap commercial linen turns scratchy and pills, compare fiber length and retting in our [Normandy Flax vs Commercial Linen Guide](/journal/normandy-flax-vs-commercial-linen) and our [Linen Fabric Buying Checklist](/journal/buy-linen-fabric-online-meter-guide).
+If you want to understand why quality flax softens gracefully while cheap commercial linen turns scratchy and pills, compare fiber length and retting in our [wet-spun pure flax linen vs Commercial Linen Guide](/journal/normandy-flax-vs-commercial-linen) and our [Linen Fabric Buying Checklist](/journal/buy-linen-fabric-online-meter-guide).
 
 ---
 

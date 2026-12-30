@@ -1,219 +1,378 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Check, Layers, Scissors } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
-import { MagneticButton } from "@/components/MagneticButton";
-import { CursorTarget } from "@/components/CursorTarget";
+import { usePreferencesStore } from "@/store/preferencesStore";
+import {
+  B2C_MAX_CUT_DM,
+  B2C_MIN_CUT_DM,
+  B2C_VOLUME_TIER_DM,
+  clampRetailCutDm,
+  convertRatePerMeterToUnitPaise,
+  decimetersToMeters,
+  formatLengthFromDm,
+  formatMoneyFromPaise,
+  formatRateUnitLabel,
+  SWATCH_BOX_5_PAISE,
+  SWATCH_SINGLE_PAISE,
+} from "@/lib/domain/orderPricing";
+import type { CatalogFabric } from "@/lib/dal/catalog";
 import { trackAddToCart, trackViewItem } from "@/lib/analytics";
 
-export function FabricCutSelector({ product, variant }: { product: any, variant: any }) {
-  const [length, setLength] = useState(product.minimum_cut);
-  const addItem = useCartStore(state => state.addItem);
-  const items = useCartStore(state => state.items);
-  const isSwatchDrawerFull = useCartStore(state => state.isSwatchDrawerFull);
+const QUICK_PRESET_DM = [5, 15, 25, 35, 100]; // 0.5m, 1.5m, 2.5m, 3.5m, 10.0m (15% off!)
+
+export function FabricCutSelector({
+  fabric,
+  effectiveInrPerUsd,
+}: {
+  fabric: CatalogFabric;
+  effectiveInrPerUsd: number;
+}) {
+  const maxSelectableDm = Math.min(
+    B2C_MAX_CUT_DM,
+    Math.max(B2C_MIN_CUT_DM, fabric.maxContinuousDm || 100)
+  );
+  const [lengthDm, setLengthDm] = useState<number>(
+    Math.min(25, maxSelectableDm)
+  );
+
+  const addItem = useCartStore((s) => s.addItem);
+  const cartItems = useCartStore((s) => s.items);
+  const { currency, lengthUnit, setCurrency, setLengthUnit } =
+    usePreferencesStore();
 
   useEffect(() => {
     trackViewItem({
-      item_id: variant?.id || product.id,
-      item_name: product.title,
-      item_variant: variant?.color_name,
-      price: Number(product.base_price_per_meter || 0),
+      item_id: fabric.variantId,
+      item_name: fabric.title,
+      item_variant: fabric.colorName,
+      price: fabric.pricePerMeterInr,
       quantity: 1,
     });
-  }, [product.id, product.title, product.base_price_per_meter, variant?.id, variant?.color_name]);
+  }, [fabric.variantId, fabric.title, fabric.colorName, fabric.pricePerMeterInr]);
 
-  const yardageInCart = items
-    .filter(item => item.variantId === variant.id && !item.isSwatch)
-    .reduce((sum, item) => sum + (item.lengthMeters || 0), 0);
+  const existingCartCutDm = cartItems.reduce(
+    (sum, item) => (item.isSwatch ? sum : sum + item.lengthDm),
+    0
+  );
+  const combinedCutDm = existingCartCutDm + lengthDm;
+  const qualifiesForVolumeDiscount = combinedCutDm >= B2C_VOLUME_TIER_DM;
 
-  const totalMetersAvailable = variant.total_meters_available || 0;
-  const remainingMetersAvailable = Math.max(0, totalMetersAvailable - yardageInCart);
-  const maxSelectable = Math.min(remainingMetersAvailable, 50.0);
-  const baseYardagePrice = Math.round((length * product.base_price_per_meter) * 100) / 100;
-  const qualifiesForBulkDiscount = length >= 10;
-  const bulkSavings = qualifiesForBulkDiscount
-    ? Math.round(baseYardagePrice * 0.15 * 100) / 100
+  const grossLinePaise = Math.round(
+    (fabric.pricePerMeterPaise * lengthDm) / 10
+  );
+  const discountLinePaise = qualifiesForVolumeDiscount
+    ? Math.round(grossLinePaise * 0.15)
     : 0;
-  const calculatedYardagePrice = Math.round((baseYardagePrice - bulkSavings) * 100) / 100;
-  const isWholesaleQuantity = length >= 20;
+  const netLinePaise = grossLinePaise - discountLinePaise;
 
-  const updateLength = (newLength: number) => {
-    const clamped = Math.max(product.minimum_cut, Math.min(newLength, maxSelectable));
-    setLength(Math.round(clamped * 10) / 10);
+  const fmt = (paise: number) =>
+    formatMoneyFromPaise(paise, currency, effectiveInrPerUsd);
+
+  const unitRatePaise = convertRatePerMeterToUnitPaise(
+    fabric.pricePerMeterPaise,
+    lengthUnit
+  );
+
+  // Instant un-animated stepper adjustment (Emil Kowalski Standard #2: high-frequency steppers never animate)
+  const adjustDm = (nextDm: number) => {
+    setLengthDm(clampRetailCutDm(nextDm, maxSelectableDm));
   };
 
-  const handleAddYardage = async () => {
+  const handleAddContinuousCut = () => {
     trackAddToCart({
-      item_id: variant.id,
-      item_name: product.title,
-      item_variant: variant.color_name,
-      item_category: "Continuous Cut",
-      price: calculatedYardagePrice,
-      quantity: 1,
+      item_id: fabric.variantId,
+      item_name: fabric.title,
+      item_variant: fabric.colorName,
+      item_category: fabric.categorySlug,
+      price: netLinePaise / 100,
+      quantity: decimetersToMeters(lengthDm),
     });
-      await addItem({
-      id: crypto.randomUUID(),
-      variantId: variant.id,
-      title: product.title,
-      colorName: variant.color_name,
+
+    addItem({
+      id: `${fabric.id}-cut`,
+      productId: fabric.id,
+      variantId: fabric.variantId,
+      slug: fabric.slug,
+      title: fabric.title,
+      colorName: fabric.colorName,
+      imageUrl: fabric.heroImageUrl,
       isSwatch: false,
-      lengthMeters: length,
-      price: baseYardagePrice,
-      image: variant.images?.[0] || "/placeholder-fabric.jpg"
+      rollCode: fabric.primaryBolt?.rollCode,
+      dyeLot: fabric.primaryBolt?.dyeLot,
+      gsm: fabric.gsm,
+      widthCm: fabric.totalWidthCm,
+      hsnCode: fabric.hsnCode,
+      pricePerMeterPaise: fabric.pricePerMeterPaise,
+      pricePerMeter: fabric.pricePerMeterInr,
+      lengthDm,
+      lengthMeters: decimetersToMeters(lengthDm),
+      maxAvailableDm: maxSelectableDm,
     });
   };
 
-  const handleAddSwatch = async () => {
-    if (isSwatchDrawerFull) return;
+  const swatchAlreadyInBag = cartItems.some(
+    (i) => i.id === `${fabric.id}-swatch`
+  );
 
+  const handleAddSwatch = () => {
     trackAddToCart({
-      item_id: `${variant.id}-swatch`,
-      item_name: `${product.title} Swatch`,
-      item_variant: variant.color_name,
+      item_id: `${fabric.variantId}-swatch`,
+      item_name: `${fabric.title} — 10×10 cm Swatch`,
+      item_variant: fabric.colorName,
       item_category: "Swatch",
-      price: Number(product.swatch_price || 4),
+      price: SWATCH_SINGLE_PAISE / 100,
       quantity: 1,
     });
-    
-    await addItem({
-      id: crypto.randomUUID(),
-      variantId: variant.id,
-      title: product.title,
-      colorName: variant.color_name,
+
+    addItem({
+      id: `${fabric.id}-swatch`,
+      productId: fabric.id,
+      variantId: fabric.variantId,
+      slug: fabric.slug,
+      title: `${fabric.title} (10×10 cm Swatch)`,
+      colorName: fabric.colorName,
+      imageUrl: fabric.heroImageUrl,
       isSwatch: true,
-      lengthMeters: null,
-      price: product.swatch_price,
-      image: variant.images?.[0] || "/placeholder-fabric.jpg"
+      gsm: fabric.gsm,
+      widthCm: fabric.totalWidthCm,
+      hsnCode: fabric.hsnCode,
+      pricePerMeterPaise: SWATCH_SINGLE_PAISE,
+      pricePerMeter: SWATCH_SINGLE_PAISE / 100,
+      lengthDm: 1,
+      lengthMeters: 0,
     });
   };
 
-  const exceedsStock = length > totalMetersAvailable;
+  const progressPct = Math.min(
+    100,
+    Math.round((combinedCutDm / B2C_VOLUME_TIER_DM) * 100)
+  );
 
   return (
-    <div className="space-y-8 bg-limestone p-8 rounded-[2rem] border border-hemp shadow-sm">
-      <div>
-        <h3 className="font-mono text-xs uppercase tracking-widest text-umber mb-1">Select Cut Length (Continuous Meters)</h3>
-        <p className="font-sans text-xs text-umber/60 mb-4">
-          Retail continuous cuts from 0.5m in 0.1m steps. Orders over 2.0m credit 100% of your swatch fee automatically.
-        </p>
+    <section
+      aria-label="Single-bolt cut length selector"
+      className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-6"
+    >
+      {/* Rate & Inline Unit/Currency Toggle */}
+      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#DFDAD0] pb-4">
+        <div>
+          <p className="font-mono text-2xl md:text-3xl font-semibold text-[#1F1D1A] tabular-nums">
+            {fmt(unitRatePaise)}{" "}
+            <span className="text-sm font-normal text-[#524E47]">
+              {formatRateUnitLabel(lengthUnit)}
+            </span>
+          </p>
+          <p className="font-mono text-[11px] text-[#69645B] mt-0.5">
+            5% Textile GST (0% Export LUT on international shipments)
+          </p>
+        </div>
 
-        {/* 3-Tier Retail & Wholesale Pricing Strip */}
-        <div className="grid grid-cols-3 gap-2 mb-6 text-center font-mono text-[10px] uppercase tracking-wider">
-          <div className={`p-2.5 rounded-xl border ${!qualifiesForBulkDiscount ? "border-umber bg-linen text-umber font-bold" : "border-hemp/60 bg-linen/50 text-umber/60"}`}>
-            <div>0.5 – 9.9m</div>
-            <div className="text-[9px] font-sans normal-case font-normal mt-0.5">Standard Retail</div>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex border border-[#8B8478]/60 bg-[#EFECE4] p-0.5 font-mono text-[11px]">
+            <button
+              type="button"
+              onClick={() => setLengthUnit("m")}
+              className={`min-h-[34px] px-2.5 ${
+                lengthUnit === "m"
+                  ? "bg-[#2D4239] text-[#F7F5F0]"
+                  : "text-[#1F1D1A]"
+              }`}
+            >
+              m
+            </button>
+            <button
+              type="button"
+              onClick={() => setLengthUnit("yd")}
+              className={`min-h-[34px] px-2.5 ${
+                lengthUnit === "yd"
+                  ? "bg-[#2D4239] text-[#F7F5F0]"
+                  : "text-[#1F1D1A]"
+              }`}
+            >
+              yd
+            </button>
           </div>
-          <div className={`p-2.5 rounded-xl border ${qualifiesForBulkDiscount && !isWholesaleQuantity ? "border-laurel bg-laurel/15 text-umber font-bold" : "border-hemp/60 bg-linen/50 text-umber/70"}`}>
-            <div>10 – 19.9m</div>
-            <div className="text-[9px] font-sans normal-case font-semibold text-loam mt-0.5">15% OFF Auto</div>
+
+          <div className="inline-flex border border-[#8B8478]/60 bg-[#EFECE4] p-0.5 font-mono text-[11px]">
+            <button
+              type="button"
+              onClick={() => setCurrency("INR")}
+              className={`min-h-[34px] px-2.5 ${
+                currency === "INR"
+                  ? "bg-[#2D4239] text-[#F7F5F0]"
+                  : "text-[#1F1D1A]"
+              }`}
+            >
+              ₹
+            </button>
+            <button
+              type="button"
+              onClick={() => setCurrency("USD")}
+              className={`min-h-[34px] px-2.5 ${
+                currency === "USD"
+                  ? "bg-[#2D4239] text-[#F7F5F0]"
+                  : "text-[#1F1D1A]"
+              }`}
+            >
+              $
+            </button>
           </div>
+        </div>
+      </div>
+
+      {/* Live Single-Bolt & Dye-Lot Verification Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EFECE4] border border-[#DFDAD0] px-3.5 py-2.5 font-mono text-xs">
+        <span className="inline-flex items-center gap-1.5 text-[#2C5A43] font-medium">
+          <Check className="w-3.5 h-3.5" />
+          Bolt {fabric.primaryBolt?.rollCode || "BLT-ACTIVE"} • Lot{" "}
+          {fabric.primaryBolt?.dyeLot || "DL-VERIFIED"}
+        </span>
+        <span className="text-[#524E47] tabular-nums">
+          Max single cut:{" "}
+          {formatLengthFromDm(maxSelectableDm, lengthUnit)}
+        </span>
+      </div>
+
+      {/* Quick Garment Presets */}
+      <div className="space-y-2">
+        <p className="font-mono text-xs uppercase tracking-wider text-[#524E47]">
+          Continuous Cut Length (0.5m – 19.9m in 0.1m steps)
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {QUICK_PRESET_DM.filter((dm) => dm <= maxSelectableDm).map((dm) => (
+            <button
+              key={dm}
+              type="button"
+              onClick={() => adjustDm(dm)}
+              className={`min-h-[40px] px-3 font-mono text-xs tabular-nums border ${
+                lengthDm === dm
+                  ? "bg-[#2D4239] text-[#F7F5F0] border-[#2D4239]"
+                  : "bg-white text-[#1F1D1A] border-[#8B8478] hover:border-[#1F1D1A]"
+              }`}
+            >
+              {formatLengthFromDm(dm, lengthUnit)}
+              {dm === 100 ? " (-15%)" : ""}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Instant Un-Animated 0.1m Precision Stepper */}
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-label="Decrease cut length by 0.1 meters"
+          disabled={lengthDm <= B2C_MIN_CUT_DM}
+          onClick={() => adjustDm(lengthDm - 1)}
+          className="min-h-[48px] min-w-[48px] border border-[#8B8478] bg-white font-mono text-lg text-[#1F1D1A] hover:bg-[#EFECE4] disabled:opacity-40"
+        >
+          &minus;
+        </button>
+
+        <div className="flex-1 min-h-[48px] border border-[#8B8478] bg-white flex flex-col items-center justify-center px-4">
+          <span className="font-mono text-xl font-semibold text-[#1F1D1A] tabular-nums">
+            {formatLengthFromDm(lengthDm, lengthUnit)}
+          </span>
+          {lengthUnit === "yd" && (
+            <span className="font-mono text-[10px] text-[#69645B] tabular-nums">
+              ({decimetersToMeters(lengthDm).toFixed(1)} m canonical cut)
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          aria-label="Increase cut length by 0.1 meters"
+          disabled={lengthDm >= maxSelectableDm}
+          onClick={() => adjustDm(lengthDm + 1)}
+          className="min-h-[48px] min-w-[48px] border border-[#8B8478] bg-white font-mono text-lg text-[#1F1D1A] hover:bg-[#EFECE4] disabled:opacity-40"
+        >
+          +
+        </button>
+      </div>
+
+      {/* 10m+ 15% Savings Progress Bar & 20m+ Mithila Wholesale Boundary */}
+      <div className="bg-[#EFECE4] border border-[#DFDAD0] p-3.5 space-y-2">
+        <div className="flex items-center justify-between text-xs font-mono">
+          {qualifiesForVolumeDiscount ? (
+            <span className="text-[#2C5A43] font-semibold">
+              15% Retail Volume Tier Unlocked (-{fmt(discountLinePaise)})
+            </span>
+          ) : (
+            <span className="text-[#524E47]">
+              Add{" "}
+              <strong className="text-[#1F1D1A] tabular-nums">
+                {formatLengthFromDm(
+                  B2C_VOLUME_TIER_DM - combinedCutDm,
+                  lengthUnit
+                )}
+              </strong>{" "}
+              more across your bag for automatic 15% off
+            </span>
+          )}
+          <span className="tabular-nums text-[#69645B]">{progressPct}%</span>
+        </div>
+        <div className="w-full h-1.5 bg-[#DFDAD0] overflow-hidden">
+          <div
+            className="h-full bg-[#2D4239]"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+        <p className="text-[11px] text-[#524E47]">
+          Need <strong>20.0m+</strong> sealed wholesale rolls or surplus lots?{" "}
           <a
             href="https://mithilaenterprises.co.in"
             target="_blank"
             rel="noopener noreferrer"
-            className={`p-2.5 rounded-xl border block transition-colors ${isWholesaleQuantity ? "border-loam bg-loam text-linen font-bold" : "border-hemp/60 bg-linen/50 text-umber/70 hover:border-loam"}`}
+            className="font-mono underline text-[#1F1D1A]"
           >
-            <div>20m+ ↗</div>
-            <div className="text-[9px] font-sans normal-case mt-0.5 opacity-90">Wholesale / Surplus</div>
+            Order at Mithila Enterprises &rarr;
           </a>
-        </div>
-        <div className="flex items-center gap-6">
-          <CursorTarget mode="stepper" text="-">
-            <button 
-              onClick={() => updateLength(length - product.cut_step)}
-              className="w-12 h-12 rounded-full border border-hemp flex items-center justify-center text-umber hover:bg-linen transition-colors"
-            >
-              -
-            </button>
-          </CursorTarget>
-          <div className="font-serif text-3xl min-w-24 text-center text-umber">
-            {length.toFixed(1)} <span className="text-sm font-sans text-bark">m</span>
-          </div>
-          <CursorTarget mode="stepper" text="+">
-            <button 
-              onClick={() => updateLength(length + product.cut_step)}
-              className="w-12 h-12 rounded-full border border-hemp flex items-center justify-center text-umber hover:bg-linen transition-colors"
-            >
-              +
-            </button>
-          </CursorTarget>
-        </div>
-        <CursorTarget mode="stepper" text="CUT" className="mt-6">
-          <input 
-            type="range"
-            min={product.minimum_cut}
-            max={maxSelectable}
-            step={product.cut_step}
-            value={length}
-            onChange={(e) => updateLength(parseFloat(e.target.value))}
-            className="w-full accent-umber bg-hemp rounded-lg h-2 cursor-pointer"
-          />
-        </CursorTarget>
-        {qualifiesForBulkDiscount && (
-          <div className="mt-4 p-3 rounded-xl bg-laurel/15 border border-laurel/40 text-xs font-sans text-umber flex items-center justify-between">
-            <span><strong>15% Bulk Retail Savings</strong> applied on 10m+</span>
-            <span className="font-mono font-bold text-loam">-₹{bulkSavings.toFixed(2)}</span>
-          </div>
-        )}
-
-        {isWholesaleQuantity && (
-          <div className="mt-3 p-4 rounded-xl bg-umber text-linen text-xs font-sans space-y-1.5">
-            <p className="font-semibold">Ordering 20m or more?</p>
-            <p className="text-linen/80 leading-relaxed">
-              Get wholesale pricing on <strong>fresh factory rolls &amp; surplus fabric lots</strong> from our parent company, Mithila Enterprises.
-            </p>
-            <a
-              href="https://mithilaenterprises.co.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block font-mono text-[10px] uppercase tracking-widest underline underline-offset-4 text-mint hover:text-linen pt-1"
-            >
-              Visit Mithila Enterprises Wholesale ↗
-            </a>
-          </div>
-        )}
-
-        <p className="font-sans text-xs text-umber/60 mt-4 italic">
-          Need cutting advice? Bias cuts require 20–30% additional yardage for diagonal pattern alignment.
         </p>
       </div>
 
-      <div className="pt-6 border-t border-hemp flex flex-col gap-4">
-        <MagneticButton strength={0.25} as="div" cursorText="ACQUIRE">
-          <button 
-            onClick={handleAddYardage}
-            disabled={exceedsStock}
-            className="luxury-button w-full flex justify-between disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span>{exceedsStock ? 'Exceeds Continuous Bolt Stock' : 'Acquire Cut'}</span>
-            <span>₹{calculatedYardagePrice.toFixed(2)}</span>
-          </button>
-        </MagneticButton>
-        
-        {product.swatch_available && (
-          <div className="space-y-2 mt-4">
-            <MagneticButton strength={0.25} as="div" cursorText="SWATCH">
-              <button 
-                onClick={handleAddSwatch}
-                disabled={isSwatchDrawerFull}
-                className="w-full flex justify-between items-center px-6 py-3.5 rounded-full border border-hemp bg-linen font-medium text-umber hover:bg-loam hover:text-linen transition-colors disabled:opacity-50 disabled:cursor-not-allowed group relative"
-              >
-                <span>Order Tactile Specimen (10x10 cm)</span>
-                <span>₹{product.swatch_price.toFixed(2)}</span>
-                
-                {isSwatchDrawerFull && (
-                  <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-umber text-linen text-xs px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
-                    Swatch bundle limit reached (5/5)
-                  </span>
-                )}
-              </button>
-            </MagneticButton>
-            <p className="font-sans text-[10px] text-umber/50 text-center leading-tight mt-2 px-4">
-              Cut with pinking shears to preserve selvage integrity. Delivered in an archival protective folder with printed sewing recommendations.
-            </p>
-          </div>
-        )}
+      {/* Primary & Secondary CTAs */}
+      <div className="space-y-3 pt-1">
+        <button
+          type="button"
+          disabled={!fabric.inStock}
+          onClick={handleAddContinuousCut}
+          className="w-full min-h-[52px] px-6 py-3.5 bg-[#2D4239] text-[#F7F5F0] font-mono text-xs uppercase tracking-widest hover:bg-[#21322B] disabled:opacity-40 transition-colors flex items-center justify-between"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Scissors className="w-4 h-4" />
+            {fabric.inStock
+              ? `Cut ${formatLengthFromDm(lengthDm, lengthUnit)} from Single Bolt`
+              : "Bolt Currently Depleted"}
+          </span>
+          <span className="tabular-nums font-semibold">
+            {fmt(netLinePaise)}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleAddSwatch}
+          className="w-full min-h-[48px] px-5 py-3 border border-[#8B8478] bg-white text-[#1F1D1A] font-mono text-xs uppercase tracking-wider hover:bg-[#EFECE4] transition-colors flex items-center justify-between"
+        >
+          <span className="inline-flex items-center gap-2">
+            <Layers className="w-3.5 h-3.5 text-[#2D4239]" />
+            {swatchAlreadyInBag
+              ? "10×10 cm Swatch in Bag"
+              : "Order 10×10 cm Daylight Swatch"}
+          </span>
+          <span className="tabular-nums">
+            {fmt(SWATCH_SINGLE_PAISE)} (5 for {fmt(SWATCH_BOX_5_PAISE)})
+          </span>
+        </button>
+
+        <p className="text-[11px] text-[#69645B] leading-relaxed">
+          100% of your swatch fee is credited back when you return for 2.0m or
+          more. Uncut orders may be cancelled freely before physical cutting.
+        </p>
       </div>
-    </div>
+    </section>
   );
 }

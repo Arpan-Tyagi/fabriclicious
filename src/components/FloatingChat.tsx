@@ -1,14 +1,29 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { MessageSquare, X, Send } from "lucide-react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { MessageSquare, Send, X } from "lucide-react";
+import { useScrollLock } from "@/components/providers/SmoothScrollProvider";
 
 export function FloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
-  const [history, setHistory] = useState<{ role: string; parts: { text: string }[] }[]>([]);
+  const [history, setHistory] = useState<
+    { role: string; parts: { text: string }[] }[]
+  >([]);
   const [isLoading, setIsLoading] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  useScrollLock(isOpen);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   const sendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,24 +31,45 @@ export function FloatingChat() {
 
     const userMsg = message;
     setMessage("");
-    setHistory(prev => [...prev, { role: "user", parts: [{ text: userMsg }] }]);
+    setHistory((prev) => [
+      ...prev,
+      { role: "user", parts: [{ text: userMsg }] },
+    ]);
     setIsLoading(true);
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMsg, history })
+        body: JSON.stringify({ message: userMsg, history }),
       });
-      
+
       const data = await res.json();
       if (data.reply) {
-        setHistory(prev => [...prev, { role: "model", parts: [{ text: data.reply }] }]);
+        setHistory((prev) => [
+          ...prev,
+          { role: "model", parts: [{ text: data.reply }] },
+        ]);
+      } else if (data.error) {
+        setHistory((prev) => [
+          ...prev,
+          { role: "model", parts: [{ text: String(data.error) }] },
+        ]);
       }
-    } catch (error) {
-      console.error(error);
+    } catch {
+      setHistory((prev) => [
+        ...prev,
+        {
+          role: "model",
+          parts: [
+            {
+              text: "Our cutting-desk assistant is temporarily unavailable. Please WhatsApp us at +91 98185 55220.",
+            },
+          ],
+        },
+      ]);
     }
-    
+
     setIsLoading(false);
   };
 
@@ -41,15 +77,25 @@ export function FloatingChat() {
     <>
       <AnimatePresence>
         {!isOpen && (
-          <motion.button 
-            initial={{ scale: 0, opacity: 0 }}
+          <motion.button
+            type="button"
+            aria-label="Open textile cutting-desk assistant"
+            initial={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { scale: 0.94, opacity: 0 }
+            }
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            exit={
+              shouldReduceMotion
+                ? { opacity: 0 }
+                : { scale: 0.94, opacity: 0 }
+            }
+            transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-8 right-8 z-[90] w-14 h-14 bg-umber text-linen rounded-full flex items-center justify-center shadow-2xl hover:scale-105 transition-transform border border-hemp/20"
+            className="fixed bottom-6 right-6 z-[90] min-w-[52px] min-h-[52px] bg-pine text-[#FCFAF6] rounded-full flex items-center justify-center border border-[#FCFAF6]/20 hover:bg-pineHover active:scale-[0.97] transition-[background-color,transform] duration-200"
           >
-            <MessageSquare size={22} strokeWidth={1.5} />
+            <MessageSquare size={21} strokeWidth={1.6} />
           </motion.button>
         )}
       </AnimatePresence>
@@ -57,70 +103,114 @@ export function FloatingChat() {
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Backdrop for click outside */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-[95] bg-umber/40 backdrop-blur-sm"
+              className="fixed inset-0 z-[95] bg-[#1C1B18]/40"
             />
 
-            <motion.div 
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Fabriclicious textile assistant"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 14, scale: 0.96 }
+              }
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.95 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed bottom-8 right-8 z-[100] w-[360px] h-[520px] bg-linen border border-hemp shadow-2xl rounded-3xl flex flex-col overflow-hidden"
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 10, scale: 0.96 }
+              }
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              className="fixed bottom-6 right-6 z-[100] w-[calc(100vw-3rem)] max-w-[370px] h-[500px] max-h-[80dvh] bg-[#FCFAF6] border border-[#B5AEA2] rounded-2xl flex flex-col overflow-hidden"
             >
-              <div className="bg-umber text-linen p-5 flex justify-between items-center">
+              <div className="bg-[#1C1B18] text-[#F4F1EA] px-5 py-4 flex justify-between items-center">
                 <div>
-                  <h3 className="font-serif text-lg tracking-tight">Fabriclicious Assistant</h3>
-                  <p className="font-mono text-[10px] text-linen/60 uppercase tracking-widest">Powered by Gemini AI</p>
+                  <h2 className="font-serif text-lg leading-tight">
+                    Cutting-Desk Assistant
+                  </h2>
+                  <p className="font-mono text-[10px] text-[#C9C3B8] uppercase tracking-wider">
+                    GSM • Yardage • Swatch Guidance
+                  </p>
                 </div>
-                <button onClick={() => setIsOpen(false)} className="hover:text-loam transition-colors p-1">
-                  <X size={20} strokeWidth={1.5} />
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close assistant"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-[#C9C3B8] hover:text-[#F4F1EA]"
+                >
+                  <X size={19} strokeWidth={1.6} />
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-limestone/40">
+              <div
+                data-lenis-prevent
+                className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#F7F5F0]"
+              >
                 <div className="flex justify-start">
-                  <div className="bg-limestone border border-hemp text-umber px-4 py-3 rounded-2xl rounded-tl-sm text-sm max-w-[85%]">
-                    Welcome to Fabriclicious. How may I assist you with your textile sourcing today?
+                  <div className="bg-[#FCFAF6] border border-[#DFDAD0] text-[#1F1D1A] px-3.5 py-2.5 rounded-xl text-xs leading-relaxed max-w-[88%]">
+                    Ask about GSM weights, usable panna width, garment yardage
+                    estimates, 10m+ 15% tier pricing, or 20m+ Mithila wholesale
+                    rolls.
                   </div>
                 </div>
-                
+
                 {history.map((msg, idx) => (
-                  <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                    <div className={`px-4 py-3 rounded-2xl text-sm max-w-[85%] ${
-                      msg.role === "user" 
-                        ? "bg-umber text-linen rounded-tr-sm" 
-                        : "bg-limestone border border-hemp text-umber rounded-tl-sm"
-                    }`}>
+                  <div
+                    key={idx}
+                    className={`flex ${
+                      msg.role === "user" ? "justify-end" : "justify-start"
+                    }`}
+                  >
+                    <div
+                      className={`px-3.5 py-2.5 rounded-xl text-xs leading-relaxed max-w-[88%] ${
+                        msg.role === "user"
+                          ? "bg-pine text-[#FCFAF6]"
+                          : "bg-[#FCFAF6] border border-[#DFDAD0] text-[#1F1D1A]"
+                      }`}
+                    >
                       {msg.parts[0].text}
                     </div>
                   </div>
                 ))}
-                
+
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-limestone border border-hemp text-umber px-4 py-3 rounded-2xl rounded-tl-sm text-sm flex gap-1 font-mono">
-                      <span className="animate-pulse">●</span><span className="animate-pulse delay-100">●</span><span className="animate-pulse delay-200">●</span>
+                    <div className="bg-[#FCFAF6] border border-[#DFDAD0] text-[#524E47] px-3.5 py-2.5 rounded-xl text-xs font-mono">
+                      Checking bolt ledger...
                     </div>
                   </div>
                 )}
               </div>
 
-              <form onSubmit={sendMessage} className="p-4 bg-linen border-t border-hemp flex gap-2">
-                <input 
-                  type="text" 
+              <form
+                onSubmit={sendMessage}
+                className="p-3 bg-[#FCFAF6] border-t border-[#DFDAD0] flex gap-2"
+              >
+                <label htmlFor="floating-chat-input" className="sr-only">
+                  Ask a fabric question
+                </label>
+                <input
+                  id="floating-chat-input"
+                  type="text"
                   value={message}
-                  onChange={e => setMessage(e.target.value)}
-                  placeholder="Message concierge..."
-                  className="flex-1 bg-transparent border-none outline-none text-sm placeholder:text-umber/40"
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Ask GSM or yardage needed..."
+                  className="luxury-input flex-1 text-xs min-h-[44px]"
                 />
-                <button type="submit" disabled={!message.trim() || isLoading} className="text-umber hover:text-loam disabled:opacity-30 transition-colors p-1">
-                  <Send size={18} strokeWidth={1.5} />
+                <button
+                  type="submit"
+                  aria-label="Send message"
+                  disabled={!message.trim() || isLoading}
+                  className="min-w-[44px] min-h-[44px] rounded-lg bg-pine text-[#FCFAF6] inline-flex items-center justify-center disabled:opacity-40 hover:bg-pineHover transition-colors"
+                >
+                  <Send size={16} strokeWidth={1.6} />
                 </button>
               </form>
             </motion.div>

@@ -1,44 +1,28 @@
 "use server";
 
-import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { env } from "@/env";
+import { createClient } from "@/lib/supabase/server";
 
-export async function completeOnboarding(prevState: any, formData: FormData) {
-  const firstName = formData.get("firstName") as string;
-  const lastName = formData.get("lastName") as string;
-  const phone = formData.get("phone_formatted") as string;
-  
+export async function completeOnboarding(
+  _prevState: { error?: string } | null,
+  formData: FormData
+) {
+  const firstName = String(formData.get("firstName") || "").trim();
+  const lastName = String(formData.get("lastName") || "").trim();
+  const phone = String(formData.get("phone_formatted") || "").trim();
+
   if (!firstName || !lastName || !phone) {
     return { error: "Please fill out all fields." };
   }
 
-  const cookieStore = await cookies();
-
-  const supabase = createServerClient(
-    env.NEXT_PUBLIC_SUPABASE_URL,
-    env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            )
-          } catch {}
-        },
-      },
-    }
-  );
-
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
 
   if (authError || !user) {
-    return { error: "Authentication failed. Please log in again." };
+    return { error: "Authentication failed. Please sign in again." };
   }
 
   const { error: updateError } = await supabase

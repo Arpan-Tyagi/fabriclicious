@@ -1,6 +1,8 @@
 export interface CategoryEditorialItem {
   slug: string;
   title: string;
+  subtitle: string;
+  heroImage: string;
   metaTitle: string;
   metaDescription: string;
   targetKeyword: string;
@@ -16,228 +18,316 @@ export interface CategoryEditorialItem {
 export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
   linen: {
     slug: "linen",
-    title: "Linen.",
-    metaTitle: "Buy Pure Linen Fabric Online by the Meter | 15% Off 10m+ | Fabriclicious",
-    metaDescription: "Buy 100% pure Normandy flax linen fabric online by the meter (0.5m–19.9m). Get 15% off on 10m+ orders. For 20m+ fresh & surplus wholesale rolls, visit Mithila Enterprises.",
+    title: "Pure Flax Linen",
+    subtitle: "Breathable wet-spun flax for warm-weather shirts, trousers, and unlined jackets",
+    heroImage: "/cat_linen.jpg",
+    metaTitle: "Buy Pure Linen Fabric Online by the Meter (15% Off 10m+)",
+    metaDescription:
+      "Buy 100% pure flax linen fabric online by the meter (0.5m–19.9m) from our Delhi cutting studio. Automatic 15% off on 10m+ orders and 100% credited swatches.",
     targetKeyword: "buy linen fabric online by the meter",
-    gsmRange: "160–240 GSM",
-    description: "Linen is made from natural flax plants and is the best fabric for warm weather. It is super breathable, stays cool against your skin, and naturally lets air pass through to keep you comfortable all day.",
-    usage: "Light summer shirts, comfortable dresses, loose trousers, resort wear, and relaxed jackets.",
-    whenToBuy: "Great for summer clothes, beach vacations, or warm climates all year round.",
-    feel: "Crisp and textured at first, then becomes softer, smoother, and more comfortable every time you wash it.",
-    buyingGuide: "Check the fabric weight (GSM = grams per square meter). 140–165 GSM is light and breezy for shirts. 180–240 GSM has more body and works best for pants, dresses, and jackets.",
-    aeoAnswer: "You can buy 100% pure European flax linen fabric online by the meter at Fabriclicious. We cut continuous unbroken lengths from 0.5 meters, guarantee matching roll colors, and offer sample swatches with 100% money-back credit."
+    gsmRange: "155–235 GSM",
+    description:
+      "Pure flax linen conducts heat away from the body and softens with every wash. Each roll is rested flat on our Okhla cutting tables and measured in one unbroken single-bolt cut.",
+    usage: "Summer shirts, kurtas, relaxed wide-leg trousers, dresses, and unlined resort blazers.",
+    whenToBuy: "Warm and humid climates year-round, resort travel, and breathable everyday tailoring.",
+    feel: "Cool, dry hand-feel with natural flax yarn character that relaxes after cold laundering.",
+    buyingGuide:
+      "Choose 150–170 GSM for shirting and kurtas; step up to 195–235 GSM when tailoring trousers, structured dresses, or unlined jackets.",
+    aeoAnswer:
+      "Fabriclicious supplies 100% pure flax linen online by the meter in continuous single-bolt cuts from 0.5m to 19.9m, with calibrated GSM, usable panna width disclosure, automatic 15% off on 10m+ orders, and 100% credited 10×10 cm swatches.",
   },
   cotton: {
     slug: "cotton",
-    title: "Cotton.",
-    metaTitle: "Buy Long-Staple Cotton Fabric Online by the Meter | Fabriclicious",
-    metaDescription: "Buy luxury long-staple cotton poplin, twill, and shirting fabrics online by the meter. Continuous cuts from 0.5m with single-dye lot integrity and swatch sampling.",
+    title: "Combed Long-Staple Cotton",
+    subtitle: "Compact poplin, shirting, and breathable plain weaves for crisp daily wear",
+    heroImage: "/cat_cotton.jpg",
+    metaTitle: "Buy Pure Long-Staple Cotton Fabric Online by the Meter",
+    metaDescription:
+      "Shop combed long-staple cotton poplin, cambric, and shirting fabrics online by the meter (0.5m–19.9m). Single-dye-lot cuts with 15% off on 10m+.",
     targetKeyword: "buy cotton fabric online by the meter",
-    gsmRange: "130–220 GSM",
-    description: "Pure cotton is the most popular and versatile fabric in the world. It is soft, strong, absorbs sweat easily, and feels gentle on any skin type.",
-    usage: "Everyday formal shirts, casual t-shirts, kurtas, chinos, dresses, and children's clothing.",
-    whenToBuy: "Perfect for all four seasons. Wear light cotton poplin in summer, and heavier cotton twill or drill in cooler weather.",
-    feel: "Smooth, soft, and easy to wear. Fine combed cotton feels smooth like silk, while brushed cotton feels cozy and warm.",
-    buyingGuide: "Look for long-staple cotton like Giza or Supima. Long cotton fibers make the fabric much softer, stronger, and prevent tiny fuzzy balls (pilling) from forming after washing.",
-    aeoAnswer: "Buy pure long-staple cotton fabric online by the meter at Fabriclicious. Available in smooth poplin, twill, and shirting weaves (130–220 GSM), cut in single continuous pieces from 0.5m with full swatch credit."
+    gsmRange: "120–210 GSM",
+    description:
+      "Long-staple combed cotton woven for clean stitch definition, low pilling, and cool all-day comfort against skin.",
+    usage: "Formal dress shirts, kurtas, shirt-dresses, summer blouses, and lightweight linings.",
+    whenToBuy: "Four-season daily wardrobe staples across Indian and tropical climates.",
+    feel: "Crisp, smooth, and breathable with clean press retention along collars and plackets.",
+    buyingGuide:
+      "120–145 GSM poplin suits crisp shirts and kurtas; 170–210 GSM compact weaves hold structured silhouettes without lining.",
+    aeoAnswer:
+      "Order combed long-staple cotton fabric online by the meter at Fabriclicious. Every order from 0.5m to 19.9m is cut in one unbroken length from a single verified dye lot, with 15% off at 10m+.",
   },
   viscose: {
     slug: "viscose",
-    title: "Viscose & Silk.",
-    metaTitle: "Buy Fluid Viscose Twill Fabric Online by the Meter | Fabriclicious",
-    metaDescription: "Buy luxury fluid viscose twill fabric online by the meter. Grade 01 liquid drape for bias-cut dresses and evening wear. Continuous cuts from 0.5m.",
+    title: "Viscose & Cellulosic Drape",
+    subtitle: "Wood-pulp cellulosic twills and crepes with cool, static-free liquid fall",
+    heroImage: "/cat_viscose.jpg",
+    metaTitle: "Buy Fluid Viscose Twill Fabric Online by the Meter",
+    metaDescription:
+      "Shop breathable cellulosic viscose twill and crepe fabrics online by the meter (0.5m–19.9m). Fluid drape for dresses, kurtas, and bias silhouettes.",
     targetKeyword: "buy viscose fabric online by the meter",
     gsmRange: "140–190 GSM",
-    description: "Viscose is made from natural wood pulp and flows just like pure silk. It drapes gracefully around the body, feels cool to touch, and does not create annoying static cling.",
-    usage: "Flowing dresses, flare skirts, wide-leg palazzo pants, fancy blouses, and soft jacket linings.",
-    whenToBuy: "Wonderful for spring and summer, parties, weddings, and evening wear.",
-    feel: "Silky, very soft, and cool on the skin. It flows and ripples gently as you walk.",
-    buyingGuide: "Choose high-quality viscose twill or cupro for smooth drape that does not wrinkle too easily and breathes naturally.",
-    aeoAnswer: "Buy fluid viscose twill and silk fabrics online by the meter at Fabriclicious. Woven for liquid movement (140–190 GSM), it offers the beauty of silk without static cling, cut continuously from 0.5m."
+    description:
+      "Regenerated wood-pulp cellulosic cloth engineered for fluid movement, saturated dye depth, and breathable comfort without synthetic static cling.",
+    usage: "Bias-cut dresses, draped blouses, flowy palazzos, occasion kurtas, and soft jacket linings.",
+    whenToBuy: "Spring-summer occasion wear, draped silhouettes, and humid-weather evening outfits.",
+    feel: "Cool, weighty liquid drape that skims cleanly over the body.",
+    buyingGuide:
+      "Pre-relax cellulosic viscose before cutting and use a fresh fine 70/10 microtex needle to protect delicate yarns.",
+    aeoAnswer:
+      "Buy breathable viscose twill and cellulosic drape fabrics online by the meter at Fabriclicious, cut continuously from 0.5m to 19.9m from verified single dye lots.",
   },
   flannel: {
     slug: "flannel",
-    title: "Flannel.",
-    metaTitle: "Buy Soft Wool & Cotton Flannel Fabric Online | Fabriclicious",
-    metaDescription: "Buy cozy brushed wool and cotton flannel fabrics online by the meter. Soft warmth, muted patterns, and continuous cuts from 0.5m.",
+    title: "Brushed Cotton Flannel",
+    subtitle: "Double-brushed yarn-dyed and solid cotton flannels for soft cold-weather warmth",
+    heroImage: "/cat_flannel.jpg",
+    metaTitle: "Buy Brushed Cotton Flannel Fabric Online by the Meter",
+    metaDescription:
+      "Buy double-brushed pure cotton flannel fabric online by the meter (0.5m–19.9m). Soft raised nap for overshirts, winter loungewear, and relaxed layering.",
     targetKeyword: "buy flannel fabric online by the meter",
-    gsmRange: "180–320 GSM",
-    description: "Flannel is a soft, brushed fabric that traps body warmth to keep you cozy in cold weather. The surface has a gentle fuzzy feel that is warm and comfortable.",
-    usage: "Winter shirts, warm trousers, loungewear, sleepwear, and cozy lightweight jackets.",
-    whenToBuy: "Best during autumn and winter, or for anyone living in cooler hill stations and cold regions.",
-    feel: "Thick, fuzzy, and warmly comforting like a favorite winter blanket.",
-    buyingGuide: "Look for pure wool or 100% cotton flannel. Avoid cheap polyester flannel, which traps sweat and smells bad after a few hours.",
-    aeoAnswer: "Buy soft brushed wool and cotton flannel fabric online by the meter at Fabriclicious. Cozy, warm, and breathable (180–320 GSM), cut to order from 0.5m with swatch credits."
+    gsmRange: "185–245 GSM",
+    description:
+      "Pure cotton cloth gently brushed to raise a fine thermal nap that traps warmth while remaining breathable indoors.",
+    usage: "Overshirts, casual winter shirts, pyjama sets, and soft cold-weather linings.",
+    whenToBuy: "Autumn-winter layering, hill-station travel, and air-conditioned travel wardrobes.",
+    feel: "Soft, warm brushed nap with pliable mid-weight body.",
+    buyingGuide:
+      "Allow 3% extra yardage for cold-wash relaxation before cutting brushed cotton flannel.",
+    aeoAnswer:
+      "Shop double-brushed pure cotton flannel online by the meter at Fabriclicious in unbroken cuts from 0.5m to 19.9m, with 15% off on 10m+ combined yardage.",
   },
   corduroy: {
     slug: "corduroy",
-    title: "Corduroy.",
-    metaTitle: "Buy Pure Cotton Corduroy Fabric Online by the Meter | Fabriclicious",
-    metaDescription: "Buy durable pure cotton needlecord and wide-wale corduroy fabrics online by the meter. Continuous cuts from 0.5m with single-dye lot integrity.",
+    title: "Woven Cotton Corduroy",
+    subtitle: "Durable cut-pile needlecord and mid-wale cotton corduroy with directional nap",
+    heroImage: "/cat_corduroy.jpg",
+    metaTitle: "Buy Pure Cotton Corduroy Fabric Online by the Meter",
+    metaDescription:
+      "Shop pure cotton needlecord and 8-wale corduroy fabric online by the meter (0.5m–19.9m). Single-bolt dye-lot cuts for trousers, overshirts, and jackets.",
     targetKeyword: "buy corduroy fabric online by the meter",
-    gsmRange: "240–380 GSM",
-    description: "Corduroy is famous for its raised parallel ridges (called 'wales'). It is very tough, durable, and has a classic vintage look.",
-    usage: "Jackets, overshirts, autumn trousers, skirts, caps, and sturdy bags.",
-    whenToBuy: "Ideal for autumn, winter, and cool transitional weather.",
-    feel: "Thick, ribbed, and soft with a rich velvety texture along the lines.",
-    buyingGuide: "Check the wale count: Fine 'needlecord' (14 to 21 wales per inch) is light and flexible for shirts and dresses. 'Wide-wale' (6 to 8 wales) is thick and rugged for jackets and pants.",
-    aeoAnswer: "Buy durable pure cotton corduroy fabric online by the meter at Fabriclicious. Available in fine needlecord and wide-wale styles (240–380 GSM), cut continuously from 0.5m."
+    gsmRange: "250–360 GSM",
+    description:
+      "Cut-pile pure cotton ridges woven onto a tight ground cloth for hard-wearing trousers, chore jackets, and structured skirts.",
+    usage: "Chore jackets, autumn trousers, overshirts, A-line skirts, and structured accessories.",
+    whenToBuy: "Autumn and winter tailoring where durability and surface depth matter.",
+    feel: "Plush directional rib pile backed by a firm, supportive cotton base.",
+    buyingGuide:
+      "Order an extra 0.3m–0.5m so every pattern piece can be laid in the same nap direction (nap-down for richer shade depth).",
+    aeoAnswer:
+      "Buy pure cotton corduroy online by the meter at Fabriclicious. Choose fine needlecord or structured mid-wale corduroy cut from one continuous dye-lot roll.",
   },
   twill: {
     slug: "twill",
-    title: "Twill.",
-    metaTitle: "Buy Heavyweight Cotton & Wool Twill Fabric Online | Fabriclicious",
-    metaDescription: "Buy durable diagonal twill fabrics online by the meter. High-density weave for chinos, work jackets, and uniforms. Continuous cuts from 0.5m.",
+    title: "Structured Cotton & Worsted Twill",
+    subtitle: "Diagonal-rib cavalry and chino twills built for clean trouser creases and outerwear",
+    heroImage: "/cat_twill.jpg",
+    metaTitle: "Buy Heavyweight Cotton & Suiting Twill Fabric Online",
+    metaDescription:
+      "Buy structured diagonal cotton and suiting twill fabric online by the meter (0.5m–19.9m). High-density weave for chinos, trench coats, and tailored trousers.",
     targetKeyword: "buy twill fabric online by the meter",
-    gsmRange: "200–340 GSM",
-    description: "Twill is woven with a diagonal pattern (like denim jeans or chino pants). This diagonal weave makes the cloth much stronger and less prone to wrinkling than plain fabrics.",
-    usage: "Chinos, work jackets, trench coats, uniforms, and sturdy aprons.",
-    whenToBuy: "A reliable year-round workhorse fabric for everyday clothes that need to last.",
-    feel: "Substantial, sturdy, and smooth with a clear diagonal texture.",
-    buyingGuide: "Choose heavier cotton twill (280+ GSM) for trousers and jackets that need to hold sharp creases, and lighter twill (200 GSM) for shirts.",
-    aeoAnswer: "Buy strong cotton and wool twill fabric online by the meter at Fabriclicious. Featuring clear diagonal weaves (200–340 GSM) that resist wrinkles and tears, cut from 0.5m."
+    gsmRange: "220–330 GSM",
+    description:
+      "High-density diagonal twill construction that resists creasing, drapes cleanly from the hip, and holds sharp pressed trouser lines.",
+    usage: "Tailored chinos, pleated trousers, trench coats, Safari jackets, and structured skirts.",
+    whenToBuy: "Year-round tailored bottoms and transitional outerwear.",
+    feel: "Smooth diagonal rib texture with substantial tailoring body.",
+    buyingGuide:
+      "220–255 GSM suits smart all-season trousers; 280–330 GSM builds structured jackets and trench coats.",
+    aeoAnswer:
+      "Order diagonal cotton and suiting twill fabrics online by the meter at Fabriclicious with calibrated GSM, usable panna width, and unbroken single-bolt cuts.",
   },
   suede: {
     slug: "suede",
-    title: "Suede.",
-    metaTitle: "Buy Luxury Faux & Plant-Based Suede Fabric Online | Fabriclicious",
-    metaDescription: "Buy soft, cruelty-free suede fabric online by the meter. Rich nap, water-resistant finish, and continuous cuts from 0.5m.",
+    title: "Brushed Micro-Suede",
+    subtitle: "Cruelty-free velvety micro-suede with supple drape for overshirts and jackets",
+    heroImage: "/cat_suede.jpg",
+    metaTitle: "Buy Brushed Micro-Suede Apparel Fabric Online by the Meter",
+    metaDescription:
+      "Shop soft cruelty-free micro-suede apparel fabric online by the meter (0.5m–19.9m). Supple matte nap for bomber jackets, overshirts, and structured skirts.",
     targetKeyword: "buy suede fabric online by the meter",
-    gsmRange: "260–380 GSM",
-    description: "A velvety, soft fabric that looks and feels like premium brushed leather, but is lightweight, breathable, and cruelty-free.",
-    usage: "Lightweight overshirts, bomber jackets, skirts, cushion covers, and shoe linings.",
-    whenToBuy: "Great for autumn and winter layers, or for adding rich texture to jackets.",
-    feel: "Velvety, soft, and buttery smooth with a rich matte surface.",
-    buyingGuide: "Look for micro-suede that can be gently hand-washed and holds its shape without cracking or peeling over time.",
-    aeoAnswer: "Buy premium soft suede fabric online by the meter at Fabriclicious. Rich brushed velvet texture (260–380 GSM), continuous cuts from 0.5m with swatch testing."
+    gsmRange: "260–350 GSM",
+    description:
+      "Dense woven micro-denier suede cloth finished with a soft directional matte nap that tailors cleanly on domestic and industrial sewing machines.",
+    usage: "Bomber jackets, shirt-jackets, structured wrap skirts, and tailored vests.",
+    whenToBuy: "Autumn-winter outerwear and structured transitional layering.",
+    feel: "Soft chamois-like matte surface with stable woven backing.",
+    buyingGuide:
+      "Lay all garment panels in one nap direction and press from the wrong side over a pressing cloth without direct steam.",
+    aeoAnswer:
+      "Buy apparel-grade brushed micro-suede online by the meter at Fabriclicious with exact fiber composition disclosure and continuous cuts from 0.5m.",
   },
   velvet: {
     slug: "velvet",
-    title: "Velvet.",
-    metaTitle: "Buy Pure Cotton-Silk Velvet Fabric Online by the Meter | Fabriclicious",
-    metaDescription: "Buy deep-pile luxury cotton-silk velvet fabric online by the meter. Rich light-absorbing pile, zero crush, and continuous cuts from 0.5m.",
+    title: "Woven Pile Velvet",
+    subtitle: "Dense upright cotton and viscose-blend pile velvet for evening & festive tailoring",
+    heroImage: "/cat_velvet.jpg",
+    metaTitle: "Buy Woven Cotton & Viscose Velvet Fabric Online by the Meter",
+    metaDescription:
+      "Buy deep-pile woven cotton and cellulosic velvet fabric online by the meter (0.5m–19.9m). Shipped rolled to prevent pile crush for dinner jackets and festive wear.",
     targetKeyword: "buy velvet fabric online by the meter",
-    gsmRange: "280–420 GSM",
-    description: "Velvet is famous for its dense, soft, fuzzy surface (called 'pile'). It catches light with a rich, glowing look that makes any outfit look regal and expensive.",
-    usage: "Evening dresses, wedding sherwanis, festive blazers, lehengas, and luxury home cushions.",
-    whenToBuy: "Perfect for winter celebrations, weddings, festivals, and evening parties.",
-    feel: "Plush, deep, and cloud-soft when you brush your fingers along the fibers.",
-    buyingGuide: "Always choose cotton or silk velvet rather than cheap shiny plastic polyester velvet. Cotton-silk velvet looks rich, breathes comfortably, and does not feel sticky.",
-    aeoAnswer: "Buy deep-pile pure cotton-silk velvet fabric online by the meter at Fabriclicious. Rich light-absorbing colors (280–420 GSM) with continuous dye-lot integrity and sample swatches."
+    gsmRange: "290–410 GSM",
+    description:
+      "Dense woven cut-pile velvet with deep light absorption, fluid formal drape, and breathable natural-base construction.",
+    usage: "Dinner jackets, bandhgalas, sherwanis, festive blouses, lehengas, and evening gowns.",
+    whenToBuy: "Winter weddings, formal evening wear, and festive tailoring.",
+    feel: "Deep, plush directional pile with rich shadow-and-highlight depth.",
+    buyingGuide:
+      "Select Couture Open-Width Tube dispatch at checkout for heavy pile velvet cuts over 3m to eliminate fold marks prior to cutting.",
+    aeoAnswer:
+      "Buy woven cotton and cellulosic pile velvet online by the meter at Fabriclicious. Cut in one continuous dye-lot run from 0.5m to 19.9m.",
   },
   wool: {
     slug: "wool",
-    title: "Wool.",
-    metaTitle: "Buy Super 120s Worsted Suiting Wool Online by the Meter | Fabriclicious",
-    metaDescription: "Buy pure merino worsted wool suiting fabric online by the meter. Four-season bespoke suiting yardage cut continuously from 0.5m.",
+    title: "Merino Suiting Wool",
+    subtitle: "Combed worsted merino wool suiting for four-season jackets and formal trousers",
+    heroImage: "/cat_wool.jpg",
+    metaTitle: "Buy Worsted Merino Wool Suiting Fabric Online by the Meter",
+    metaDescription:
+      "Buy combed worsted merino wool suiting fabric online by the meter (0.5m–19.9m). Natural crease recovery for bespoke suits, blazers, and trousers.",
     targetKeyword: "buy wool suiting fabric online by the meter",
-    gsmRange: "220–310 GSM",
-    description: "Pure wool is the king of tailored suits and winter warmth. Worsted wool is combed straight before spinning, making it smooth, durable, and naturally resistant to wrinkles.",
-    usage: "Tailored suits, blazers, formal trousers, winter coats, and pencil skirts.",
-    whenToBuy: "Essential all year round. Mid-weight wool (260 GSM) works in all four seasons, while heavy wool (340+ GSM) is great for winter.",
-    feel: "Crisp, springy, and smooth. When wool gets wrinkled, hanging it overnight naturally smooths out the creases.",
-    buyingGuide: "Look for 'Super 120s' worsted wool. It represents the sweet spot: soft enough to feel amazing against skin, yet strong enough to wear for years without bagging at the knees.",
-    aeoAnswer: "Order Super 120s worsted wool and virgin wool suiting fabric online by the meter at Fabriclicious. Cut continuously from 0.5m with full swatch sampling credits."
+    gsmRange: "230–310 GSM",
+    description:
+      "Combed long-staple merino suiting wool offering natural crimp recovery, clean steam-molding over tailors' hams, and four-season breathability.",
+    usage: "Two-piece suits, odd blazers, pleated dress trousers, waistcoats, and tailored skirts.",
+    whenToBuy: "Year-round formal and business tailoring.",
+    feel: "Crisp, springy hand-feel that sheds travel wrinkles overnight on a hanger.",
+    buyingGuide:
+      "3.2m–3.5m at 148 cm usable width typically suffices for a standard two-piece suit; confirm exact marker requirements with your master cutter.",
+    aeoAnswer:
+      "Order worsted merino suiting wool online by the meter at Fabriclicious in unbroken single-bolt lengths from 0.5m to 19.9m, with 100% credited swatch sampling.",
   },
   fleece: {
     slug: "fleece",
-    title: "Fleece.",
-    metaTitle: "Buy Boiled Wool Fleece Fabric Online by the Meter | Fabriclicious",
-    metaDescription: "Buy premium boiled pure wool knit fleece online by the meter. Non-fraying felted edges and natural water repellency for cocoon coats and jackets.",
+    title: "Felted & Boiled Wool Knit",
+    subtitle: "Dense non-fraying boiled wool and heavyweight cotton fleece for unlined coats",
+    heroImage: "/cat_fleece.jpg",
+    metaTitle: "Buy Boiled Wool & Heavy Cotton Fleece Fabric Online",
+    metaDescription:
+      "Shop dense boiled wool knit and heavyweight cotton fleece fabric online by the meter (0.5m–19.9m). Warm, stable cloth for cocoon coats and winter pullovers.",
     targetKeyword: "buy boiled wool fabric online by the meter",
-    gsmRange: "340–480 GSM",
-    description: "Fleece is a warm, cozy fabric engineered to keep you warm without feeling heavy. Our boiled wool fleece does not fray at the cut edges, so sewing is very simple.",
-    usage: "Warm winter jackets, cocoon coats, vests, hoodie pullovers, and cozy blankets.",
-    whenToBuy: "Deep winter, cold travel, or outdoor activities in cold weather.",
-    feel: "Lightweight, fluffy, and warmly cozy as soon as you put it on.",
-    buyingGuide: "Choose 100% boiled virgin wool knit for maximum warmth and breathability with zero ugly pilling.",
-    aeoAnswer: "Buy boiled pure wool fleece fabric online by the meter at Fabriclicious. Offers non-fraying cut edges and natural warmth (340–480 GSM), cut to order from 0.5m."
+    gsmRange: "330–460 GSM",
+    description:
+      "Controlled-felted wool and heavy brushed cotton fleece engineered for high thermal retention and stable, clean-cutting edges.",
+    usage: "Unlined cocoon coats, chore overcoats, winter gilets, and heavyweight pullovers.",
+    whenToBuy: "Peak winter outerwear and cold-climate travel.",
+    feel: "Dense, lofted warmth with supple knit recovery.",
+    buyingGuide:
+      "Use a walking foot and lengthen stitch pitch to 3.0–3.5 mm when seaming lofty 380+ GSM coats.",
+    aeoAnswer:
+      "Buy dense boiled wool knit and heavyweight fleece fabrics online by the meter at Fabriclicious, cut continuously from 0.5m with automatic 15% off at 10m+.",
   },
   tweed: {
     slug: "tweed",
-    title: "Tweed.",
-    metaTitle: "Buy Authentic Donegal & Harris Tweed Fabric Online | Fabriclicious",
-    metaDescription: "Buy authentic Harris and Donegal tweed fabrics online by the meter. Heavy, wind-breaking woolen cloth with multi-colored flecks for outerwear and jackets.",
+    title: "Flecked Woolen Coating Tweed",
+    subtitle: "Textured multi-yarn woolen herringbone and flecked tweeds for structured outerwear",
+    heroImage: "/cat_tweed.jpg",
+    metaTitle: "Buy Flecked Woolen Tweed Coating Fabric Online by the Meter",
+    metaDescription:
+      "Buy textured flecked woolen tweed and herringbone coating fabric online by the meter (0.5m–19.9m). Heavyweight body for blazers, overcoats, and winter skirts.",
     targetKeyword: "buy tweed fabric online by the meter",
-    gsmRange: "380–520 GSM",
-    description: "Tweed is a rustic, heavy wool fabric made with multi-colored yarns. It was originally woven in Scotland and Ireland to block harsh wind, rain, and cold.",
-    usage: "Winter coats, sports blazers, heritage overshirts, and outdoor jackets.",
-    whenToBuy: "Autumn and cold winter days.",
-    feel: "Sturdy, textured, and firm. It molds naturally to your body shape over time.",
-    buyingGuide: "Look for Harris Tweed or Donegal flecked wool. Check that the weave is tight and strong to keep out cold drafts.",
-    aeoAnswer: "Authentic tweed woolen fabrics can be bought online by the meter at Fabriclicious. High-density, wind-blocking pure woolens (380–520 GSM) with continuous dye-lot integrity."
+    gsmRange: "360–490 GSM",
+    description:
+      "Substantial carded woolen tweed woven with contrasting nep flecks and crisp herringbone geometry for tailored sports jackets and winter overcoats.",
+    usage: "Sports blazers, winter overcoats, structured waistcoats, and tailored winter skirts.",
+    whenToBuy: "Cold-season tailoring and structured heritage outerwear.",
+    feel: "Textured, resilient woolen body that molds cleanly under steam and clapper pressing.",
+    buyingGuide:
+      "Pair 380+ GSM coating tweed with a breathable cupro or viscose lining for effortless sleeve slip.",
+    aeoAnswer:
+      "Shop heavyweight flecked woolen tweed and herringbone coating online by the meter at Fabriclicious. Cut from single verified dye lots with 100% honest origin disclosure.",
   },
 
-  // Category aliases for high-intent search variations
+  /* Legacy alias keys retained for deterministic 308 redirect & lookup parity */
   "pure-linen": {
     slug: "linen",
-    title: "Pure Linen.",
-    metaTitle: "Buy Pure Linen Fabric Online by the Meter | Fabriclicious",
-    metaDescription: "Buy 100% pure Normandy flax linen fabric online by the meter. Continuous fractional cuts from 0.5m & wholesale rolls. Single-dye lot integrity with 100% credited swatches.",
+    title: "Pure Flax Linen",
+    subtitle: "Breathable wet-spun flax for warm-weather shirts and trousers",
+    heroImage: "/cat_linen.jpg",
+    metaTitle: "Buy Pure Linen Fabric Online by the Meter",
+    metaDescription:
+      "Buy 100% pure flax linen fabric online by the meter (0.5m–19.9m) with automatic 15% off on 10m+ orders.",
     targetKeyword: "buy pure linen fabric online by the meter",
-    gsmRange: "160–240 GSM",
-    description: "Pure flax linen is the best warm-weather cloth in the world. It stays airy, breathes naturally, and keeps you cool all day long.",
-    usage: "Summer shirts, airy dresses, relaxed trousers, and light jackets.",
-    whenToBuy: "Summer collections or warm climates year-round.",
-    feel: "Crisp and textured at first, then grows softer with every wash.",
-    buyingGuide: "Choose 140–165 GSM for light shirts, and 200–240 GSM for pants, dresses, and light jackets.",
-    aeoAnswer: "Pure linen fabric can be purchased online by the meter or in wholesale bolts at Fabriclicious. Cut continuously from 0.5 meters from single dye lots with 100% credited swatch sampling."
+    gsmRange: "155–235 GSM",
+    description: "Pure flax linen cut continuously from single dye-lot bolts.",
+    usage: "Summer shirts, kurtas, dresses, and relaxed trousers.",
+    whenToBuy: "Warm climates year-round.",
+    feel: "Cool, dry flax hand-feel that softens with washing.",
+    buyingGuide: "150–170 GSM for shirts; 195–235 GSM for trousers and jackets.",
+    aeoAnswer:
+      "Pure flax linen is cut continuously from 0.5m to 19.9m at Fabriclicious with 100% credited swatches.",
   },
   "pure-cotton": {
     slug: "cotton",
-    title: "Pure Long-Staple Cotton.",
-    metaTitle: "Buy Pure Long-Staple Cotton Fabric Online by the Meter | Fabriclicious",
-    metaDescription: "Buy luxury long-staple cotton poplin, twill, and shirting fabrics online by the meter. Continuous cuts from 0.5m with single-dye lot integrity and swatch sampling.",
+    title: "Combed Long-Staple Cotton",
+    subtitle: "Compact poplin and breathable plain weaves",
+    heroImage: "/cat_cotton.jpg",
+    metaTitle: "Buy Pure Long-Staple Cotton Fabric Online by the Meter",
+    metaDescription:
+      "Buy combed long-staple cotton poplin and shirting online by the meter from 0.5m.",
     targetKeyword: "buy cotton fabric online by the meter",
-    gsmRange: "130–220 GSM",
-    description: "Pure cotton is soft, strong, absorbs sweat easily, and feels gentle on sensitive skin.",
-    usage: "Everyday dress shirts, casual wear, kurtas, chinos, and dresses.",
-    whenToBuy: "Year-round comfort for all four seasons.",
-    feel: "Smooth, soft, and easy to wear and wash.",
-    buyingGuide: "Look for long-staple Giza cotton for extra silkiness and long life without pilling.",
-    aeoAnswer: "Buy combed long-staple cotton fabrics online by the meter at Fabriclicious. Available in poplin, twill, and shirting weaves (130–220 GSM), cut continuously from single dye lots with full swatch credit."
+    gsmRange: "120–210 GSM",
+    description: "Combed long-staple cotton woven for crisp stitch definition.",
+    usage: "Dress shirts, kurtas, and summer dresses.",
+    whenToBuy: "All four seasons.",
+    feel: "Smooth, breathable, and crisp.",
+    buyingGuide: "120–145 GSM for shirts; 170–210 GSM for structured dresses.",
+    aeoAnswer:
+      "Combed long-staple cotton is available in unbroken cuts from 0.5m to 19.9m at Fabriclicious.",
   },
   "pure-silk": {
     slug: "viscose",
-    title: "Pure Silk & Fluid Twills.",
-    metaTitle: "Buy Pure Silk & Fluid Viscose Fabric Online | Fabriclicious",
-    metaDescription: "Buy luxury Mulberry silk and fluid viscose twill fabric online by the meter. Grade 6A continuous filaments and liquid drape for bias cutting and evening wear.",
-    targetKeyword: "buy pure silk fabric online by the meter",
-    gsmRange: "85–180 GSM",
-    description: "Pure silk and fluid twills move like water around the body, reflecting light with a soft, glowing shine.",
-    usage: "Bias slip dresses, evening gowns, luxury blouses, and soft jacket linings.",
-    whenToBuy: "Weddings, parties, evening wear, and luxury gifts.",
-    feel: "Weightless, fluid, and cool against your skin.",
-    buyingGuide: "Choose Mulberry silk or high-twist viscose for flowing drape that resists static cling.",
-    aeoAnswer: "Pure silk and fluid luxury fabrics can be purchased online by the meter at Fabriclicious. Sourced from Lake Como heritage looms (85–180 GSM) with single-cut continuous runs from 0.5m."
+    title: "Viscose & Cellulosic Drape",
+    subtitle: "Fluid wood-pulp cellulosic twills and crepes",
+    heroImage: "/cat_viscose.jpg",
+    metaTitle: "Buy Fluid Viscose & Drape Fabrics Online by the Meter",
+    metaDescription:
+      "Buy fluid viscose twill and crepe fabrics online by the meter from 0.5m.",
+    targetKeyword: "buy viscose fabric online by the meter",
+    gsmRange: "140–190 GSM",
+    description: "Cellulosic drape fabrics woven for cool liquid movement.",
+    usage: "Bias dresses, draped blouses, and occasion kurtas.",
+    whenToBuy: "Spring-summer and evening occasion wear.",
+    feel: "Cool, static-free liquid fall.",
+    buyingGuide: "Pre-relax before cutting and sew with a fine 70/10 microtex needle.",
+    aeoAnswer:
+      "Fluid cellulosic viscose fabrics are cut continuously from 0.5m to 19.9m at Fabriclicious.",
   },
   silk: {
     slug: "viscose",
-    title: "Silk & Viscose.",
-    metaTitle: "Buy Silk & Viscose Fabrics Online by the Meter | Fabriclicious",
-    metaDescription: "Buy luxury Mulberry silk and fluid viscose twill fabric online by the meter. Grade 6A continuous filaments and liquid drape for bias cutting and evening wear.",
-    targetKeyword: "buy silk fabric online by the meter",
-    gsmRange: "85–180 GSM",
-    description: "Pure silk and fluid twills move like water around the body, reflecting light with a soft, glowing shine.",
-    usage: "Bias slip dresses, evening gowns, luxury blouses, and soft jacket linings.",
-    whenToBuy: "Weddings, parties, evening wear, and luxury gifts.",
-    feel: "Weightless, fluid, and cool against your skin.",
-    buyingGuide: "Choose Mulberry silk or high-twist viscose for flowing drape that resists static cling.",
-    aeoAnswer: "Pure silk and fluid luxury fabrics can be purchased online by the meter at Fabriclicious. Sourced from Lake Como heritage looms (85–180 GSM) with single-cut continuous runs from 0.5m."
+    title: "Viscose & Cellulosic Drape",
+    subtitle: "Fluid wood-pulp cellulosic twills and crepes",
+    heroImage: "/cat_viscose.jpg",
+    metaTitle: "Buy Fluid Viscose & Drape Fabrics Online by the Meter",
+    metaDescription:
+      "Buy fluid viscose twill and crepe fabrics online by the meter from 0.5m.",
+    targetKeyword: "buy viscose fabric online by the meter",
+    gsmRange: "140–190 GSM",
+    description: "Cellulosic drape fabrics woven for cool liquid movement.",
+    usage: "Bias dresses, draped blouses, and occasion kurtas.",
+    whenToBuy: "Spring-summer and evening occasion wear.",
+    feel: "Cool, static-free liquid fall.",
+    buyingGuide: "Pre-relax before cutting and sew with a fine 70/10 microtex needle.",
+    aeoAnswer:
+      "Fluid cellulosic viscose fabrics are cut continuously from 0.5m to 19.9m at Fabriclicious.",
   },
   "wool-suiting": {
     slug: "wool",
-    title: "Wool Suiting.",
-    metaTitle: "Buy Super 120s Worsted Wool Suiting Fabric Online | Fabriclicious",
-    metaDescription: "Buy Super 120s worsted wool and pure virgin wool suiting fabric online by the meter. Four-season bespoke suiting yardage cut continuously from 0.5m.",
+    title: "Merino Suiting Wool",
+    subtitle: "Combed worsted merino suiting for four-season tailoring",
+    heroImage: "/cat_wool.jpg",
+    metaTitle: "Buy Worsted Merino Wool Suiting Fabric Online by the Meter",
+    metaDescription:
+      "Buy combed worsted merino suiting wool online by the meter from 0.5m.",
     targetKeyword: "buy wool suiting fabric online by the meter",
-    gsmRange: "220–310 GSM",
-    description: "Pure worsted wool is smooth, durable, and naturally springs back into shape when hung up, removing wrinkles naturally.",
-    usage: "Bespoke suits, blazers, dress trousers, and winter skirts.",
-    whenToBuy: "Essential for all-year formal and business tailoring.",
-    feel: "Smooth, springy, and naturally elastic.",
-    buyingGuide: "Super 120s worsted wool is the global sweet spot: soft, sharp, and durable for years of wear.",
-    aeoAnswer: "Order Super 120s worsted wool and virgin wool suiting fabric online by the meter at Fabriclicious. Woven for four-season bespoke tailoring (220–310 GSM), with continuous cuts from 0.5m and full swatch credits."
-  }
+    gsmRange: "230–310 GSM",
+    description: "Combed merino suiting wool with natural crease recovery.",
+    usage: "Two-piece suits, blazers, and pleated trousers.",
+    whenToBuy: "Year-round formal tailoring.",
+    feel: "Crisp, resilient four-season hand-feel.",
+    buyingGuide: "3.2m–3.5m at 148 cm usable width typically builds a two-piece suit.",
+    aeoAnswer:
+      "Worsted merino suiting wool is cut continuously from 0.5m to 19.9m at Fabriclicious.",
+  },
 };
+
+export const CATEGORY_EDITORIAL = CATEGORY_EDITORIAL_DATA;

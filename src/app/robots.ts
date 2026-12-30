@@ -6,7 +6,16 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/api/", "/account", "/onboarding"],
+        disallow: [
+          "/admin/",
+          "/api/",
+          "/account",
+          "/account/",
+          "/checkout",
+          "/checkout/",
+          "/login",
+          "/onboarding",
+        ],
       },
     ],
     sitemap: "https://www.fabriclicious.com/sitemap.xml",

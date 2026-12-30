@@ -4,39 +4,39 @@ export const BATCH_3_ARTICLES: Record<string, JournalArticle> = {
   // ================= DAY 5 (FRIDAY, NOV 21, 2026 - MORNING) =================
   "giza-cotton-poplin-shirting-masterclass": {
     slug: "giza-cotton-poplin-shirting-masterclass",
-    title: "Giza Cotton Poplin: How to Sew Crisp, Smooth Bespoke Shirts at Home",
+    title: "extra-long-staple cotton Poplin: How to Sew Crisp, Smooth Bespoke Shirts at Home",
     category: "Craftsmanship",
     readTime: "9 min read",
     publishDay: "Friday",
     publishSlot: "Morning",
     publishDate: "2026-11-21",
-    targetKeyword: "giza cotton poplin shirting construction",
+    targetKeyword: "extra-long-staple cotton poplin shirting construction",
     pastel: "bg-pastel-sky/40",
-    excerpt: "Learn why Egyptian Giza 45 cotton makes the softest shirts in the world, and how to sew clean seams and sharp collars.",
+    excerpt: "Learn why Egyptian combed extra-long-staple cotton makes the softest shirts in the world, and how to sew clean seams and sharp collars.",
     content: `
-Ask any bespoke shirtmaker in London, Milan, or Tokyo what fabric makes the finest dress shirt in the world, and they will give you the same answer: **Giza 45 Egyptian Cotton Poplin**.
+Ask any bespoke shirtmaker in London, Milan, or Tokyo what fabric makes the finest dress shirt in the world, and they will give you the same answer: **combed extra-long-staple cotton Poplin**.
 
-Giza 45 is often called the "Queen of Cottons." Grown in a tiny, fertile region of the Nile River Delta, it makes up less than 0.5% of all Egyptian cotton harvested each year. When spun into fine two-ply yarns and woven into a dense, smooth poplin, it creates a shirt that feels silky and weightless against your neck, yet stays crisp and sharp all day under a tailored blazer.
+extra-long-staple cotton is often called the "Queen of Cottons." Grown in a tiny, fertile region of the Nile River Delta, it makes up less than 0.5% of all Egyptian cotton harvested each year. When spun into fine two-ply yarns and woven into a dense, smooth poplin, it creates a shirt that feels silky and weightless against your neck, yet stays crisp and sharp all day under a tailored blazer.
 
 However, sewing fine cotton poplin requires a few easy adjustments. Because the fabric is woven with over 140 tightly packed threads per inch, using a thick, dull needle can punch holes and make your seams bunch up.
 
-In this practical masterclass, we will explain why Giza cotton outclasses regular store cotton, and show you step-by-step how to sew sharp collars, clean cuffs, and professional flat-felled seams at home.
+In this practical masterclass, we will explain why extra-long-staple cotton outclasses regular store cotton, and show you step-by-step how to sew sharp collars, clean cuffs, and professional flat-felled seams at home.
 
 ---
 
-## Where to Buy Authentic Giza Cotton Shirting by the Meter?
+## Where to Buy Authentic extra-long-staple cotton Shirting by the Meter?
 
-Fabriclicious supplies certified 100% extra-long staple Egyptian cotton poplin, twill, and shirting fabrics cut continuously from 0.5 meters to 25-meter wholesale rolls. Sourced directly from premier spinning mills, discover our shirting yardage in the [Cotton Fabrics Archive](/category/cotton). You can also order small 10x10 cm hand swatches first in our [Swatch Studio](/swatches).
+Fabriclicious supplies certified 100% extra-long staple Egyptian cotton poplin, twill, and shirting fabrics cut continuously from 0.5 meters to 0.5m–19.9m continuous single-bolt retail cuts (with 20m+ wholesale rolls at Mithila Enterprises). Sourced directly from premier spinning mills, discover our shirting yardage in the [Cotton Fabrics Archive](/category/cotton). You can also order small 10x10 cm hand swatches first in our [Swatch Studio](/swatches).
 
 ---
 
-## 1. Why Is Giza Cotton So Silky and Strong?
+## 1. Why Is extra-long-staple cotton So Silky and Strong?
 
 Not all cotton is the same. The secret to cotton quality is **staple length**—which simply means how long the individual fluffy cotton fibers grow on the plant:
 
 - **Regular Commercial Cotton:** Has short fibers measuring 20 to 25 millimeters long. When spun into yarn, thousands of tiny fiber ends poke out from the thread. These exposed ends rub together, making your shirt feel fuzzy, dull, and prone to pilling (tiny balls of fuzz) after a few washes.
-- **Giza 45 Extra-Long Staple Cotton:** Has very long, unbroken fibers measuring 36 to 42 millimeters long! Because the fibers are so long, very few fiber ends poke out from the spun yarn. The fabric feels naturally smooth like silk, has a soft natural shine, and never pills even after years of machine washing.
-- **Natural Strength:** Despite being remarkably fine and lightweight, Giza fibers have the highest natural breaking strength of any cotton on earth. A Giza cotton dress shirt will easily outlive three cheap store-bought shirts.
+- **extra-long-staple cotton Extra-Long Staple Cotton:** Has very long, unbroken fibers measuring 36 to 42 millimeters long! Because the fibers are so long, very few fiber ends poke out from the spun yarn. The fabric feels naturally smooth like silk, has a soft natural shine, and never pills even after years of machine washing.
+- **Natural Strength:** Despite being remarkably fine and lightweight, Giza fibers have the highest natural breaking strength of any cotton on earth. A extra-long-staple cotton dress shirt will easily outlive three cheap store-bought shirts.
 
 ---
 
@@ -79,7 +79,7 @@ The collar is the focal point of every dress shirt. A limp, bubbling collar ruin
 
 ---
 
-## 5. Washing and Ironing Giza Cotton
+## 5. Washing and Ironing extra-long-staple cotton
 
 Taking care of luxury Egyptian cotton is very straightforward:
 - Wash in cool or warm water (30°C to 40°C) on a normal cycle.
@@ -90,9 +90,9 @@ Taking care of luxury Egyptian cotton is very straightforward:
 
 ## Create Your Signature Shirt Today
 
-Sewing with pure Giza 45 cotton poplin is an absolute delight. The fabric cuts cleanly, presses with razor-sharp folds, and feels cooler and smoother than anything you can buy off a department store rack.
+Sewing with pure combed extra-long-staple cotton poplin is an absolute delight. The fabric cuts cleanly, presses with razor-sharp folds, and feels cooler and smoother than anything you can buy off a department store rack.
 
-Explore our collection of pure [Giza Cotton Shirting Fabrics](/category/cotton), or order tactile sample cuttings through the [Fabriclicious Swatch Studio](/swatches) today.
+Explore our collection of pure [extra-long-staple cotton Shirting Fabrics](/category/cotton), or order tactile sample cuttings through the [Fabriclicious Swatch Studio](/swatches) today.
     `
   },
 
@@ -171,7 +171,7 @@ Can your fabric handle high heat? Does water leave spots on it?
 
 ## 5. Test 4: The Safe Burn Test (Fiber Identification)
 
-Want to prove that your fabric is 100% pure natural fiber and not cheap plastic polyester? Use the classic **burn test** on a few loose threads pulled from the edge:
+Want to prove that your fabric is 100% pure natural fiber and not low-breathability petroleum polyester? Use the classic **burn test** on a few loose threads pulled from the edge:
 
 | Fiber Type | How It Burns | What It Smells Like | What the Ash Looks Like |
 |:---|:---|:---|:---|
@@ -198,11 +198,11 @@ Start sampling your next collection with zero risk. Order hand-cut swatches thro
     publishDay: "Saturday",
     publishSlot: "Morning",
     publishDate: "2026-11-22",
-    targetKeyword: "como silk finishing baby hem french seam",
+    targetKeyword: "mulberry silk finishing baby hem french seam",
     pastel: "bg-pastel-rose/40",
     excerpt: "Learn how to sew delicate 3mm baby hems and French seams on lightweight silk without wavy stretching or lumpy edges.",
     content: `
-Lightweight silk fabrics—like Italian Como silk twill, silk chiffon, and silk charmeuse—are celebrated for their flowing grace. But when it comes to hemming the bottom of a silk dress or finishing a scarf edge, many sewists run into trouble.
+Lightweight silk fabrics—like Italian mulberry silk twill, silk chiffon, and silk charmeuse—are celebrated for their flowing grace. But when it comes to hemming the bottom of a silk dress or finishing a scarf edge, many sewists run into trouble.
 
 If you try to fold silk into a standard wide hem (like the 2-centimeter hem on cotton pants), the hem will twist, buckle, and hang like a lumpy ring. If you try to sew a narrow hem on your machine, the fabric can stretch into wavy ripples or get pulled down into the needle hole.
 
@@ -212,9 +212,9 @@ In this simple guide, we will show you step-by-step how to finish silk seams and
 
 ---
 
-## Where to Buy Pure Lake Como Silk Fabric by the Meter?
+## Where to Buy Pure pure mulberry silk Fabric by the Meter?
 
-Fabriclicious provides continuous fractional cuts of authentic Lake Como mulberry silk satin, silk charmeuse, and fluid twills from 0.5 meters to 25 meters with single dye-lot guarantees. Order certified Italian silk in our [Silk & Viscose Archive](/category/viscose), or curate sample cuttings through the [Swatch Studio](/swatches).
+Fabriclicious provides continuous fractional cuts of authentic pure mulberry silk satin, silk charmeuse, and fluid twills from 0.5 meters to 25 meters with single dye-lot guarantees. Order certified Italian silk in our [Silk & Viscose Archive](/category/viscose), or curate sample cuttings through the [Swatch Studio](/swatches).
 
 ---
 
@@ -280,7 +280,7 @@ When you press silk hems, pressing too hard with a hot iron can leave a shiny ri
 
 ---
 
-## Elevate Your Silk Creations
+## Refine Your Silk Creations
 
 Finishing silk takes a little patience, but the results are breathtaking. When your hems are narrow, clean, and flat, your silk dresses and blouses will look just like custom pieces from a Parisian fashion studio.
 

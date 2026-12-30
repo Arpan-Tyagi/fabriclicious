@@ -1,57 +1,215 @@
-export const metadata = {
-  title: "Shipping & Fabric Delivery",
-  description: "Worldwide continuous bolt freight, temperature-controlled transit, and swatch sample delivery.",
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Shipping Rates, 85 cm Boxed-Core Packaging & 2026 Customs",
+  description:
+    "Transparent domestic India and DHL Express international fabric shipping rates, 84–85 cm double-fold boxed kraft-core packaging, and 2026 US/EU/UK/UAE customs disclosures.",
+  alternates: { canonical: "/shipping" },
 };
 
-export default function ShippingPage() {
+export default function ShippingPolicyPage() {
   return (
-    <div className="min-h-screen bg-linen py-16 px-6 sm:px-10 lg:px-16">
-      <div className="max-w-4xl mx-auto space-y-12">
-        <header className="space-y-4 border-b border-hemp pb-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-loam">
-            Shipping &amp; Fabric Care
-          </div>
-          <h1 className="font-serif text-4xl sm:text-5xl text-umber tracking-tight">
-            Shipping &amp; Secure Freight
+    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto space-y-10">
+        <header className="space-y-3 border-b border-[#DFDAD0] pb-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+            Okhla Dispatch Studio • New Delhi 110019
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl tracking-tight">
+            Shipping Rates, Archival Packaging &amp; Cross-Border Customs
           </h1>
-          <p className="font-sans text-sm text-umber/70 leading-relaxed">
-            Every retail continuous cut (0.5m–19.9m, with 15% off on 10m+) from Fabriclicious is wrapped in breathable acid-free glassine paper, secured on rolling tubes for delicate silks and wools, and protected in moisture-resistant exterior casing. For <strong>20m+ fresh rolls and surplus wholesale dispatches</strong>, visit{" "}
-            <a
-              href="https://mithilaenterprises.co.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-loam underline hover:text-umber"
-            >
-              Mithila Enterprises ↗
-            </a>
-            .
+          <p className="text-sm text-[#524E47] leading-relaxed">
+            Every swatch portfolio and continuous fabric cut is inspected under
+            5500K daylight and dispatched from our Okhla Estate Marg warehouse
+            within <strong>24 hours for swatches</strong> and{" "}
+            <strong>24–48 business hours for continuous yardage</strong>.
           </p>
         </header>
 
-        <section className="space-y-8 font-sans text-sm text-umber/80 leading-relaxed">
-          <div className="border border-hemp rounded-2xl p-8 bg-limestone space-y-4">
-            <h2 className="font-serif text-2xl text-umber">Swatch Sampling Delivery</h2>
-            <p>
-              Curated swatch sets are dispatched via priority airmail within 24 business hours. Typical transit times:
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Domestic (India):</strong> 2–4 business days via Express Courier.</li>
-              <li><strong>International (North America / UK / Europe / UAE):</strong> 4–7 business days via DHL Express.</li>
-              <li><strong>Swatch Investment Credit:</strong> 100% of your swatch fee is automatically applied as a credit toward any subsequent continuous yardage order of 2.0m or more.</li>
-            </ul>
-          </div>
-
-          <div className="border border-hemp rounded-2xl p-8 bg-limestone space-y-4">
-            <h2 className="font-serif text-2xl text-umber">Continuous Yardage Orders</h2>
-            <p>
-              To eliminate fold creases and preserve yarn integrity, fabrics ordered over 3.0 meters are rolled on reinforced recycled kraft cores rather than folded.
-            </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li><strong>Dispatch Window:</strong> All cuts are hand-measured and inspected within 48 hours of order confirmation.</li>
-              <li><strong>Tracking:</strong> Complete real-time tracking is provided via SMS and email with signature confirmation required upon delivery.</li>
-            </ul>
+        {/* Transparent Rate Table */}
+        <section className="space-y-4">
+          <h2 className="font-serif text-2xl">
+            1. Transparent Domestic &amp; International Shipping Rates
+          </h2>
+          <div className="overflow-x-auto border border-[#DFDAD0] bg-[#FCFAF6]">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead className="bg-[#EFECE4] font-mono">
+                <tr>
+                  <th className="p-3 border-b border-[#DFDAD0]">Service Tier</th>
+                  <th className="p-3 border-b border-[#DFDAD0]">Order Value</th>
+                  <th className="p-3 border-b border-[#DFDAD0]">Shipping Fee</th>
+                  <th className="p-3 border-b border-[#DFDAD0]">Estimated Transit</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DFDAD0] font-mono tabular-nums">
+                <tr>
+                  <td className="p-3 font-sans font-medium">India — Swatches Only</td>
+                  <td className="p-3">Under ₹1,999</td>
+                  <td className="p-3">₹49.00</td>
+                  <td className="p-3">2–4 business days</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-sans font-medium">India — Continuous Yardage</td>
+                  <td className="p-3">Under ₹1,999</td>
+                  <td className="p-3">₹149.00</td>
+                  <td className="p-3">1–2 days NCR • 2–4 days Metros • 4–6 days ROI</td>
+                </tr>
+                <tr className="bg-[#E5ECE8]/50">
+                  <td className="p-3 font-sans font-semibold text-[#2C5A43]">India — Free Insured Express</td>
+                  <td className="p-3">&ge; ₹1,999.00</td>
+                  <td className="p-3 font-semibold text-[#2C5A43]">FREE (₹0)</td>
+                  <td className="p-3">2–4 business days</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-sans font-medium">International — DHL Express (PLT)</td>
+                  <td className="p-3">Under $250 USD</td>
+                  <td className="p-3">$28.00 USD</td>
+                  <td className="p-3">4–7 business days worldwide</td>
+                </tr>
+                <tr className="bg-[#E5ECE8]/50">
+                  <td className="p-3 font-sans font-semibold text-[#2C5A43]">International — Free DHL Express</td>
+                  <td className="p-3">&ge; $250.00 USD</td>
+                  <td className="p-3 font-semibold text-[#2C5A43]">FREE ($0)</td>
+                  <td className="p-3">4–7 business days worldwide</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
+
+        {/* 84-85 cm Double-Fold Boxed Core Packaging Standard */}
+        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-4">
+          <h2 className="font-serif text-2xl">
+            2. Why Cuts Over 3.0m Ship on 84–85 cm Double-Fold Boxed Kraft Cores
+          </h2>
+          <p className="text-sm text-[#524E47] leading-relaxed">
+            Rolling 148–150 cm wide apparel cloth open-width produces 155–157 cm
+            cylindrical tubes that trigger DHL Express&apos;s January 2026{" "}
+            <strong>&gt; 100 cm Oversize Piece</strong> and{" "}
+            <strong>Cylindrical Non-Conveyable</strong> surcharges while
+            inflating volumetric weight.
+          </p>
+          <ul className="list-disc pl-5 text-xs text-[#524E47] space-y-2 leading-relaxed">
+            <li>
+              <strong>0.5m – 3.0m Cuts:</strong> Tissue-interleaved inside a
+              rigid 35×26×5–7 cm corrugated archival box so selvedges never
+              crush.
+            </li>
+            <li>
+              <strong>3.1m – 19.9m Cuts (Included Standard):</strong> Cleanly
+              book-folded once along the center grain onto an{" "}
+              <strong>84–85 cm kraft core</strong> encased inside a square
+              corrugated outer carton (longest side strictly &le; 100 cm),
+              reducing volumetric weight by 29%–35% with zero carrier oversize
+              penalty.
+            </li>
+            <li>
+              <strong>Optional Couture Open-Width Boxed Tube (+₹2,500):</strong>{" "}
+              Selectable at checkout for delicate bias-cut silks or high-pile
+              velvets that must travel full 155 cm open-width.
+            </li>
+          </ul>
+        </section>
+
+        {/* 2026 Global Customs & De Minimis Matrix */}
+        <section className="space-y-4">
+          <h2 className="font-serif text-2xl">
+            3. 2026 International Customs, De Minimis &amp; Export LUT Rules
+          </h2>
+          <p className="text-xs text-[#524E47] leading-relaxed">
+            All international orders export from New Delhi zero-rated for Indian
+            tax (<strong>0% IGST under Form GST RFD-11 LUT</strong>) with
+            DHL Paperless Trade (PLT) commercial invoices and 8-digit ITC-HS
+            codes. Destination import duties and VAT apply as follows:
+          </p>
+
+          <div className="overflow-x-auto border border-[#DFDAD0] bg-[#FCFAF6]">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead className="bg-[#EFECE4] font-mono">
+                <tr>
+                  <th className="p-3 border-b border-[#DFDAD0]">Destination</th>
+                  <th className="p-3 border-b border-[#DFDAD0]">2026 Customs &amp; VAT Regime</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DFDAD0] text-[#524E47]">
+                <tr>
+                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">United States</td>
+                  <td className="p-3">
+                    The $800 Section 321 de minimis exemption was suspended on
+                    August 29, 2025. All commercial textile parcels are assessed
+                    applicable US HTS Chapter 50–60 import duty and DHL
+                    clearance fees prior to delivery.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">European Union</td>
+                  <td className="p-3">
+                    The €150 duty relief was abolished on July 1, 2026 (Council
+                    Regulation (EU) 2026/382). Consignments &le; €150 carry a €3
+                    flat customs duty per tariff-classification item plus
+                    member-state import VAT; invoices include mandatory EU
+                    3-PID identifiers.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">United Kingdom</td>
+                  <td className="p-3">
+                    Direct B2C retail orders &gt; £135 (or UK VAT-registered B2B
+                    orders supplying a valid GB VAT ID) clear import VAT and
+                    textile duty at the UK border via DHL Express. Orders under
+                    £135 require seller NETP VAT collection and are paused until
+                    UK VAT registration activates.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">UAE (Dubai)</td>
+                  <td className="p-3">
+                    Under Dubai Customs Notice 16/2026 (August 3, 2026),
+                    e-commerce parcels up to AED 1,000 CIF qualify for Dubai
+                    customs duty relief; 5% UAE import VAT and standard
+                    declaration fees apply.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">Australia &amp; Canada</td>
+                  <td className="p-3">
+                    Australia: A$1,000 import threshold. Canada: CAD 20 courier
+                    de minimis threshold (Canadian GST/HST and textile duty
+                    collected by DHL prior to delivery).
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div className="bg-[#EFECE4] border border-[#DFDAD0] p-5 text-xs flex flex-wrap items-center justify-between gap-4">
+          <span>
+            Need <strong>20m+ wholesale rolls</strong>, sea/air freight quotes,
+            or FOB Delhi export documentation?
+          </span>
+          <a
+            href="https://mithilaenterprises.co.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono uppercase tracking-wider underline text-[#1F1D1A]"
+          >
+            Mithila Enterprises Trade Desk &rarr;
+          </a>
+        </div>
+
+        <p className="text-xs text-[#69645B]">
+          Questions before ordering?{" "}
+          <Link href="/contact" className="underline text-[#1F1D1A]">
+            Contact our Okhla cutting desk
+          </Link>{" "}
+          or review our{" "}
+          <Link href="/returns" className="underline text-[#1F1D1A]">
+            Cut-Goods Return Policy
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

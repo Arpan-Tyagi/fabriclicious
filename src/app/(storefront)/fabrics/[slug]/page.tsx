@@ -1,49 +1,42 @@
-import { createClient } from "@/lib/supabase/server";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MacroWeaveLoupe } from "@/components/MacroWeaveLoupe";
+import { MessageCircle, ShieldCheck, Truck } from "lucide-react";
+import {
+  getEffectiveUsdInrRate,
+  getFabricBySlug,
+} from "@/lib/dal/catalog";
 import { FabricCutSelector } from "@/components/FabricCutSelector";
+import {
+  GarmentYardageEstimator,
+  PdpVisualGallery,
+} from "@/components/PdpInteractiveModules";
 
-export const revalidate = 86400;
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const supabase = await createClient();
-  const { data: product } = await supabase
-    .from("products")
-    .select("title, description, gsm, weave, variants:product_variants (images)")
-    .eq("slug", slug)
-    .single();
+  const fabric = await getFabricBySlug(slug);
+  if (!fabric) {
+    return { title: "Fabric Not Found" };
+  }
 
-  const formattedTitle =
-    product?.title ||
-    slug
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
-
-  const specSummary =
-    product?.gsm || product?.weave
-      ? ` (${[product.gsm ? `${product.gsm} GSM` : null, product.weave || null].filter(Boolean).join(", ")})`
-      : "";
-
-  const description =
-    product?.description?.slice(0, 155) ||
-    `Buy ${formattedTitle}${specSummary} online by the meter in India. Continuous cuts from 0.5m, single dye-lot matching, and credited swatch sampling.`;
-
-  const rawImage = product?.variants?.[0]?.images?.[0] || "/placeholder-fabric.jpg";
-  const ogImage = rawImage.startsWith("http")
-    ? rawImage
-    : `https://www.fabriclicious.com${rawImage.startsWith("/") ? "" : "/"}${rawImage}`;
+  const description = `${fabric.compositionSummary} • ${fabric.gsm} GSM • ${fabric.usableWidthCm} cm usable width. Continuous single-bolt cuts from 0.5m to 19.9m (15% off 10m+) and ₹149 credited daylight swatches.`;
+  const ogImage = fabric.heroImageUrl.startsWith("http")
+    ? fabric.heroImageUrl
+    : `https://www.fabriclicious.com${fabric.heroImageUrl}`;
 
   return {
-    title: `Buy ${formattedTitle} Online by the Meter`,
-    description,
+    title: `${fabric.title} (${fabric.gsm} GSM)`,
+    description: description.slice(0, 158),
     alternates: {
       canonical: `/fabrics/${slug}`,
     },
     openGraph: {
-      title: `Buy ${formattedTitle} Online by the Meter | Fabriclicious`,
-      description,
+      title: `${fabric.title} | Fabriclicious`,
+      description: description.slice(0, 158),
       url: `https://www.fabriclicious.com/fabrics/${slug}`,
       images: [ogImage],
     },
@@ -56,50 +49,46 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const supabase = await createClient();
+  const [fabric, effectiveInrPerUsd] = await Promise.all([
+    getFabricBySlug(slug),
+    getEffectiveUsdInrRate(),
+  ]);
 
-  const { data: product } = await supabase
-    .from("products")
-    .select(`
-      *,
-      variants:product_variants (*)
-    `)
-    .eq("slug", slug)
-    .single();
-
-  if (!product) {
+  if (!fabric) {
     notFound();
   }
 
-  const defaultImage = product.variants?.[0]?.images?.[0] || "/placeholder-fabric.jpg";
-  const absoluteImageUrl = defaultImage.startsWith("http")
-    ? defaultImage
-    : `https://www.fabriclicious.com${defaultImage.startsWith("/") ? "" : "/"}${defaultImage}`;
-  const pricePerMeter = product.base_price_per_meter || product.variants?.[0]?.price_per_meter || 0;
+  const absoluteImageUrl = fabric.heroImageUrl.startsWith("http")
+    ? fabric.heroImageUrl
+    : `https://www.fabriclicious.com${fabric.heroImageUrl}`;
 
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.title || "Premium Continuous Fabric",
-    description: product.description || "Continuous natural fabric cut from 0.5 meters.",
+    name: fabric.title,
+    sku: fabric.sku,
+    description: fabric.description,
     image: absoluteImageUrl,
     brand: {
       "@type": "Brand",
       name: "Fabriclicious",
     },
-    material: product.weave || "Natural Fiber",
+    material: fabric.compositionSummary,
     offers: {
       "@type": "Offer",
-      url: `https://www.fabriclicious.com/fabrics/${slug}`,
+      url: `https://www.fabriclicious.com/fabrics/${fabric.slug}`,
       priceCurrency: "INR",
-      price: pricePerMeter,
+      price: fabric.pricePerMeterInr,
       priceValidUntil: "2027-12-31",
       itemCondition: "https://schema.org/NewCondition",
-      availability: "https://schema.org/InStock",
+      availability: fabric.inStock
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "IN",
-        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
         merchantReturnDays: 14,
         returnMethod: "https://schema.org/ReturnByMail",
         returnFees: "https://schema.org/FreeReturn",
@@ -108,121 +97,256 @@ export default async function ProductDetailPage({
     additionalProperty: [
       {
         "@type": "PropertyValue",
-        name: "GSM (Weight)",
-        value: `${product.gsm || 82} GSM`,
+        name: "Fiber Composition",
+        value: fabric.compositionSummary,
       },
       {
         "@type": "PropertyValue",
-        name: "Usable Width",
-        value: `${product.width_cm || 140} cm`,
+        name: "Measured GSM",
+        value: `${fabric.gsm} GSM (±5%)`,
       },
       {
         "@type": "PropertyValue",
-        name: "Weave Structure",
-        value: product.weave || "Satin Weave",
+        name: "Usable Width (Panna)",
+        value: `${fabric.usableWidthCm} cm (Total ${fabric.totalWidthCm} cm)`,
+      },
+      {
+        "@type": "PropertyValue",
+        name: "Expected Shrinkage",
+        value: fabric.shrinkagePct,
       },
     ],
   };
 
+  const whatsappVideoUrl = `https://wa.me/919818555220?text=${encodeURIComponent(
+    `Hello Fabriclicious Okhla Cutting Studio — could you share a 15-second natural-daylight drape video of "${fabric.title}" (SKU ${fabric.sku}, Bolt ${fabric.primaryBolt?.rollCode || "Active"}) before I place my cut order?`
+  )}`;
+
   return (
-    <div className="flex flex-col lg:flex-row min-h-screen">
+    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-10 md:py-14 px-4 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
 
-      {/* Left: 400% Macro Weave Loupe */}
-      <div className="w-full lg:w-1/2 h-[60vh] lg:h-screen sticky top-0 bg-limestone">
-        <MacroWeaveLoupe imageSrc={defaultImage} />
-      </div>
+      <div className="max-w-[1360px] mx-auto">
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 font-mono text-xs text-[#69645B] flex flex-wrap items-center gap-2"
+        >
+          <Link href="/" className="hover:text-[#1F1D1A]">
+            Home
+          </Link>
+          <span>/</span>
+          <Link href="/fabrics" className="hover:text-[#1F1D1A]">
+            Fabrics
+          </Link>
+          <span>/</span>
+          <Link
+            href={`/category/${fabric.categorySlug}`}
+            className="hover:text-[#1F1D1A] capitalize"
+          >
+            {fabric.categorySlug}
+          </Link>
+          <span>/</span>
+          <span className="text-[#1F1D1A]">{fabric.title}</span>
+        </nav>
 
-      {/* Right: Product Details & FabricCutSelector */}
-      <div className="w-full lg:w-1/2 p-8 md:p-16 lg:p-24 bg-linen">
-        <div className="max-w-xl mx-auto">
-          <div className="mb-12">
-            <div className="font-mono text-[11px] md:text-xs uppercase tracking-[0.2em] text-loam mb-6 flex items-center gap-3">
-              <span>100% NATURAL LUXURY FIBER</span>
-              <span className="text-hemp">{"//"}</span>
-              <span>EUROPEAN HERITAGE MILLS</span>
-            </div>
-            <h1 className="font-serif text-5xl md:text-7xl tracking-tighter mb-6 leading-none">
-              {product.title}
-            </h1>
-            <blockquote className="pl-5 border-l-2 border-hemp mb-6 py-1">
-              <p className="font-serif text-xl md:text-2xl italic text-umber/90 leading-relaxed">
-                Single-bolt continuous cut curated from Europe&apos;s heritage family looms.
-              </p>
-            </blockquote>
-            <p className="font-sans text-base md:text-lg text-umber/70 leading-relaxed mb-8">
-              {product.description}
-            </p>
-
-            <div className="grid grid-cols-2 gap-y-4 font-mono text-xs uppercase tracking-widest text-umber/60 border-t border-b border-hemp py-6">
-              <div>Weight</div>
-              <div className="text-umber">{product.gsm} GSM</div>
-              <div>Weave</div>
-              <div className="text-umber">{product.weave}</div>
-              <div>Drape</div>
-              <div className="text-umber">{product.drape?.replace("_", " ")}</div>
-              <div>Width</div>
-              <div className="text-umber">{product.width_cm} cm</div>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Module 1: 4-Asset Visual Gallery + Calibration Note */}
+          <div className="lg:col-span-6 lg:sticky lg:top-24">
+            <PdpVisualGallery
+              title={fabric.title}
+              heroImageUrl={fabric.heroImageUrl}
+              macroWeaveUrl={fabric.macroWeaveUrl}
+              drapeImageUrl={fabric.drapeImageUrl}
+              drapeVideoUrl={fabric.drapeVideoUrl}
+              usableWidthCm={fabric.usableWidthCm}
+              gsm={fabric.gsm}
+            />
           </div>
 
-          <FabricCutSelector product={product} variant={product.variants?.[0]} />
-
-          {/* Structured Fabric Technical Accordion */}
-          <div className="mt-16 space-y-6">
-            <h3 className="font-serif text-2xl text-umber">Fabric Specifications</h3>
-
-            <div className="border border-hemp rounded-2xl overflow-hidden bg-limestone">
-              <div className="p-6 border-b border-hemp">
-                <h4 className="font-mono text-xs uppercase tracking-widest text-loam mb-4">
-                  Mechanical &amp; Physical Parameters
-                </h4>
-                <ul className="space-y-3 font-sans text-sm text-umber/80">
-                  <li>
-                    <strong className="text-umber font-medium">Fiber Composition:</strong> 100%
-                    High-Grade Natural Fibers.
-                  </li>
-                  <li>
-                    <strong className="text-umber font-medium">Weight &amp; Density:</strong>{" "}
-                    {product.gsm} GSM (Grams per Square Meter).
-                  </li>
-                  <li>
-                    <strong className="text-umber font-medium">Usable Width:</strong>{" "}
-                    {product.width_cm} cm within selvage boundaries.
-                  </li>
-                  <li>
-                    <strong className="text-umber font-medium">Weave Type:</strong> {product.weave}.
-                  </li>
-                  <li>
-                    <strong className="text-umber font-medium">Drape Coefficient:</strong> Grade 01
-                    &mdash; Fluid Fall Dynamics.
-                  </li>
-                </ul>
+          {/* Right Column: Modules 2..6 */}
+          <div className="lg:col-span-6 space-y-8">
+            {/* Title, Plain Fiber Disclosure & Description */}
+            <header className="space-y-3 border-b border-[#DFDAD0] pb-6">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#69645B]">
+                <span>{fabric.compositionSummary}</span>
+                <span>•</span>
+                <span className="tabular-nums">{fabric.gsm} GSM (±5%)</span>
+                <span>•</span>
+                <span className="tabular-nums">SKU {fabric.sku}</span>
               </div>
 
-              <div className="p-6 border-b border-hemp">
-                <h4 className="font-mono text-xs uppercase tracking-widest text-loam mb-4">
-                  Tailor&apos;s Machine &amp; Calibration
-                </h4>
-                <ul className="space-y-3 font-sans text-sm text-umber/80">
-                  <li>
-                    <strong className="text-umber font-medium">Needle Selection:</strong> Schmetz
-                    Microtex or Universal matched to GSM density.
-                  </li>
-                  <li>
-                    <strong className="text-umber font-medium">Pressing Protocol:</strong> Low to
-                    medium dry heat with natural press cloth.
-                  </li>
-                  <li>
-                    <strong className="text-umber font-medium">Recommended Seam Finishes:</strong>{" "}
-                    French seams or flat-felled tailored edges.
-                  </li>
-                </ul>
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#1F1D1A] leading-[1.1]">
+                {fabric.title}
+              </h1>
+
+              <p className="text-base text-[#524E47] leading-relaxed">
+                {fabric.description}
+              </p>
+            </header>
+
+            {/* Module 3: Single-Bolt Continuous Cut Selector */}
+            <FabricCutSelector
+              fabric={fabric}
+              effectiveInrPerUsd={effectiveInrPerUsd}
+            />
+
+            {/* Module 6A: Live Daylight WhatsApp Video Inspection CTA */}
+            <div className="bg-[#EFECE4] border border-[#DFDAD0] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#1F1D1A] font-semibold">
+                  Want to check shade &amp; fall in real daylight before cutting?
+                </p>
+                <p className="text-xs text-[#524E47]">
+                  Our Okhla cutting table sends a live 15-second natural-window
+                  drape video of Bolt{" "}
+                  <span className="font-mono">
+                    {fabric.primaryBolt?.rollCode || "Active"}
+                  </span>{" "}
+                  on WhatsApp.
+                </p>
               </div>
+              <a
+                href={whatsappVideoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 py-2.5 bg-[#FCFAF6] border border-[#8B8478] text-[#1F1D1A] font-mono text-xs uppercase tracking-wider hover:border-[#1F1D1A] transition-colors inline-flex items-center gap-2 shrink-0"
+              >
+                <MessageCircle className="w-4 h-4 text-[#2D4239]" />
+                Request Bolt Video
+              </a>
             </div>
+
+            {/* Module 2: Standardized Truth Spec Table (IBM Plex Mono tabular-nums) */}
+            <section
+              aria-labelledby="spec-heading"
+              className="bg-[#FCFAF6] border border-[#DFDAD0]"
+            >
+              <div className="px-5 py-3.5 border-b border-[#DFDAD0] bg-[#EFECE4] flex items-center justify-between">
+                <h2
+                  id="spec-heading"
+                  className="font-serif text-lg text-[#1F1D1A]"
+                >
+                  Calibrated Textile Specification Sheet
+                </h2>
+                <span className="font-mono text-[11px] text-[#69645B] tabular-nums">
+                  HSN {fabric.hsnCode}
+                </span>
+              </div>
+
+              <dl className="divide-y divide-[#DFDAD0] text-xs">
+                {[
+                  ["Exact Fiber Disclosure", fabric.compositionSummary],
+                  [
+                    "Fiber Classification",
+                    fabric.fiberClass.replace(/_/g, " ").toUpperCase(),
+                  ],
+                  ["Calibrated Weight", `${fabric.gsm} GSM (±5% mill tolerance)`],
+                  [
+                    "Total Roll Width",
+                    `${fabric.totalWidthCm} cm (${(fabric.totalWidthCm / 2.54).toFixed(1)} in)`,
+                  ],
+                  [
+                    "Usable Stitchable Width (Panna)",
+                    `${fabric.usableWidthCm} cm (${(fabric.usableWidthCm / 2.54).toFixed(1)} in — selvedges excluded)`,
+                  ],
+                  ["Weave Construction", fabric.weave],
+                  ["Opacity & Lining", fabric.opacity],
+                  ["Expected Relaxation Shrinkage", fabric.shrinkagePct],
+                  ["Wash & Pressing Protocol", fabric.careInstructions],
+                  ["Verified Mill / Cluster Origin", fabric.origin],
+                  [
+                    "Recommended Garments",
+                    fabric.bestSuitedFor.join(" • "),
+                  ],
+                ].map(([label, val]) => (
+                  <div
+                    key={label}
+                    className="px-5 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4"
+                  >
+                    <dt className="sm:col-span-5 font-mono text-[#69645B]">
+                      {label}
+                    </dt>
+                    <dd className="sm:col-span-7 font-mono text-[#1F1D1A] tabular-nums">
+                      {val}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            {/* Module 4: Inline Garment Yardage Calculator */}
+            <GarmentYardageEstimator usableWidthCm={fabric.usableWidthCm} />
+
+            {/* Module 5: Expandable Shipping, 2026 Customs & Cut-Goods Return Guarantee */}
+            <details className="bg-[#FCFAF6] border border-[#DFDAD0] group">
+              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1F1D1A]">
+                <span className="inline-flex items-center gap-2">
+                  <Truck className="w-4 h-4 text-[#2D4239]" />
+                  Archival Packaging, Shipping Rates &amp; 2026 Customs
+                </span>
+                <span className="font-mono text-xs text-[#69645B] group-open:rotate-45 transition-transform duration-150">
+                  +
+                </span>
+              </summary>
+              <div className="px-5 pb-5 pt-3 border-t border-[#DFDAD0] space-y-2.5 text-xs text-[#524E47] leading-relaxed">
+                <p>
+                  <strong>Domestic India:</strong> Free insured delivery on
+                  orders &ge; ₹1,999 (₹149 below ₹1,999; ₹49 swatches-only).
+                  Dispatched from Okhla, New Delhi in 24–48 business hours
+                  (transit: 2–4 business days).
+                </p>
+                <p>
+                  <strong>84–85 cm Double-Fold Boxed Core (&gt; 3.0m):</strong>{" "}
+                  Cuts above 3.0 meters are book-folded once along the center
+                  grain onto an 84–85 cm kraft core inside a square outer carton
+                  (&le; 100 cm), preventing hard creases while eliminating DHL
+                  Express &gt; 100 cm Oversize fees.
+                </p>
+                <p>
+                  <strong>International Export (0% Indian IGST under LUT):</strong>{" "}
+                  $28 flat DHL Express (Free &ge; $250). Destination import
+                  VAT/customs duties apply under 2026 US, EU (€3/item duty
+                  &le; €150), UK (&gt; £135), and UAE rules.{" "}
+                  <Link href="/shipping" className="underline text-[#1F1D1A]">
+                    View full shipping &amp; customs table &rarr;
+                  </Link>
+                </p>
+              </div>
+            </details>
+
+            <details className="bg-[#FCFAF6] border border-[#DFDAD0] group">
+              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1F1D1A]">
+                <span className="inline-flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#2D4239]" />
+                  Cut-Goods Cancellation &amp; 14-Day Defect Guarantee
+                </span>
+                <span className="font-mono text-xs text-[#69645B] group-open:rotate-45 transition-transform duration-150">
+                  +
+                </span>
+              </summary>
+              <div className="px-5 pb-5 pt-3 border-t border-[#DFDAD0] space-y-2 text-xs text-[#524E47] leading-relaxed">
+                <p>
+                  <strong>Before Cutting (Before Cutting):</strong> Full 100%
+                  cancellation and refund with zero restocking fee before shears
+                  touch your reserved bolt.
+                </p>
+                <p>
+                  <strong>After Delivery (14-Day Inspection Window):</strong>{" "}
+                  Because custom meterage is cut specifically to your pattern
+                  length, post-cut returns apply to verified weave flaws,
+                  stains, GSM/width variance beyond ±5%, or wrong dye-lot
+                  dispatch—resolved with free pickup and a 100% replacement or
+                  Section 34 GST refund.{" "}
+                  <Link href="/returns" className="underline text-[#1F1D1A]">
+                    Read full return policy &rarr;
+                  </Link>
+                </p>
+              </div>
+            </details>
           </div>
         </div>
       </div>

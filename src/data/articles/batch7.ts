@@ -74,7 +74,7 @@ Check opacity and softness in real daylight first. Order 10×10 cm samples from 
 
 Not all cotton poplins feel equal. Two fabrics listed as "100% Cotton" can behave very differently after five washes. Look for these four trust signals before clicking buy:
 
-1. **Long-staple combed yarns:** Longer cotton fibers (like Giza or Supima cotton) produce smoother, silkier cloth that resists pilling and tearing far better than cheap short-staple blends.
+1. **Long-staple combed yarns:** Longer cotton fibers (like Giza or extra-long-staple combed cotton) produce smoother, silkier cloth that resists pilling and tearing far better than cheap short-staple blends.
 2. **Thread density & GSM clarity:** Always check exact GSM weight so a white office shirt never arrives semi-transparent. Read our [Fabric GSM Chart & Weight Guide](/journal/fabric-gsm-weight-selection-guide) for quick comparisons.
 3. **Single dye-lot guarantee:** When sewing coordinated shirts, kurtas, and bottoms—or small boutique runs—ensure your full meterage is cut continuously from one verified dye lot.
 4. **Pre-tested shrinkage notes:** Quality combed cotton shrinks only **3% to 4%** in cool water, keeping cuffs and hems accurate after washing.
@@ -263,7 +263,7 @@ Instead of buying 300 meters of one fabric blindly, follow this 3-step studio la
 
 - **Week 1 (Sample Testing):** Order 10×10 cm swatches from our [Swatch Studio](/swatches) to approve hand-feel, drape, and daylight color.
 - **Week 2 (Prototyping):** Buy **2 to 3 meters** per hero shade to sew fit samples and photograph lookbooks.
-- **Week 3 (Micro-Production):** Order **10 to 25 meters (1 roll)** of your top-performing shades from **one verified dye lot** so all customer orders match seamlessly.
+- **Week 3 (Micro-Production):** Order **10 to 25 meters (1 roll)** of your top-performing shades from **one verified dye lot** so all customer orders match cleanly.
 
 Check our complete [Low-MOQ Wholesale Sourcing Guide](/journal/wholesale-fabric-low-moq-sourcing-guide) for pricing tiers and GST invoicing details.
 
@@ -427,7 +427,7 @@ Large aggregators pull yardage from multiple regional sellers and mix leftover c
 No—two fabrics that start slightly different in shade usually stay different in shade even after ten washes. Ordering continuous single dye-lot cuts up front is the only guaranteed fix.
 
 **Is there a quick way to check shade consistency at home?**  
-Hold two sections of fabric together edge-to-edge outdoors in soft shaded daylight (avoid harsh direct sun glare). Your eyes will immediately notice any warm-vs-cool undertone shift before you make the first cut. Always double-check collar, cuff, and sleeve pieces together so finished garments look uniform inside and out. Taking two extra minutes under daylight before cutting protects hours of careful tailoring and ensures every seam looks seamlessly matched.
+Hold two sections of fabric together edge-to-edge outdoors in soft shaded daylight (avoid harsh direct sun glare). Your eyes will immediately notice any warm-vs-cool undertone shift before you make the first cut. Always double-check collar, cuff, and sleeve pieces together so finished garments look uniform inside and out. Taking two extra minutes under daylight before cutting protects hours of careful tailoring and ensures every seam looks cleanly matched.
     `
   },
 
@@ -664,7 +664,7 @@ Dark brown or smoked horn buttons complement charcoal, navy, forest green, and e
 Yes! Gently hover steam over both sides and let the roll rest flat overnight before cutting. This relaxes tension stored on the bolt so lapels, vents, and hems stay dead-flat season after season.
 
 **Can tweed be tailored without heavy shoulder pads?**  
-Absolutely—modern soft-shoulder construction pairs beautifully with mid-weight **360–420 GSM** wool tweed, creating an easy, comfortable drape that works seamlessly over casual knitwear or crisp button-down shirts. Ask your tailor for light breathable chest canvas so the jacket molds naturally to your frame over time. Pair it with horn buttons and breathable viscose sleeve lining for an effortless coat you will reach for every single winter.
+Absolutely—modern soft-shoulder construction pairs beautifully with mid-weight **360–420 GSM** wool tweed, creating an easy, comfortable drape that works cleanly over casual knitwear or crisp button-down shirts. Ask your tailor for light breathable chest canvas so the jacket molds naturally to your frame over time. Pair it with horn buttons and breathable viscose sleeve lining for an effortless coat you will reach for every single winter.
     `
   },
 
@@ -745,7 +745,7 @@ Put together your focused 5-swatch tray inside the [Fabriclicious Swatch Studio]
 
 ## 5. How Your 100% Swatch Credit Works
 
-- **Step 1:** Choose up to **5 swatches** in our [Swatch Studio](/swatches) (₹4 each / ₹20 box).
+- **Step 1:** Choose up to **5 swatches** in our [Swatch Studio](/swatches) (₹149 each / ₹599 5-swatch box).
 - **Step 2:** Inspect hand-feel, GSM, opacity, and daylight shade comfortably at home or in your studio.
 - **Step 3:** Come back and order **2.0 meters or more** of continuous yardage—your swatch fee is **credited back automatically at checkout**.
 

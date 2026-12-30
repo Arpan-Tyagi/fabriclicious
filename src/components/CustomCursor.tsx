@@ -8,7 +8,11 @@ export function CustomCursor() {
   const { cursorState } = useCursor();
   const shouldReduceMotion = useReducedMotion();
   const [isVisible, setIsVisible] = useState(false);
-  const [isTouchOnly, setIsTouchOnly] = useState(false);
+  const [isTouchOnly, setIsTouchOnly] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(hover: none) and (pointer: coarse)").matches
+      : false
+  );
   const [hasMoved, setHasMoved] = useState(false);
 
   // Hardware Dot Motion Values (Instant hardware tracking)
@@ -29,7 +33,6 @@ export function CustomCursor() {
 
     // Detect true touch-only devices (where hover is not supported at all)
     const touchOnlyQuery = window.matchMedia("(hover: none) and (pointer: coarse)");
-    setIsTouchOnly(touchOnlyQuery.matches);
 
     const handleMediaChange = (e: MediaQueryListEvent) => {
       setIsTouchOnly(e.matches);

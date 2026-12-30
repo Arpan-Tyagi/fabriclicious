@@ -1,15 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
-
 interface CategoryEditorialProps {
   data: {
     title: string;
+    gsmRange?: string;
     description: string;
     usage: string;
     whenToBuy: string;
@@ -19,77 +13,46 @@ interface CategoryEditorialProps {
 }
 
 export function CategoryEditorial({ data }: CategoryEditorialProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    if (!containerRef.current) return;
-
-    const tl = gsap.timeline();
-
-    tl.fromTo(
-      ".ed-title-line",
-      { y: 150, opacity: 0, rotateZ: 5 },
-      { y: 0, opacity: 1, rotateZ: 0, duration: 1.6, ease: "power4.out", stagger: 0.1 }
-    )
-    .fromTo(
-      ".ed-desc",
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" },
-      "-=1.2"
-    )
-    .fromTo(
-      ".ed-detail",
-      { opacity: 0, x: -20 },
-      { opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: "power2.out" },
-      "-=0.8"
-    );
-
-    // Parallax effect on scroll
-    ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: "top 80%",
-      end: "bottom top",
-      animation: gsap.to(".ed-content", { y: 120, opacity: 0.3, ease: "none" }),
-      scrub: 1,
-    });
-  }, { scope: containerRef });
-
   return (
-    <div ref={containerRef} className="relative pt-32 pb-24 md:pt-48 md:pb-32 px-6 md:px-10 min-h-[80vh] flex flex-col justify-center overflow-hidden border-b border-hemp bg-limestone">
-      <div className="ed-content max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
-        
-        {/* Left: Giant Title & Desc */}
-        <div className="lg:col-span-7">
-          <div className="overflow-hidden pb-4 mb-6">
-            <h1 className="ed-title-line font-serif text-[clamp(4rem,12vw,12rem)] leading-[0.85] tracking-tighter text-umber">
-              {data.title}
-            </h1>
-          </div>
-          <p className="ed-desc font-sans text-xl md:text-3xl text-umber/70 leading-relaxed max-w-3xl font-light">
+    <section className="py-14 md:py-20 px-6 sm:px-10 lg:px-12 border-b border-[#DFDAD0] bg-surface">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Left: Discipline Title & Plain-Language Overview */}
+        <div className="lg:col-span-6 space-y-5">
+          {data.gsmRange && (
+            <span className="inline-block font-mono text-eyebrow uppercase tracking-[0.2em] text-pine bg-[#E5ECE8] border border-pine/20 px-3 py-1 rounded-full tabular-nums">
+              Weight Window • {data.gsmRange}
+            </span>
+          )}
+          <h1 className="font-serif text-display leading-[1.06] tracking-[-0.02em] text-[#1F1D1A]">
+            {data.title}
+          </h1>
+          <p className="font-sans text-lead text-[#524E47] leading-relaxed max-w-2xl">
             {data.description}
           </p>
         </div>
 
-        {/* Right: Details */}
-        <div className="lg:col-span-5 flex flex-col justify-end space-y-10">
+        {/* Right: 4 Structured Tailoring Cards (Full 1px Selvedge Perimeter, Zero Side-Tab Slop) */}
+        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
-            { label: "Usage", value: data.usage },
-            { label: "When to buy", value: data.whenToBuy },
-            { label: "Hand-feel", value: data.feel },
-            { label: "Buying guide", value: data.buyingGuide },
-          ].map((item, idx) => (
-            <div key={idx} className="ed-detail border-l border-umber/20 pl-6">
-              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-umber/50 mb-3">
+            { label: "Recommended Garments", value: data.usage },
+            { label: "Climate & Season", value: data.whenToBuy },
+            { label: "Hand-Feel & Drape", value: data.feel },
+            { label: "Cutter's Buying Note", value: data.buyingGuide },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl bg-[#FCFAF6] border border-[#DFDAD0] p-4 space-y-1.5"
+            >
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#69645B]">
                 {item.label}
-              </h3>
-              <p className="font-serif text-xl md:text-2xl text-umber leading-snug">
+              </h2>
+              <p className="font-sans text-sm text-[#1F1D1A] leading-relaxed">
                 {item.value}
               </p>
             </div>
           ))}
         </div>
-        
       </div>
-    </div>
+    </section>
   );
 }

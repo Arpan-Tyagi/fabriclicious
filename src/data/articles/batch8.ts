@@ -36,7 +36,7 @@ At **Fabriclicious** (the online retail store of [Mithila Enterprises](https://m
 | **Discount Tier** | Standard retail price/m | **Flat 15% OFF auto-applied** | Direct wholesale & surplus rates |
 | **Fabric Types** | All active natural rolls | Mix & match across categories | **Fresh factory rolls + surplus lots** |
 | **Minimum Cut** | 0.5m (0.1m steps) | 10m combined cart | 20m+ / full bolt |
-| **Sample Swatches** | Yes (₹4 each, 100% credited at 2m+) | Yes (100% credited) | Wholesale swatch inquiries |
+| **Sample Swatches** | Yes (₹149 each, 100% credited at 2m+) | Yes (100% credited) | Wholesale swatch inquiries |
 | **GST Invoice** | Yes (5% flat, Ch. 50–60) | Yes (5% flat, Rule 46) | Yes (full B2B GST billing) |
 | **Best For** | Shirts, kurtas, dresses, blazers | Boutiques, wedding sets, family wear | Brands, factories, bulk traders |
 
@@ -442,7 +442,7 @@ Light cream, ivory, and pastel trousers turn transparent fast if GSM is too low.
 Tightly spun high-twist viscose twill breathes well and hangs cleanly away from the skin—far more comfortable than clingy polyester crepe.
 
 **Can I sew a matching palazzo + kurta co-ord set from one roll?**  
-Yes! Order the combined meterage (around **4.2–4.8m** in 58" width) in one continuous single dye-lot cut so top and bottom shades match seamlessly.
+Yes! Order the combined meterage (around **4.2–4.8m** in 58" width) in one continuous single dye-lot cut so top and bottom shades match cleanly.
 
 **How much does linen palazzo shrink on the first wash?**  
 Expect **3%–5%** vertical shrinkage—always pre-wash cold and air dry *before* cutting long trouser legs!

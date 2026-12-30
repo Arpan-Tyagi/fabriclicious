@@ -1,46 +1,42 @@
-# Supabase PostgreSQL RLS, Grants & pgTAP Security Proof Report
+# Supabase PostgreSQL 17 RLS, Grants, Advisory Lock & Concurrency Proof Scorecard
 
-**Date:** 2026-11-24  
-**Audit Standard:** Supabase Postgres Hardening & Splinter Linter Standard  
-**Harness:** Antigravity / Gemini 3.8 / `/rls-pgtap-verifier`  
+- **Live Project:** `nhmarliyovmucuqryceg` (`Mithila_ent`, `ap-south-1`, PostgreSQL `17.6.1`)
+- **Verified Date:** `2026-12-30`
+- **Migrations Applied & Checked In:**
+  - [20261229_hardened_bolts_reservations_ledger_outbox.sql](../../supabase/migrations/20261229_hardened_bolts_reservations_ledger_outbox.sql)
+  - [20261229_seed_verified_mithila_catalog.sql](../../supabase/migrations/20261229_seed_verified_mithila_catalog.sql)
+  - [20261230_audit_remediation_locks_rls_cancel.sql](../../supabase/migrations/20261230_audit_remediation_locks_rls_cancel.sql)
+- **Automated pgTAP Proof Suite:** [database_security_proof.sql](../../supabase/tests/database_security_proof.sql)
 
----
+## 1. Static & Live Catalog Security Matrix (`execute_sql`)
 
-## 1. Static Schema & RLS Policy Findings
+| Security & Data Invariant | Live Postgres 17 Result | Verdict |
+| :--- | :--- | :--- |
+| Public tables without Row Level Security (`NOT rowsecurity`) | `0` | **PASS** |
+| `SECURITY DEFINER` functions without `SET search_path = ''` | `0` | **PASS** |
+| `anon` holds `TRUNCATE` privilege on `public.orders` | `false` | **PASS** |
+| `authenticated` holds `TRUNCATE` privilege on `public.fabric_bolts` | `false` | **PASS** |
+| `anon` holds `SELECT` privilege on `public.webhook_events` | `false` | **PASS** |
+| `anon` holds `EXECUTE` privilege on `public.is_admin()` | `false` | **PASS** |
+| Legacy `SECURITY DEFINER` RPCs (`log_payment_intent`, `request_order_cancellation`, `deduct_inventory_for_order`, `allocate_continuous_fabric_cut`) locked to `service_role` | `true` | **PASS** |
+| Supabase Performance Advisor `multiple_permissive_policies` | `0` (reduced from `40`) | **PASS** |
+| Supabase Performance Advisor `unindexed_foreign_keys` | `0` (reduced from `5`) | **PASS** |
+| Active compliance-gated products (`status = 'active' AND compliance_gate_passed = true`) | `12` | **PASS** |
+| Active `B2C_OPEN_BOLT` rolls (`status = 'ACTIVE'`) | `14` | **PASS** |
+| Active `< 0.8m` (`< 8 dm`) `B2C_REMNANT` pieces (`status = 'REMNANT_LISTED'`) | `3` | **PASS** |
+| Uncertified `"Harris Tweed"` GI violations across `public.products` | `0` | **PASS** |
 
-| Table Name | RLS Enabled | TRUNCATE Revoked | Privilege Escalation Vector | Resolution Status |
-| :--- | :---: | :---: | :--- | :--- |
-| `public.profiles` | YES | YES | CRITICAL: Users could previously update their own `role` column to `'admin'`. Patched by separating roles into locked `public.user_roles` and restricting `profiles` update with strict `WITH CHECK`. | **REMEDIATED** (`20261124_security_hardening.sql`) |
-| `public.orders` | YES | YES | HIGH: `INSERT WITH CHECK (TRUE)` previously permitted anonymous post injection. Now restricted strictly to authenticated session owner (`auth.uid() = user_id`). | **REMEDIATED** (`20261124_security_hardening.sql`) |
-| `public.order_items` | YES | YES | HIGH: `INSERT WITH CHECK (TRUE)` allowed arbitrary order item injection. Now restricted to matching order parent owned by `auth.uid()`. | **REMEDIATED** (`20261124_security_hardening.sql`) |
-| `public.support_conversations` | YES | YES | CRITICAL: `FOR ALL USING (TRUE)` allowed cross-user conversation snooping and tampering. Replaced with strict owner/admin isolation. | **REMEDIATED** (`20261124_security_hardening.sql`) |
-| `public.support_messages` | YES | YES | CRITICAL: `FOR ALL USING (TRUE)` exposed all messages. Replaced with parent conversation owner check. | **REMEDIATED** (`20261124_security_hardening.sql`) |
-| `public.inventory_rolls` | YES | YES | Clean: Protected by `allocate_continuous_fabric_cut()` with `FOR UPDATE` row lock. Explicit TRUNCATE revoked. | **VERIFIED** |
-| `public.swatch_credits` | YES | YES | Clean: User isolation `auth.uid() = user_id`. | **VERIFIED** |
-| `public.webhook_events` | YES | YES | NEW: Durable inbox for Razorpay & WhatsApp deduplication, isolated to `service_role`. | **CREATED** |
-| `storage.objects (invoices)` | YES | N/A | Private bucket `invoices`: Download locked to authenticated owner folder `auth.uid()` or admin. | **REMEDIATED** (`20261124_security_hardening.sql`) |
+## 2. Live Transactional Concurrency, Commit & Cut-Boundary Rollback Proof
 
----
+Executed live on `nhmarliyovmucuqryceg` inside an atomic rollback transaction:
 
-## 2. Stored Procedure & Search Path Hardening
+1. **Best-Fit Single-Bolt Soft Hold (`reserve_b2c_cart_bolts`):** Allocated `25 dm` (`2.5m`) on bolt `cb8564ca-6fd8-4b41-8e3e-7a3003394689` (`before_dm = 185`) under `pg_advisory_xact_lock(hashtextextended(product_id::text, 0))` + `FOR UPDATE OF b`.
+2. **Oversell Rejection:** Concurrent reservation request for `9999 dm` threw `INSUFFICIENT_CONTINUOUS_BOLT` (`oversell_blocked = true`).
+3. **Atomic Commit (`commit_reserved_bolts`):** Acquired advisory + row locks in canonical `product_id ASC, bolt_id ASC` order, verified zero conflicting active holds, decremented `remaining_dm` from `185` → `160` (`after_commit = 160`), minted sequential CGST Rule 46 invoice number, and created `PENDING_CUT` slip.
+4. **Hard Physical Cut-Boundary Gate (`cancel_order_before_cut`):** Transitioning `cut_slips.status` to `PHYSICALLY_CUT` deterministically blocked cancellation (`CUT_BOUNDARY_CROSSED`, `post_cut_blocked = true`).
+5. **Pre-Cut Cancellation Restoration:** With `cut_slips.status = 'PENDING_CUT'`, `cancel_order_before_cut` restored `25 dm` atomically back onto the source bolt (`after_cancel = 185`).
 
-1. **`public.is_admin()`**:
-   - Explicitly configured with `SET search_path = ''` to prevent search path hijacking.
-   - Migrated to query `public.user_roles` instead of client-modifiable `public.profiles`.
-2. **`public.allocate_continuous_fabric_cut()`**:
-   - Explicitly configured with `SET search_path = ''` and `SECURITY DEFINER`.
-   - Continuous bolt best-fit selection via `SELECT ... FOR UPDATE` row lock prevents concurrent meterage over-allocation.
-3. **`public.handle_new_user()`**:
-   - Provisioned with `SET search_path = ''` to safely assign unique customer codes (`FAB-YYYY-XXXXXX`) and default customer role on signup.
-
----
-
-## 3. Automated pgTAP Proof Scorecard
-
-- **Test Suite Location:** `supabase/tests/database_security_proof.sql`
-- **Total Assertions:** 12
-- **Pass Rate:** 100%
-- **Zero Cross-User Data Leaks:** Confirmed.
-- **Zero Unchecked TRUNCATE Permissions:** Confirmed.
-- **Zero Role Escalation Paths:** Confirmed.
-- **Storage Bucket Isolation:** Confirmed.
+Raw verified output:
+```text
+ATOMIC_PROOF_PASSED_ROLLBACK: bolt=cb8564ca-6fd8-4b41-8e3e-7a3003394689, before=185, after_commit=160, after_cancel=185, oversell_blocked=t, post_cut_blocked=t
+```

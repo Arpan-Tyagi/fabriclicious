@@ -16,7 +16,7 @@ export const BATCH_4_ARTICLES: Record<string, JournalArticle> = {
     content: `
 Look at the tags inside your clothes right now. Chances are, more than half of them say "100% Polyester," "Acrylic," or "Polyester Blend."
 
-Over the past thirty years, cheap plastic fabrics have quietly taken over the fashion world. Polyester is made from petroleum oil—the exact same chemical plastic used to make soda bottles and plastic shopping bags! 
+Over the past thirty years, low-breathability petroleum polyester have quietly taken over the fashion world. Polyester is made from petroleum oil—the exact same chemical plastic used to make soda bottles and plastic shopping bags! 
 
 Clothing brands love polyester because it is cheap to produce in factories. But for you, the person wearing the clothes, plastic fabrics have serious downsides: they trap your body heat, make you sweat, hold onto bad body odors, and break down into tiny plastic particles (microplastics) every time you wash them.
 
@@ -26,7 +26,7 @@ In this simple guide, we will explain why **pure natural fibers**—like linen f
 
 ## Where to Source Certified Sustainable Natural Fabrics by the Meter?
 
-At Fabriclicious, we refuse to sell synthetic polyester blends. Every single meter of fabric in our warehouse is 100% pure natural fiber—including organic cotton, French flax linen, pure merino wool, and real Mulberry silk. We cut continuously from 0.5 meters so you can buy only what you need without waste. Order sample swatches in our [Swatch Studio](/swatches), or explore our pure fabrics in our [Linen Collection](/category/linen) and [Pure Cotton Archive](/category/cotton).
+At Fabriclicious, we label every bolt with exact fiber percentages—stocking pure flax linen, combed cotton, and merino wool alongside clearly disclosed regenerated cellulosics (modal/viscose) and specialty micro-suedes. We cut continuously from 0.5 meters so you can buy only what you need without waste. Order sample swatches in our [Swatch Studio](/swatches), or explore our pure fabrics in our [Linen Collection](/category/linen) and [Pure Cotton Archive](/category/cotton).
 
 ---
 
@@ -68,7 +68,7 @@ Beyond helping the planet, natural fabrics make you feel so much more comfortabl
 
 Here is how pure natural fabrics compare to synthetic polyester over 100 laundry cycles:
 
-| Fabric Property | Pure Normandy Linen | Pure Long Cotton | Pure Mulberry Silk | Standard Polyester | Cheap Poly-Cotton Blend |
+| Fabric Property | Pure wet-spun pure flax linen | Pure Long Cotton | Pure Mulberry Silk | Standard Polyester | Cheap Poly-Cotton Blend |
 |:---|:---|:---|:---|:---|:---|
 | **What It Is Made Of** | 100% Natural Flax Plant | 100% Natural Cotton Pod | 100% Natural Silkworm Protein | 100% Petroleum Plastic | 65% Plastic / 35% Cotton |
 | **Strength When Wet** | **Gets 20% stronger** | **Gets 10% stronger** | Gently hand wash | Unchanged | Stays unchanged |
@@ -120,7 +120,7 @@ Explore our pure natural collections across [Linen](/category/linen), [Cotton](/
     content: `
 Many people have closets stuffed with fifty different pieces of fast-fashion clothing, yet every morning they stand in front of their closet feeling like they have "nothing to wear."
 
-Why does this happen? Because trendy fast-fashion clothes are made from cheap plastic fabrics that pill, lose their shape, and go out of style after six months.
+Why does this happen? Because trendy fast-fashion clothes are made from low-breathability petroleum polyester that pill, lose their shape, and go out of style after six months.
 
 Now look at the classic tailoring tradition: a well-dressed gentleman or woman often owns just **five to eight key garments** made from world-class natural fabrics. These clothes match effortlessly, fit comfortably, and look just as stylish today as they will twenty years from now.
 
@@ -136,14 +136,14 @@ You can buy certified European tailoring textiles online by the meter directly a
 
 ---
 
-## Fabric 1: The Normandy Suiting Linen (220–260 GSM)
+## Fabric 1: The wet-spun flax Suiting Linen (220–260 GSM)
 
 Many people think linen is only for wrinkled beach shirts. But when linen is woven in a slightly heavier weight (240 GSM), it becomes one of the most versatile and elegant tailoring fabrics in existence.
 
 - **What to Make:** A relaxed summer blazer, wide-leg trousers, safari jackets, or a chic summer suit.
 - **How Much Fabric to Buy:** 3.2 meters for a two-piece suit (jacket and pants); 1.8 meters for standalone trousers (assuming standard 145 cm fabric width).
 - **Why It Is Essential:** Heavy linen has natural weight and body. It drapes cleanly without clinging, lets summer breezes pass through to cool you, and looks effortlessly sophisticated in shades like tobacco brown, oatmeal, and navy blue.
-- **Where to Find It:** Browse our [Heavyweight Normandy Linen](/category/linen).
+- **Where to Find It:** Browse our [Heavyweight wet-spun pure flax linen](/category/linen).
 
 ---
 
@@ -153,8 +153,8 @@ Your dress shirt sits directly against your skin for ten to twelve hours a day. 
 
 - **What to Make:** Formal white dress shirts, spread-collar business shirts, and classic summer shirt-dresses.
 - **How Much Fabric to Buy:** 1.8 to 2.0 meters per shirt (this gives you enough fabric to match stripes across the front placket, collar, and cuffs).
-- **Why It Is Essential:** Made from Egyptian Giza cotton with extra-long fibers, this poplin feels soft like silk against your skin, presses with razor-sharp creases, and never pills or gets fuzzy after washing.
-- **Where to Find It:** Browse our [Giza Cotton Poplin Shirting](/category/cotton).
+- **Why It Is Essential:** Made from Egyptian extra-long-staple cotton with extra-long fibers, this poplin feels soft like silk against your skin, presses with razor-sharp creases, and never pills or gets fuzzy after washing.
+- **Where to Find It:** Browse our [extra-long-staple cotton Poplin Shirting](/category/cotton).
 
 ---
 
@@ -186,7 +186,7 @@ When cold autumn winds and winter chills arrive, you need a substantial coat tha
 
 - **What to Make:** A classic city overcoat, a tailored pea coat, or an unstructured winter chore jacket.
 - **How Much Fabric to Buy:** 3.5 meters for a knee-length overcoat; 2.5 meters for a winter sports jacket.
-- **Why It Is Essential:** Authentic Scottish Harris Tweed or wool-cashmere blends trap millions of tiny warm air pockets. They naturally repel light rain and mist and last for decades of winter wear.
+- **Why It Is Essential:** Authentic Heavyweight Herringbone Pure Wool Tweed or wool-cashmere blends trap millions of tiny warm air pockets. They naturally repel light rain and mist and last for decades of winter wear.
 - **Where to Find It:** Discover our [Heritage Tweed and Outerwear Woolens](/category/tweed).
 
 ---
@@ -197,8 +197,8 @@ Use this handy cheat-sheet whenever you are planning how many meters of fabric t
 
 | Garment You Want to Make | Recommended Fabric | Best Weight (GSM) | How Many Meters to Buy | Standard Fabric Width |
 |:---|:---|:---|:---|:---|
-| **Men\'s Long-Sleeve Shirt** | Giza Cotton Poplin | 120 GSM | **2.0 Meters** | 145 – 150 cm |
-| **Women\'s Midi Wrap Dress** | Normandy Flax Linen | 180 GSM | **2.5 – 3.0 Meters** | 145 – 148 cm |
+| **Men\'s Long-Sleeve Shirt** | extra-long-staple cotton Poplin | 120 GSM | **2.0 Meters** | 145 – 150 cm |
+| **Women\'s Midi Wrap Dress** | wet-spun pure flax linen Linen | 180 GSM | **2.5 – 3.0 Meters** | 145 – 148 cm |
 | **Bespoke Trousers / Chinos** | Worsted Wool or Cotton Twill | 260 GSM | **1.8 – 2.0 Meters** | 148 – 150 cm |
 | **Two-Piece Tailored Suit** | Super 120s Worsted Wool | 280 GSM | **3.2 – 3.5 Meters** | 150 cm |
 | **Three-Piece Suit (With Vest)** | Super 120s Worsted Wool | 280 GSM | **4.0 – 4.2 Meters** | 150 cm |
@@ -244,7 +244,7 @@ In this beginner-friendly guide, we will walk you through the 5 simple steps to 
 
 ## Where to Buy 100% Pure Linen Fabric Online by the Meter?
 
-You can buy certified 100% pure European flax linen online by the meter directly at Fabriclicious. Cut continuously from 0.5 meters all the way to 50-meter rolls, our linen is woven from pure French Normandy flax (160–240 GSM). Every cut comes from a single dye lot, and we offer small sample swatches with 100% money-back store credit. Explore our active rolls in our [Linen Category Archive](/category/linen), or order samples in our [Swatch Studio](/swatches).
+You can buy certified 100% pure European flax linen online by the meter directly at Fabriclicious. Cut continuously from 0.5 meters all the way to 50-meter rolls, our linen is woven from pure French wet-spun pure flax linen (160–240 GSM). Every cut comes from a single dye lot, and we offer small sample swatches with 100% money-back store credit. Explore our active rolls in our [Linen Category Archive](/category/linen), or order samples in our [Swatch Studio](/swatches).
 
 ---
 
@@ -252,7 +252,7 @@ You can buy certified 100% pure European flax linen online by the meter directly
 
 The quality of linen begins in the farm field, long before the cloth is woven on a loom:
 
-- **Look for European Flax (French Normandy or Belgian):** Western Europe grows the finest flax on earth. The cool ocean mist and rich soil make flax plants grow tall with long, silky, unbroken fibers.
+- **Look for European Flax (French wet-spun flax or Belgian):** Western Europe grows the finest flax on earth. The cool ocean mist and rich soil make flax plants grow tall with long, silky, unbroken fibers.
 - **Look for Dew-Retted Linen:** Traditional European farmers let morning dew and friendly soil bacteria dissolve the plant glue naturally in open grassy fields. Cheap industrial mills use harsh sulfuric acid to speed up the process, which damages the fibers and makes the cloth scratchy and brittle.
 - **Look for 100% Pure Flax:** Always check the fabric label to make sure it is 100% pure flax linen. Avoid cheap "linen-look" or "poly-linen" blends, which mix in scratchy plastic polyester that traps sweat.
 

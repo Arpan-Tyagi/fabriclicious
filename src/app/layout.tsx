@@ -1,25 +1,30 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Playfair_Display, Inter, JetBrains_Mono } from "next/font/google";
+import { Suspense } from "react";
+import { headers } from "next/headers";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { Newsreader, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { PagePreloader } from "@/components/PagePreloader";
 import { FloatingChatWrapper } from "@/components/FloatingChatWrapper";
 
-const playfair = Playfair_Display({
+const newsreader = Newsreader({
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
+  style: ["normal", "italic"],
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
@@ -27,11 +32,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.fabriclicious.com"),
   title: {
-    default: "Fabriclicious | Premium Natural Fabrics Online by the Meter",
+    default: "Fabriclicious | Continuous Yardage & Natural Fabrics Online",
     template: "%s | Fabriclicious",
   },
   description:
-    "Online natural fabric store offering continuous cuts from 0.5 meters. Quality linen, cotton, silk, viscose, and wool direct from heritage textile mills.",
+    "Delhi retail fabric cutting studio backed by Mithila Enterprises (Est. 1984). Calibrated GSM, exact fiber disclosure, and unbroken single-bolt cuts from 0.5m to 19.9m.",
   authors: [{ name: "Fabriclicious" }],
   creator: "Fabriclicious",
   publisher: "Mithila Enterprises",
@@ -43,23 +48,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://www.fabriclicious.com",
     siteName: "Fabriclicious",
-    title: "Fabriclicious | Premium Natural Fabrics Online by the Meter",
+    title: "Fabriclicious | Continuous Yardage & Natural Fabrics Online",
     description:
-      "Online natural fabric store offering continuous cuts from 0.5 meters. Single-dye lot integrity and credited fabric swatches.",
+      "Continuous single-bolt fabric cuts from 0.5m to 19.9m, calibrated GSM, usable panna disclosure, and 100% credited daylight swatches.",
     images: [
       {
         url: "/images/logo-horizontal.svg",
         width: 1200,
         height: 630,
-        alt: "Fabriclicious - Premium Natural Fabrics",
+        alt: "Fabriclicious — Continuous Yardage Cutting Studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fabriclicious | Premium Natural Fabrics Online by the Meter",
+    title: "Fabriclicious | Continuous Yardage & Natural Fabrics Online",
     description:
-      "Online natural fabric store offering continuous cuts from 0.5 meters.",
+      "Online retail fabric studio offering continuous single-bolt cuts from 0.5m to 19.9m.",
     images: ["/images/logo-horizontal.svg"],
   },
   robots: {
@@ -89,20 +94,28 @@ const organizationSchema = {
       name: "Fabriclicious",
       url: "https://www.fabriclicious.com",
       logo: "https://www.fabriclicious.com/images/logo-horizontal.svg",
+      email: "mithlaenterprises11@gmail.com",
+      telephone: "+91-9818555220",
+      taxID: "07AGUPM2548P1ZH",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "TA-106, Okhla Estate Marg, Tughlakabad Extension, Alaknanda",
+        addressLocality: "New Delhi",
+        addressRegion: "Delhi",
+        postalCode: "110019",
+        addressCountry: "IN",
+      },
       description:
-        "Online retail fabric store of Mithila Enterprises. Buy continuous natural fabric cuts from 0.5m to 19.9m with 15% off on 10m+ orders. For 20m+ fresh fabric rolls and surplus wholesale lots, visit mithilaenterprises.co.in.",
+        "Delhi retail fabric studio backed by Mithila Enterprises (Est. 1984). Continuous single-bolt cuts from 0.5m to 19.9m with automatic 15% off on 10m+ orders and 100% credited swatches.",
       parentOrganization: {
         "@type": "Organization",
         name: "Mithila Enterprises",
         url: "https://mithilaenterprises.co.in",
         description:
-          "Wholesale textile parent company offering fresh fabric rolls (20m+) and surplus fabric lots at wholesale prices.",
+          "Wholesale textile trading house (Est. 1984) supplying 20m+ fresh sealed rolls and export surplus lots.",
       },
-      sameAs: [
-        "https://instagram.com/fabriclicious",
-        "https://www.linkedin.com/company/fabriclicious",
-        "https://mithilaenterprises.co.in",
-      ],
+      sameAs: ["https://mithilaenterprises.co.in"],
     },
     {
       "@type": "WebSite",
@@ -114,12 +127,36 @@ const organizationSchema = {
       },
       potentialAction: {
         "@type": "SearchAction",
-        target: "https://www.fabriclicious.com/fabrics?category={search_term_string}",
+        target:
+          "https://www.fabriclicious.com/fabrics?q={search_term_string}",
         "query-input": "required name=search_term_string",
       },
     },
   ],
 };
+
+async function NonceAnalyticsAndSchema() {
+  let nonce: string | undefined;
+  try {
+    const hdrs = await headers();
+    nonce = hdrs.get("x-nonce") || undefined;
+  } catch {
+    nonce = undefined;
+  }
+
+  return (
+    <>
+      <GoogleTagManager gtmId="GTM-KGPQG4NZ" nonce={nonce} />
+      <script
+        nonce={nonce}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationSchema),
+        }}
+      />
+    </>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -127,32 +164,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${inter.variable} ${jetbrains.variable}`}>
-      <head>
-        <Script id="gtm-init" strategy="afterInteractive">
-          {`
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-KGPQG4NZ');
-          `}
-        </Script>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-      </head>
-      <body className="min-h-[100dvh] flex flex-col">
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-KGPQG4NZ"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="min-h-[100dvh] flex flex-col bg-[#F7F5F0] text-[#1F1D1A] antialiased">
+        <Suspense fallback={null}>
+          <NonceAnalyticsAndSchema />
+        </Suspense>
         <PagePreloader />
         <SmoothScrollProvider>
           {children}

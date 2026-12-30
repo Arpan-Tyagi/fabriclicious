@@ -1,54 +1,69 @@
-export const metadata = {
-  title: "Privacy Policy | Fabriclicious",
-  description: "Data handling, client confidentiality, and customer account privacy.",
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy & India DPDP Act Compliance",
+  description:
+    "Data protection, customer account privacy, Razorpay payment security, and India DPDP Act 2023 rights for Fabriclicious.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-linen py-16 px-6 sm:px-10 lg:px-16">
-      <div className="max-w-4xl mx-auto space-y-12">
-        <header className="space-y-4 border-b border-hemp pb-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-loam">
-            Client Confidentiality &amp; Privacy
-          </div>
-          <h1 className="font-serif text-4xl sm:text-5xl text-umber tracking-tight">
-            Privacy Policy
-          </h1>
-          <p className="font-sans text-sm text-umber/70 leading-relaxed">
-            At Fabriclicious (the online retail fabric store of{" "}
-            <a
-              href="https://mithilaenterprises.co.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-loam underline hover:text-umber"
-            >
-              Mithila Enterprises
-            </a>
-            ), we hold our customers&apos; retail orders and account information in strict confidence.
+    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto space-y-8">
+        <header className="space-y-3 border-b border-[#DFDAD0] pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+            Data Protection &amp; DPDP Act 2023
+          </p>
+          <h1 className="font-serif text-4xl tracking-tight">Privacy Policy</h1>
+          <p className="text-sm text-[#524E47] leading-relaxed">
+            Fabriclicious (a retail trade division of Mithila Enterprises,
+            GSTIN 07AGUPM2548P1ZH, New Delhi) collects only the personal data
+            necessary to fulfill your continuous fabric orders, issue statutory
+            CGST Rule 46 / Export LUT invoices, and maintain your Swatch Credit
+            Wallet.
           </p>
         </header>
 
-        <section className="space-y-8 font-sans text-sm text-umber/80 leading-relaxed">
-          <div className="border border-hemp rounded-2xl p-8 bg-limestone space-y-4">
-            <h2 className="font-serif text-2xl text-umber">1. Information Collection</h2>
-            <p>
-              We collect information strictly necessary to fulfill your textile orders, swatch packages, and payment processing. We do not sell, rent, or monetize client data under any circumstances.
-            </p>
-          </div>
+        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 space-y-4 text-sm text-[#524E47] leading-relaxed">
+          <h2 className="font-serif text-xl text-[#1F1D1A]">
+            1. Information We Process
+          </h2>
+          <p>
+            We process your name, delivery address, email, phone/WhatsApp
+            number, and optional buyer GSTIN/VAT ID strictly for order
+            reservation, courier AWB generation (Shiprocket / DHL Express), and
+            statutory tax compliance. Card, UPI, and netbanking credentials are
+            processed directly by PCI-DSS compliant Razorpay and never touch our
+            servers.
+          </p>
 
-          <div className="border border-hemp rounded-2xl p-8 bg-limestone space-y-4">
-            <h2 className="font-serif text-2xl text-umber">2. Payment Security</h2>
-            <p>
-              All online transactions are encrypted via PCI-DSS Level 1 certified gateways (Razorpay / Stripe). Financial details are processed through encrypted tokenization and are never stored on our servers.
-            </p>
-          </div>
+          <h2 className="font-serif text-xl text-[#1F1D1A] pt-2">
+            2. Telemetry Scrubbing &amp; AI Privacy
+          </h2>
+          <p>
+            Error monitoring strips email addresses, phone numbers, street
+            addresses, GSTINs, and raw WhatsApp messages prior to transmission.
+            Our online fabric advisor restricts order status lookups strictly to
+            signed-in sessions or verified WhatsApp numbers.
+          </p>
 
-          <div className="border border-hemp rounded-2xl p-8 bg-limestone space-y-4">
-            <h2 className="font-serif text-2xl text-umber">3. Newsletter &amp; Rare Surplus Drops</h2>
-            <p>
-              Subscribing to &quot;Join Our Newsletter&quot; provides early access to rare fabric arrivals. You may unsubscribe at any time with a single click.
-            </p>
-          </div>
+          <h2 className="font-serif text-xl text-[#1F1D1A] pt-2">
+            3. Your Data Rights &amp; Grievance Officer
+          </h2>
+          <p>
+            Under India&apos;s Digital Personal Data Protection (DPDP) Act 2023,
+            you may request access, correction, or erasure of non-statutory
+            profile data (note: GST tax invoices must be retained for 72 months
+            under CGST Section 36). Contact our Data Protection Desk at{" "}
+            <a
+              href="mailto:mithlaenterprises11@gmail.com"
+              className="underline text-[#1F1D1A]"
+            >
+              mithlaenterprises11@gmail.com
+            </a>{" "}
+            or +91 98185 55220 (X-3458/7, Gandhi Nagar, Delhi - 110031).
+          </p>
         </section>
       </div>
     </div>

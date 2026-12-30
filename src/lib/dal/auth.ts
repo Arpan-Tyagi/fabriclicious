@@ -1,69 +1,85 @@
-import 'server-only';
-import { createClient } from '@/lib/supabase/server';
+import "server-only";
+import { createClient } from "@/lib/supabase/server";
 
 export interface UserSession {
   id: string;
   email?: string;
-  role: string;
+  role: "admin" | "retail";
   customerCode?: string;
+  fullName?: string;
+  phone?: string;
+  aal?: string;
 }
 
-/**
- * Server-Side Data Access Layer (DAL) Session Verifier
- * 
- * In accordance with Non-Negotiable Invariant #1:
- * 100% of data reads and writes MUST pass through an `import 'server-only'` DAL
- * that re-verifies session validity and database role inside every Server Component,
- * Server Action, and Route Handler.
- * Zero reliance on Next.js middleware for authorization.
- */
-export async function verifySession(): Promise<UserSession> {
-  const supabase = await createClient();
-  const { data: { user }, error } = await supabase.auth.getUser();
+export async function getOptionalSession(): Promise<UserSession | null> {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
 
-  if (error || !user) {
-    throw new Error('UNAUTHORIZED: Authentication required');
+    if (error || !user) {
+      return null;
+    }
+
+    const appMetadataRole = (
+      user.app_metadata as Record<string, unknown> | undefined
+    )?.role;
+
+    const [{ data: roleRecords }, { data: profile }, { data: aalData }] =
+      await Promise.all([
+        supabase.from("user_roles").select("role").eq("user_id", user.id),
+        supabase
+          .from("profiles")
+          .select("full_name, phone, customer_code")
+          .eq("id", user.id)
+          .maybeSingle(),
+        supabase.auth.mfa.getAuthenticatorAssuranceLevel(),
+      ]);
+
+    const hasLockedAdminRole =
+      appMetadataRole === "admin" ||
+      Boolean(roleRecords?.some((r) => r.role === "admin"));
+
+    return {
+      id: user.id,
+      email: user.email,
+      role: hasLockedAdminRole ? "admin" : "retail",
+      customerCode:
+        (profile as { customer_code?: string | null } | null)?.customer_code ||
+        `FAB-2026-${user.id.slice(0, 6).toUpperCase()}`,
+      fullName:
+        (profile as { full_name?: string | null } | null)?.full_name ||
+        undefined,
+      phone:
+        (profile as { phone?: string | null } | null)?.phone || undefined,
+      aal: aalData?.currentLevel || "aal1",
+    };
+  } catch {
+    return null;
   }
-
-  // Derive role securely from locked public.user_roles or verified profile
-  const { data: roleRecords } = await supabase
-    .from('user_roles')
-    .select('role')
-    .eq('user_id', user.id);
-
-  const roles = roleRecords?.map(r => r.role) || [];
-
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('customer_code, role')
-    .eq('id', user.id)
-    .single();
-
-  const isAdmin = roles.includes('admin') || profile?.role === 'admin';
-  const resolvedRole = isAdmin ? 'admin' : (profile?.role || 'customer');
-
-  return {
-    id: user.id,
-    email: user.email,
-    role: resolvedRole,
-    customerCode: profile?.customer_code || undefined,
-  };
 }
 
-/**
- * Enforces admin authorization. Rejects non-admins with an explicit error.
- */
-export async function requireAdmin(): Promise<UserSession> {
-  const session = await verifySession();
-  if (session.role !== 'admin') {
-    throw new Error('FORBIDDEN: Administrator privilege required');
+export async function verifySession(): Promise<UserSession> {
+  const session = await getOptionalSession();
+  if (!session) {
+    throw new Error("UNAUTHORIZED: Authentication required");
   }
   return session;
 }
 
-/**
- * Asserts authenticated customer session.
- */
+export async function requireAdmin(): Promise<UserSession> {
+  const session = await verifySession();
+  if (session.role !== "admin") {
+    throw new Error("FORBIDDEN: Administrator privilege required");
+  }
+  if (process.env.ADMIN_REQUIRE_MFA === "true" && session.aal !== "aal2") {
+    throw new Error("FORBIDDEN: MFA Assurance Level aal2 required");
+  }
+  return session;
+}
+
 export async function requireCustomer(): Promise<UserSession> {
   return await verifySession();
 }

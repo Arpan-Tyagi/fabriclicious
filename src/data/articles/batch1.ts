@@ -24,7 +24,7 @@ Do not worry. You do not need decades of tailoring school to sew pure silk satin
 
 ## Where to Buy Pure Mulberry Silk Satin Fabric by the Meter?
 
-You can buy certified 100% pure Mulberry silk satin online by the meter directly at Fabriclicious. We cut your fabric in one continuous piece starting from 0.5 meters all the way up to 25 meters, so you never receive broken scraps. Our silk is woven on historic looms in Lake Como, Italy, using pure Grade 6A silk threads. You can also order small sample swatches first in our [Swatch Studio](/swatches), and we give you 100% of your swatch cost back as a discount on your fabric order. Explore our pure silk options in the [Viscose & Silk Archive](/category/viscose).
+You can buy certified 100% pure Mulberry silk satin online by the meter directly at Fabriclicious. We cut your fabric in one continuous piece starting from 0.5 meters all the way up to 25 meters, so you never receive broken scraps. Our silk is woven on historic looms in specialist silk-weaving, Italy, using pure Grade 6A silk threads. You can also order small sample swatches first in our [Swatch Studio](/swatches), and we give you 100% of your swatch cost back as a discount on your fabric order. Explore our pure silk options in the [Viscose & Silk Archive](/category/viscose).
 
 ---
 
@@ -227,7 +227,7 @@ Order your silk samples through the [Fabriclicious Swatch Studio](/swatches), or
   // ================= DAY 2 (TUESDAY, NOV 18, 2026 - MORNING) =================
   "belgian-flax-linen-tailoring-guide": {
     slug: "belgian-flax-linen-tailoring-guide",
-    title: "Belgian & Normandy Flax Linen: The Tailor's Complete Sourcing and Sewing Guide",
+    title: "Belgian & wet-spun pure flax linen Linen: The Tailor's Complete Sourcing and Sewing Guide",
     category: "Craftsmanship",
     readTime: "9 min read",
     publishDay: "Tuesday",
@@ -241,7 +241,7 @@ Linen is one of the oldest and most respected fabrics in human history. Woven fr
 
 In recent years, many people have bought cheap store-bought linen that feels scratchy, pills quickly, or tears along the seams after a few washes. That happens because cheap mass-market linen is often mixed with rough short fibers or treated with harsh industrial acids.
 
-When you work with authentic **Belgian and French Normandy flax linen**, the experience is completely different. Real European linen is strong, cool to the touch, and famously gets softer and more comfortable every single time you wash it.
+When you work with authentic **Belgian and French wet-spun pure flax linen linen**, the experience is completely different. Real European linen is strong, cool to the touch, and famously gets softer and more comfortable every single time you wash it.
 
 In this practical guide, we will explain why European flax is the best in the world, how to pick the right weight for your project, how to wash linen before cutting, and how to tailor it for a lifetime of wear.
 
@@ -249,7 +249,7 @@ In this practical guide, we will explain why European flax is the best in the wo
 
 ## Where to Buy Pure European Flax Linen Fabric by the Meter?
 
-You can buy certified 100% pure European flax linen online by the meter directly at Fabriclicious. Cut continuously from 0.5 meters to 50-meter wholesale rolls with single dye-lot guarantees, our linen is woven from natural French Normandy and Belgian flax (160–240 GSM). Order physical hand samples in our [Swatch Studio](/swatches) or explore live inventory in our [Linen Fabrics Collection](/category/linen).
+You can buy certified 100% pure European flax linen online by the meter directly at Fabriclicious. Cut continuously from 0.5 meters to 0.5m–19.9m continuous single-bolt retail cuts (with 20m+ wholesale rolls at Mithila Enterprises) with single dye-lot guarantees, our linen is woven from natural French wet-spun flax and Belgian flax (160–240 GSM). Order physical hand samples in our [Swatch Studio](/swatches) or explore live inventory in our [Linen Fabrics Collection](/category/linen).
 
 ---
 
@@ -322,7 +322,7 @@ When you tailor linen, keep the fit slightly relaxed rather than skin-tight. A r
 
 European flax linen is a true investment fabric. A well-made linen shirt or suit will not wear out after one season—it will soften, adapt to your body, and look even better five years from now than it does today.
 
-Experience the texture and colors of real Normandy flax for yourself. Order sample cuttings in the [Fabriclicious Swatch Studio](/swatches), or explore our complete [Linen Fabrics Collection](/category/linen) to select your yardage today.
+Experience the texture and colors of real wet-spun pure flax linen for yourself. Order sample cuttings in the [Fabriclicious Swatch Studio](/swatches), or explore our complete [Linen Fabrics Collection](/category/linen) to select your yardage today.
     `
   },
 
@@ -405,14 +405,14 @@ Use this quick reference table to find the ideal fabric weight for whatever you 
 
 | What You Want to Make | Recommended GSM Range | Best Fabric Choices | Why This Weight Works |
 |:---|:---|:---|:---|
-| **Men\'s Formal Dress Shirt** | 110 – 135 GSM | Giza or Supima Cotton Poplin | Stays crisp under a suit jacket without feeling hot |
-| **Breezy Summer Button-Up** | 135 – 160 GSM | 100% French Normandy Linen | Allows maximum airflow; absorbs sweat fast |
+| **Men\'s Formal Dress Shirt** | 110 – 135 GSM | Giza or extra-long-staple combed cotton Poplin | Stays crisp under a suit jacket without feeling hot |
+| **Breezy Summer Button-Up** | 135 – 160 GSM | 100% French wet-spun pure flax linen | Allows maximum airflow; absorbs sweat fast |
 | **Flowing Slip Dress / Skirt** | 85 – 140 GSM | Pure Silk Satin or Viscose Twill | Drapes like liquid; ripples gently around legs |
 | **Summer Wrap Dress** | 160 – 190 GSM | Washed Linen or Cotton Sateen | 100% opaque so no slip lining is required |
 | **Casual Pants / Chinos** | 200 – 260 GSM | Cotton Twill or Medium Linen | Sturdy enough for pockets, zippers, and belt loops |
 | **Tailored All-Season Suit** | 240 – 280 GSM | Super 120s Worsted Wool | Holds sharp creases; sheds wrinkles overnight |
 | **Festive Evening Blazer** | 280 – 380 GSM | Cotton-Silk Velvet or Corduroy | Rich pile absorbs light with a deep regal glow |
-| **Warm Winter Overcoat** | 380 – 500 GSM | Scottish Harris Tweed or Wool Fleece | Thick fibers trap body warmth and block cold wind |
+| **Warm Winter Overcoat** | 380 – 500 GSM | Heavyweight Herringbone Pure Wool Tweed or Wool Fleece | Thick fibers trap body warmth and block cold wind |
 
 ---
 

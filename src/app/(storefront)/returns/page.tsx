@@ -1,52 +1,104 @@
-export const metadata = {
-  title: "Return Policy & Fabric Cut Guarantee",
-  description: "Inspection protocols, swatch evaluations, and custom-cut returns policy.",
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Cut-Goods Cancellation & 14-Day Defect Return Policy",
+  description:
+    "Plain-English pre-cut cancellation rules and 14-day weave/dye-lot defect replacement or Section 34 GST refund guarantee.",
+  alternates: { canonical: "/returns" },
 };
 
-export default function ReturnsPage() {
+export default function ReturnsPolicyPage() {
   return (
-    <div className="min-h-screen bg-linen py-16 px-6 sm:px-10 lg:px-16">
-      <div className="max-w-4xl mx-auto space-y-12">
-        <header className="space-y-4 border-b border-hemp pb-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-loam">
-            Quality Assurance &amp; Integrity
-          </div>
-          <h1 className="font-serif text-4xl sm:text-5xl text-umber tracking-tight">
-            Return &amp; Replacement Policy
+    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto space-y-10">
+        <header className="space-y-3 border-b border-[#DFDAD0] pb-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+            Plain-English Cut-Goods Policy
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl tracking-tight">
+            Cancellations, Returns &amp; 14-Day Quality Guarantee
           </h1>
-          <p className="font-sans text-sm text-umber/70 leading-relaxed">
-            Because retail textiles on Fabriclicious (0.5m–19.9m, 15% off on 10m+) are custom cut to the exact centimeter per order, standard returns differ from off-the-rack garments. For 20m+ wholesale fresh or surplus roll returns, please refer to{" "}
-            <a
-              href="https://mithilaenterprises.co.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-loam underline hover:text-umber"
-            >
-              Mithila Enterprises ↗
-            </a>
-            .
+          <p className="text-sm text-[#524E47] leading-relaxed">
+            Because fractional yardage is severed from a continuous master bolt
+            specifically to your pattern length, our return rules depend cleanly
+            on one physical milestone: whether shears have touched your reserved
+            bolt (Before Cutting vs. Cut in Progress).
           </p>
         </header>
 
-        <section className="space-y-8 font-sans text-sm text-umber/80 leading-relaxed">
-          <div className="border border-hemp rounded-2xl p-8 bg-limestone space-y-4">
-            <h2 className="font-serif text-2xl text-umber">The 14-Day Defect Guarantee</h2>
-            <p>
-              If your fabric arrives with a structural flaw, warp imperfection, or dye variation exceeding historical artisan tolerances:
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#2C5A43] font-semibold">
+              Stage 01 • Before Cutting (PENDING_CUT)
+            </span>
+            <h2 className="font-serif text-2xl">
+              100% Free Pre-Cut Cancellation
+            </h2>
+            <p className="text-xs text-[#524E47] leading-relaxed">
+              Any continuous cut order or swatch tray can be cancelled in full
+              with <strong>zero restocking fee</strong> at any point before your
+              cut slip transitions to Cut in Progress on our Okhla cutting
+              table. Your reserved decimeters return atomically to the source
+              bolt and a 100% refund (plus restored Swatch Wallet credit) is
+              initiated immediately.
             </p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>Notify our customer support within <strong>14 days of delivery</strong> with photos of the uncut length.</li>
-              <li>We will arrange a complimentary courier pickup and issue an immediate replacement or full refund.</li>
-              <li>Fabrics must remain uncut, unwashed, and unpressed to qualify for full return credit.</li>
-            </ul>
-          </div>
+          </section>
 
-          <div className="border border-hemp rounded-2xl p-8 bg-limestone space-y-4">
-            <h2 className="font-serif text-2xl text-umber">Order Swatches Before You Cut</h2>
-            <p>
-              Colors on digital screens can vary based on display calibration. We strongly advocate ordering 10&times;10 cm swatch sets before ordering significant yardage. 100% of your swatch fee is credited toward your continuous roll purchase.
+          <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#6E5443] font-semibold">
+              Stage 02 • After Cutting (PHYSICALLY_CUT)
+            </span>
+            <h2 className="font-serif text-2xl">
+              Why Custom Cuts Require Sampling First
+            </h2>
+            <p className="text-xs text-[#524E47] leading-relaxed">
+              Once a 1.7m or 3.5m piece is cut from a master bolt, it cannot be
+              rejoined to the roll. Change-of-mind returns are therefore not
+              accepted on custom-cut yardage or 10×10 cm swatches. To eliminate
+              guesswork before cutting, order a{" "}
+              <Link href="/swatches" className="underline text-[#1F1D1A]">
+                100% credited daylight swatch
+              </Link>{" "}
+              or request a{" "}
+              <Link href="/contact" className="underline text-[#1F1D1A]">
+                free 15-second WhatsApp bolt video
+              </Link>
+              .
             </p>
-          </div>
+          </section>
+        </div>
+
+        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-4">
+          <h2 className="font-serif text-2xl">
+            14-Day Mill Defect, GSM &amp; Dye-Lot Guarantee
+          </h2>
+          <p className="text-xs text-[#524E47] leading-relaxed">
+            Inspect your fabric before pre-washing, cutting, or fusing
+            interfacing. Report any issue within <strong>14 calendar days</strong>{" "}
+            of delivery via{" "}
+            <Link href="/contact" className="underline text-[#1F1D1A]">
+              /contact
+            </Link>{" "}
+            or WhatsApp (<strong>+91 98185 55220</strong>) with daylight photos
+            if your parcel arrives with:
+          </p>
+          <ul className="list-disc pl-5 text-xs text-[#524E47] space-y-1.5">
+            <li>Unflagged slub breaks, weaving holes, or mill oil/dye stains;</li>
+            <li>
+              Measured length shorter than invoiced, or GSM / usable panna width
+              outside our stated ±5% tolerance;
+            </li>
+            <li>
+              Two discontinuous pieces sent without written approval, or a dye
+              lot mismatched from your confirmed order item.
+            </li>
+          </ul>
+          <p className="text-xs text-[#1F1D1A] font-medium pt-1">
+            Remedy: We arrange free reverse courier pickup and either dispatch a
+            verified unbroken replacement cut or issue a 100% refund backed by a
+            statutory Section 34 GST Credit Note within 5 business days.
+          </p>
         </section>
       </div>
     </div>

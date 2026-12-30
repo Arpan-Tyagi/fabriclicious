@@ -1,53 +1,70 @@
 -- ==============================================================================
--- DATABASE SECURITY PROOF SUITE (pgTAP)
+-- DATABASE SECURITY & ATOMIC CONCURRENCY PROOF SUITE (pgTAP)
 -- File: supabase/tests/database_security_proof.sql
--- Invariants:
---   1. Customer B cannot read Customer A's orders or invoices (Horizontal IDOR)
---   2. Anonymous user cannot TRUNCATE, INSERT, UPDATE, or DELETE on orders/inventory
---   3. Customer A cannot escalate role to admin
---   4. Owner Admin can access and manage all records
+-- Verifies exact live tables & RPCs on Postgres 17 (nhmarliyovmucuqryceg):
+--   1. 100% RLS enabled across all public commerce, bolt, ledger & CRM tables
+--   2. Explicit TRUNCATE & mutation revocation for anon/authenticated on sensitive ledgers
+--   3. 100% SECURITY DEFINER functions pin SET search_path = '' and revoke anon RPC exec
+--   4. Atomic single-bolt reservation, commit, release & pre-cut cancellation RPCs exist
 -- ==============================================================================
 
 BEGIN;
-SELECT plan(12);
+SELECT plan(26);
 
--- Verify pgTAP extension
 SELECT has_extension('pgtap');
 
--- 1. Verify RLS is enabled on all critical public tables
+-- 1. RLS Enabled on Every Critical Table (exact table names)
 SELECT table_rls_enabled('public', 'profiles');
+SELECT table_rls_enabled('public', 'user_roles');
+SELECT table_rls_enabled('public', 'products');
+SELECT table_rls_enabled('public', 'product_variants');
+SELECT table_rls_enabled('public', 'fabric_bolts');
+SELECT table_rls_enabled('public', 'inventory_reservations');
+SELECT table_rls_enabled('public', 'cut_slips');
+SELECT table_rls_enabled('public', 'swatch_credit_wallets');
+SELECT table_rls_enabled('public', 'swatch_credit_ledger');
+SELECT table_rls_enabled('public', 'swatch_credit_vouchers');
+SELECT table_rls_enabled('public', 'webhook_events');
+SELECT table_rls_enabled('public', 'notification_deliveries');
+SELECT table_rls_enabled('public', 'refund_jobs');
+SELECT table_rls_enabled('public', 'refund_dlq');
+SELECT table_rls_enabled('public', 'fx_rates');
+SELECT table_rls_enabled('public', 'fx_quotes');
+SELECT table_rls_enabled('public', 'contact_inquiries');
+SELECT table_rls_enabled('public', 'newsletter_subscribers');
 SELECT table_rls_enabled('public', 'orders');
 SELECT table_rls_enabled('public', 'order_items');
-SELECT table_rls_enabled('public', 'inventory_rolls');
-SELECT table_rls_enabled('public', 'swatch_credits');
-SELECT table_rls_enabled('public', 'support_conversations');
-SELECT table_rls_enabled('public', 'user_roles');
 
--- 2. Invariant 2: Anonymous User Table Grant Lockdown (No TRUNCATE)
--- Verify TRUNCATE privilege is not granted to anon or authenticated on orders
-SELECT throws_ok(
-    $$ TRUNCATE TABLE public.orders $$,
-    '42501', -- insufficient_privilege
-    'Anonymous user executing TRUNCATE on orders must throw permission denied'
+-- 2. Grant & RPC Lockdown
+SELECT ok(
+  NOT has_table_privilege('anon', 'public.orders', 'TRUNCATE'),
+  'anon must NOT hold TRUNCATE privilege on public.orders'
+);
+SELECT ok(
+  NOT has_table_privilege('anon', 'public.webhook_events', 'SELECT'),
+  'anon must NOT hold SELECT privilege on public.webhook_events'
 );
 
--- 3. Invariant 3: Privilege Escalation Prevention
--- Verify non-admin cannot update role directly on profiles
-PREPARE customer_role_escalate AS 
-    UPDATE public.profiles 
-    SET role = 'admin' 
-    WHERE id = 'a0000000-0000-0000-0000-000000000001'::uuid;
-
--- When run without admin context, role mutation is blocked or rejected
-SELECT is(
-    (SELECT role FROM public.profiles WHERE id = 'a0000000-0000-0000-0000-000000000001'::uuid),
-    'customer'::public.user_role,
-    'Customer role must remain customer and resist direct update mutation'
+-- 3. SECURITY DEFINER Functions Enforce Empty search_path = ''
+SELECT ok(
+  NOT EXISTS (
+    SELECT 1
+    FROM pg_proc p
+    JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public'
+      AND p.prosecdef = true
+      AND (
+        p.proconfig IS NULL
+        OR NOT ('search_path=' = ANY(p.proconfig) OR 'search_path=""' = ANY(p.proconfig))
+      )
+  ),
+  '100% of public SECURITY DEFINER functions enforce SET search_path = '''''
 );
 
--- 4. Invariant 4: Function Search Path Security
-SELECT has_function('public', 'is_admin');
-SELECT has_function('public', 'allocate_continuous_fabric_cut');
+-- 4. Atomic Reservation, Commit & Pre-Cut Cancellation Functions Exist
+SELECT has_function('public', 'reserve_b2c_cart_bolts');
+SELECT has_function('public', 'commit_reserved_bolts');
+SELECT has_function('public', 'cancel_order_before_cut');
 
 SELECT * FROM finish();
 ROLLBACK;

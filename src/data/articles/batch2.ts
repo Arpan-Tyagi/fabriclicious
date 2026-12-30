@@ -10,7 +10,7 @@ export const BATCH_2_ARTICLES: Record<string, JournalArticle> = {
     publishDay: "Wednesday",
     publishSlot: "Morning",
     publishDate: "2026-11-19",
-    targetKeyword: "chevron matching harris tweed tailoring",
+    targetKeyword: "chevron matching Herringbone Pure Wool Tweed tailoring",
     pastel: "bg-pastel-sky/40",
     excerpt: "Learn how to line up herringbone chevrons and plaid stripes across jacket fronts, lapels, and pockets cleanly.",
     content: `
@@ -24,9 +24,9 @@ In this simple guide, we will explain what herringbone fabric is, why you must a
 
 ---
 
-## Where to Buy Authentic Harris Tweed & Heritage Woolens by the Meter?
+## Where to Buy Authentic Herringbone Pure Wool Tweed & Heritage Woolens by the Meter?
 
-You can buy certified 100% pure Scottish Harris Tweed and Donegal flecked woolen fabrics online by the meter directly at Fabriclicious. Cut continuously from 0.5 meters to 25-meter unbroken rolls with single dye-lot guarantees, explore our authentic woolen inventory in the [Tweed Category Archive](/category/tweed). You can also order small sample swatches first in our [Swatch Studio](/swatches).
+You can buy Heavyweight Herringbone Pure Wool Tweed and Donegal flecked woolen fabrics online by the meter directly at Fabriclicious. Cut continuously from 0.5 meters to 0.5m–19.9m continuous single-bolt retail cuts (with 20m+ wholesale rolls at Mithila Enterprises) with single dye-lot guarantees, explore our authentic woolen inventory in the [Tweed Category Archive](/category/tweed). You can also order small sample swatches first in our [Swatch Studio](/swatches).
 
 ---
 
@@ -78,7 +78,7 @@ One of the most impressive tricks in tailoring is making a front pocket flap ble
 1. **Step 1: Mark the Pocket Location:** On your cut jacket front, use chalk to outline exactly where the pocket flap will sit.
 2. **Step 2: Note the Pattern Lines:** Look closely at the stripes running through that pocket area. Draw a small reference mark on a piece of tracing paper.
 3. **Step 3: Lay Tracing Paper on the Remaining Cloth:** Place your tracing paper on the remaining fabric roll until the stripes underneath match your marks 100%.
-4. **Step 4: Cut the Pocket Piece:** Pin your pocket flap pattern piece directly onto that matched spot and cut. When you sew the flap onto the jacket, the stripes will flow seamlessly from the chest down into the pocket!
+4. **Step 4: Cut the Pocket Piece:** Pin your pocket flap pattern piece directly onto that matched spot and cut. When you sew the flap onto the jacket, the stripes will flow cleanly from the chest down into the pocket!
 
 ---
 
@@ -110,7 +110,7 @@ When you apply heat and moisture to pure wool, the fibers temporarily soften. Yo
 
 Matching patterns takes just a few extra minutes of thoughtful cutting, but the result looks like a bespoke garment worth thousands of dollars. Take your time, cut in a single layer, and enjoy watching the chevrons meet cleanly across every seam.
 
-Explore our collection of authentic [Harris Tweed and Donegals](/category/tweed), or order tactile swatches in the [Fabriclicious Swatch Studio](/swatches) today.
+Explore our collection of authentic [Herringbone Pure Wool Tweed and Donegals](/category/tweed), or order tactile swatches in the [Fabriclicious Swatch Studio](/swatches) today.
     `
   },
 
@@ -330,15 +330,15 @@ Ready to start your next tailoring project? Explore our certified [Wool Suiting 
   // ================= DAY 4 (THURSDAY, NOV 20, 2026 - EVENING) =================
   "normandy-flax-vs-commercial-linen": {
     slug: "normandy-flax-vs-commercial-linen",
-    title: "French Normandy Flax vs. Cheap Store Linen: How to Tell the Difference",
+    title: "French wet-spun pure flax linen vs. Cheap Store Linen: How to Tell the Difference",
     category: "Heritage & Provenance",
     readTime: "9 min read",
     publishDay: "Thursday",
     publishSlot: "Evening",
     publishDate: "2026-11-20",
-    targetKeyword: "french normandy flax vs commercial linen",
+    targetKeyword: "french wet-spun pure flax linen vs commercial linen",
     pastel: "bg-pastel-sage/40",
-    excerpt: "Learn why French Normandy flax gets softer for decades, while cheap fast-fashion linen feels scratchy and falls apart.",
+    excerpt: "Learn why French wet-spun pure flax linen gets softer for decades, while cheap fast-fashion linen feels scratchy and falls apart.",
     content: `
 If you walk into a fast-fashion clothing store and pick up a cheap linen shirt, it might feel rough, scratchy, and stiff like cardboard. After wearing it for two hours, the elbows bag out, fuzzy little balls (called pilling) form under the armpits, and after three laundry washes, the seams start to fray.
 
@@ -346,27 +346,27 @@ Many people think: *"Well, that must just be how linen is."*
 
 **That could not be further from the truth!**
 
-Authentic linen made from pure **French Normandy flax** is one of the softest, most durable, and most luxurious fabrics on earth. In Europe, families proudly hand down 80-year-old Normandy linen bedsheets and tablecloths from grandmothers to grandchildren because the fabric actually gets stronger, smoother, and more beautiful over decades of washing!
+Authentic linen made from pure **French wet-spun pure flax linen** is one of the softest, most durable, and most luxurious fabrics on earth. In Europe, families proudly hand down 80-year-old wet-spun pure flax linen bedsheets and tablecloths from grandmothers to grandchildren because the fabric actually gets stronger, smoother, and more beautiful over decades of washing!
 
 Why is there such a massive difference between genuine French flax and cheap store linen? In this simple guide, we will explain where real flax comes from, how it is made, and give you 4 simple home tests to spot real linen from cheap imitations.
 
 ---
 
-## Where to Buy Certified French Normandy Flax Linen by the Meter?
+## Where to Buy Certified French wet-spun pure flax linen Linen by the Meter?
 
-At Fabriclicious, our entire linen collection is spun and woven exclusively from 100% pure French Normandy flax (160–240 GSM). Our flax is dew-retted naturally in open fields without synthetic acid baths, giving you lifetime durability and pure natural comfort. Order continuous yardage starting from 0.5 meters in our [Linen Category Archive](/category/linen), or curate a sample tray in our [Swatch Studio](/swatches).
+At Fabriclicious, our entire linen collection is spun and woven exclusively from 100% pure French wet-spun pure flax linen (160–240 GSM). Our flax is dew-retted naturally in open fields without synthetic acid baths, giving you lifetime durability and pure natural comfort. Order continuous yardage starting from 0.5 meters in our [Linen Category Archive](/category/linen), or curate a sample tray in our [Swatch Studio](/swatches).
 
 ---
 
-## 1. The Secrets of Normandy Flax Fields
+## 1. The Secrets of wet-spun pure flax linen Fields
 
-Normandy is a coastal region in Northern France. It is globally recognized as the finest flax-growing region on the planet.
+wet-spun flax is a coastal region in Northern France. It is globally recognized as the finest flax-growing region on the planet.
 
-Flax plants in Normandy produce superior fibers because of 3 natural advantages:
+Flax plants in wet-spun flax produce superior fibers because of 3 natural advantages:
 
 1. **Oceanic Climate:** The English Channel creates mild temperatures, frequent light rain, and moist sea mist. Flax plants do not like scorching desert heat; they thrive in mild, foggy ocean weather.
-2. **Rich Loam Soil:** The soil in Normandy is deep, dark, and full of natural nutrients, allowing flax roots to grow deep into the ground.
-3. **Tall Plants with Long Fibers:** Because of the ideal weather, Normandy flax plants grow nearly one meter tall. The fibers inside the stalk are long, unbroken, and silky (up to 80 centimeters long!). Cheap industrial flax grown in dry, hot regions stays short and stubby, resulting in weak, scratchy yarns.
+2. **Rich Loam Soil:** The soil in wet-spun flax is deep, dark, and full of natural nutrients, allowing flax roots to grow deep into the ground.
+3. **Tall Plants with Long Fibers:** Because of the ideal weather, wet-spun pure flax linen plants grow nearly one meter tall. The fibers inside the stalk are long, unbroken, and silky (up to 80 centimeters long!). Cheap industrial flax grown in dry, hot regions stays short and stubby, resulting in weak, scratchy yarns.
 
 ---
 
@@ -392,7 +392,7 @@ Once fibers are harvested, they must be spun into yarn to be woven on a loom:
 
 ## 4. Four Easy Tests to Spot Real Quality Linen at Home
 
-You do not need a laboratory microscope to tell high-quality Normandy linen from cheap commercial cloth. Use these 4 simple tests:
+You do not need a laboratory microscope to tell high-quality wet-spun pure flax linen from cheap commercial cloth. Use these 4 simple tests:
 
 ### Test 1: The Water Drop Absorption Test
 Put your fabric flat on a table. Using your fingertip, place one single drop of clean water on the fabric surface.
@@ -401,12 +401,12 @@ Put your fabric flat on a table. Using your fingertip, place one single drop of 
 
 ### Test 2: The Hand Scratch Test
 Rub the fabric firmly against the sensitive skin on your inner wrist or neck.
-- **Real Normandy Linen:** Feels cool, smooth, and gentle, with a clean natural texture.
+- **Real wet-spun pure flax linen:** Feels cool, smooth, and gentle, with a clean natural texture.
 - **Cheap Commercial Linen:** Pricks and scratches like dry hay. Those sharp pricks are short, broken dry-spun fiber ends poking into your skin.
 
 ### Test 3: The Crease Recovery Test
 Squeeze a fistful of fabric tightly in your hand for 5 seconds, then let go.
-- **Real Normandy Linen:** Forms soft, gentle, rolling creases that fall out gradually when you shake the cloth.
+- **Real wet-spun pure flax linen:** Forms soft, gentle, rolling creases that fall out gradually when you shake the cloth.
 - **Cheap or Stiff Linen:** Crinkles into sharp, paper-like accordion folds that look crumpled and messy.
 
 ### Test 4: The Burn Test (On a Tiny Scrap)
@@ -416,7 +416,7 @@ Take a 2-centimeter fringe thread from the cut edge and carefully hold it with t
 
 ---
 
-## 5. How to Care for Pure Normandy Linen
+## 5. How to Care for Pure wet-spun pure flax linen
 
 Pure French flax linen is surprisingly low-maintenance:
 - Wash in warm or cool water (30°C to 40°C) with gentle liquid soap.

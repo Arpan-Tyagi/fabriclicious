@@ -4,35 +4,173 @@
 
 @layer base {
   :root {
-    --background: #E6E2D8;
-    --surface: #DDD8CD;
-    --ink: #1C1A18;
-    --ink-muted: #635E56;
-    --border: #CBC4B5;
-    --accent: #8A7968;
-    --badge: #767E6B;
+    /* Atelier Loom & Limestone — Verified WCAG 2.1 AA/AAA & APCA Tokens */
+    --bg-canvas: #F7F5F0;
+    --bg-surface: #EFECE4;
+    --bg-elevated: #FCFAF6;
+    --bg-dark-atelier: #1C1B18;
+    --bg-dark-surface: #272521;
+
+    --border-subtle: #DFDAD0;
+    --border-strong: #B5AEA2;
+    --border-ui: #8B8478;
+
+    --text-primary: #1F1D1A;
+    --text-secondary: #524E47;
+    --text-muted: #69645B;
+    --text-on-dark: #F4F1EA;
+    --text-on-dark-sec: #C9C3B8;
+
+    --accent-primary: #2D4239;
+    --accent-hover: #21322B;
+    --accent-soft-bg: #E5ECE8;
+    --accent-secondary: #6E5443;
+
+    --status-success: #2C5A43;
+    --status-warning: #7C5221;
+    --status-error: #8C332B;
+
+    /* Backward-compatible semantic aliases */
+    --background: var(--bg-canvas);
+    --surface: var(--bg-surface);
+    --ink: var(--text-primary);
+    --ink-muted: var(--text-secondary);
+    --border: var(--border-subtle);
+    --accent: var(--accent-primary);
+    --badge: var(--status-success);
+
+    /* Fluid Modular Typography Scale (375px -> 1440px) */
+    --text-display: clamp(2.250rem, 1.546rem + 3.005vw, 4.250rem);
+    --text-h2: clamp(1.750rem, 1.398rem + 1.502vw, 2.750rem);
+    --text-h3: clamp(1.375rem, 1.199rem + 0.751vw, 1.875rem);
+    --text-h4: clamp(1.125rem, 1.037rem + 0.376vw, 1.375rem);
+    --text-lead: clamp(1.062rem, 0.996rem + 0.282vw, 1.250rem);
+    --text-body: clamp(0.969rem, 0.947rem + 0.094vw, 1.031rem);
+    --text-mono: clamp(0.781rem, 0.759rem + 0.094vw, 0.844rem);
+    --text-eyebrow: clamp(0.688rem, 0.665rem + 0.094vw, 0.750rem);
+
+    /* Emil Kowalski Calibrated Motion Tokens */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --dur-press: 140ms;
+    --dur-ui: 200ms;
+    --dur-drawer: 380ms;
   }
-  
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    background-color: var(--background);
-    color: var(--ink);
-    @apply font-sans antialiased selection:bg-loam selection:text-linen;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    @apply font-sans antialiased selection:bg-pine selection:text-chalk;
+  }
+
+  /* Tabular numerals for GSM, widths, bolt codes, meters/yards, and prices */
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* WCAG 2.2 AA Accessible Keyboard Focus Ring */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
-  .double-bezel {
-    @apply relative p-1.5 rounded-[2rem] bg-limestone/60 border border-hemp/60;
+  .selvedge-card {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
   }
-  .double-bezel-inner {
-    @apply bg-limestone rounded-[calc(2rem-0.375rem)] shadow-[inset_0_1px_1px_rgba(203,196,181,0.4)];
-  }
-  
+
   .luxury-button {
-    @apply inline-flex items-center justify-center rounded-full bg-umber text-linen px-6 py-3 font-medium transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] hover:bg-loam hover:scale-[0.98] active:scale-95;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 9999px;
+    background-color: var(--accent-primary);
+    color: var(--bg-elevated);
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    transition-property: background-color, color, border-color, transform, opacity;
+    transition-duration: var(--dur-ui);
+    transition-timing-function: var(--ease-out);
   }
-  
+
+  .luxury-button:active {
+    transform: scale(0.97);
+    transition-duration: var(--dur-press);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .luxury-button:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .hover-lift {
+      transition-property: transform, border-color;
+      transition-duration: var(--dur-ui);
+      transition-timing-function: var(--ease-out);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+  }
+
   .luxury-input {
-    @apply w-full bg-transparent border-b border-hemp focus:border-loam outline-none py-3 transition-colors rounded-none placeholder:text-umber/40;
+    width: 100%;
+    min-height: 44px;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-ui);
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    color: var(--text-primary);
+    transition-property: border-color, background-color;
+    transition-duration: var(--dur-ui);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .luxury-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .luxury-input:focus {
+    border-color: var(--accent-primary);
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .luxury-button,
+  .hover-lift {
+    transition-property: background-color, color, border-color, opacity !important;
+    transform: none !important;
   }
 }
