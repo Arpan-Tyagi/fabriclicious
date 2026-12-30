@@ -106,27 +106,6 @@ export function PdpVisualGallery({
                 alt={`${title} — Master Scale Flat-Lay`}
                 className="w-full h-full object-contain bg-[#EAE6DD]"
               />
-              {/* Calibrated Centimeter Scale Overlay Reference */}
-              <div className="absolute inset-x-4 bottom-4 bg-[#EAE6DD]/95 border border-[#7A7165] p-3 font-mono text-[11px] space-y-1.5">
-                <div className="flex justify-between text-[#1C1A18] font-medium">
-                  <span>0 cm</span>
-                  <span>5 cm</span>
-                  <span>10 cm (Swatch Scale)</span>
-                  <span>15 cm</span>
-                </div>
-                <div className="h-2 border-t border-x border-[#1C1A18] flex justify-between">
-                  {Array.from({ length: 16 }).map((_, i) => (
-                    <span
-                      key={i}
-                      className={`w-px bg-[#1C1A18] ${i % 5 === 0 ? "h-2" : "h-1"}`}
-                    />
-                  ))}
-                </div>
-                <p className="text-[10px] text-[#544E46]">
-                  Usable Stitchable Width (Panna): {usableWidthCm} cm (
-                  {(usableWidthCm / 2.54).toFixed(1)} in) excluding selvedge pin-holes.
-                </p>
-              </div>
             </motion.div>
           )}
 
