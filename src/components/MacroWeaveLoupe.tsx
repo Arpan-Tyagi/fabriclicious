@@ -117,7 +117,7 @@ export function MacroWeaveLoupe({
     ctx.stroke();
 
     ctx.lineWidth = 1.5 * dpr;
-    ctx.strokeStyle = "#8B8478";
+    ctx.strokeStyle = "#7A7165";
     ctx.beginPath();
     ctx.arc(mx, my, lr, 0, Math.PI * 2);
     ctx.stroke();
@@ -176,7 +176,7 @@ export function MacroWeaveLoupe({
     <>
       <div
         ref={containerRef}
-        className="relative w-full h-full overflow-hidden md:cursor-crosshair bg-[#EFECE4] border border-[#DFDAD0]"
+        className="relative w-full h-full overflow-hidden md:cursor-crosshair bg-[#DDD8CD] border border-[#CBC4B5]"
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         onPointerMove={handlePointerMove}
@@ -199,18 +199,18 @@ export function MacroWeaveLoupe({
 
         {/* Desktop fine-pointer hint */}
         <div
-          className={`hidden md:inline-flex items-center gap-1.5 absolute bottom-4 left-4 font-mono text-[11px] uppercase tracking-wider text-[#1F1D1A] bg-[#FCFAF6]/95 px-3 py-1.5 border border-[#DFDAD0] transition-opacity duration-200 ${
+          className={`hidden md:inline-flex items-center gap-1.5 absolute bottom-4 left-4 font-mono text-[11px] uppercase tracking-wider text-[#1C1A18] bg-[#EAE6DD]/95 px-3 py-1.5 border border-[#CBC4B5] transition-opacity duration-200 ${
             isHovered ? "opacity-0" : "opacity-100"
           }`}
         >
-          <Search className="w-3.5 h-3.5 text-[#2D4239]" /> Hover for 4× Pick-Glass Weave
+          <Search className="w-3.5 h-3.5 text-[#5C4D3E]" /> Hover for 4× Pick-Glass Weave
         </div>
 
         {/* Dedicated Touch & Keyboard 4× Lightbox Trigger (never hijacks mobile scroll) */}
         <button
           type="button"
           onClick={() => setIsTouchZoomOpen(true)}
-          className="min-h-[44px] px-3.5 py-2 absolute bottom-4 right-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider bg-[#1C1B18] text-[#F4F1EA] hover:bg-[#2D4239] transition-colors"
+          className="min-h-[44px] px-3.5 py-2 absolute bottom-4 right-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider bg-[#1C1A18] text-[#E6E2D8] hover:bg-[#5C4D3E] transition-colors"
         >
           <Search className="w-3.5 h-3.5" /> Inspect 4× Weave
         </button>
@@ -222,14 +222,14 @@ export function MacroWeaveLoupe({
           aria-modal="true"
           aria-label="4× Macro Weave Inspection"
           data-lenis-prevent
-          className="fixed inset-0 z-[90] bg-[#1C1B18]/90 flex flex-col p-4 md:p-8"
+          className="fixed inset-0 z-[90] bg-[#1C1A18]/90 flex flex-col p-4 md:p-8"
         >
-          <div className="flex items-center justify-between text-[#F4F1EA] pb-4 max-w-4xl w-full mx-auto">
+          <div className="flex items-center justify-between text-[#E6E2D8] pb-4 max-w-4xl w-full mx-auto">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[#C9C3B8]">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#CBC4B5]">
                 4× Macro Grain Inspection (5500K sRGB Daylight)
               </p>
-              <p className="text-xs text-[#C9C3B8]">
+              <p className="text-xs text-[#CBC4B5]">
                 Scroll or pinch inside the frame to inspect yarn twist and weave density.
               </p>
             </div>
@@ -237,7 +237,7 @@ export function MacroWeaveLoupe({
               type="button"
               onClick={() => setIsTouchZoomOpen(false)}
               aria-label="Close macro inspection"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center border border-[#8B8478] text-[#F4F1EA] hover:bg-[#272521]"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center border border-[#7A7165] text-[#E6E2D8] hover:bg-[#282522]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -245,7 +245,7 @@ export function MacroWeaveLoupe({
 
           <div
             data-lenis-prevent
-            className="flex-1 overflow-auto max-w-4xl w-full mx-auto border border-[#8B8478] bg-[#272521]"
+            className="flex-1 overflow-auto max-w-4xl w-full mx-auto border border-[#7A7165] bg-[#282522]"
           >
             { }
             <img

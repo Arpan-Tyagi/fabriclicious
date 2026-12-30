@@ -160,7 +160,7 @@ export function CatalogClient({
       <div className="space-y-2">
         <label
           htmlFor="catalog-filter-q"
-          className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#524E47]"
+          className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#544E46]"
         >
           Keyword / Fiber / Weave
         </label>
@@ -182,7 +182,7 @@ export function CatalogClient({
         <div className="space-y-2">
           <label
             htmlFor="catalog-filter-category"
-            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#524E47]"
+            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#544E46]"
           >
             Textile Discipline
           </label>
@@ -209,7 +209,7 @@ export function CatalogClient({
       <div className="space-y-2">
         <label
           htmlFor="catalog-filter-fiber"
-          className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#524E47]"
+          className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#544E46]"
         >
           Fiber Origin Class
         </label>
@@ -232,7 +232,7 @@ export function CatalogClient({
 
       {/* GSM Weight Band */}
       <div className="space-y-2">
-        <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#524E47]">
+        <span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#544E46]">
           Fabric Weight (GSM)
         </span>
         <div className="grid grid-cols-2 gap-2">
@@ -254,8 +254,8 @@ export function CatalogClient({
               }}
               className={`min-h-[40px] px-2.5 py-1.5 rounded-lg border font-mono text-[11px] tabular-nums transition-colors duration-150 ${
                 gsmBand === band.id
-                  ? "bg-pine text-[#FCFAF6] border-pine font-medium"
-                  : "bg-[#FCFAF6] text-[#1F1D1A] border-[#8B8478] hover:bg-[#EFECE4]"
+                  ? "bg-pine text-[#EAE6DD] border-pine font-medium"
+                  : "bg-[#EAE6DD] text-[#1C1A18] border-[#7A7165] hover:bg-[#DDD8CD]"
               }`}
             >
               {band.label}
@@ -268,7 +268,7 @@ export function CatalogClient({
       <div className="space-y-2">
         <label
           htmlFor="catalog-filter-width"
-          className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#524E47]"
+          className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#544E46]"
         >
           Minimum Usable Panna Width
         </label>
@@ -294,7 +294,7 @@ export function CatalogClient({
         <div className="space-y-2">
           <label
             htmlFor="catalog-filter-color"
-            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#524E47]"
+            className="block font-mono text-[11px] uppercase tracking-[0.16em] text-[#544E46]"
           >
             Shade / Color Family
           </label>
@@ -320,7 +320,7 @@ export function CatalogClient({
       <button
         type="button"
         onClick={resetAllFilters}
-        className="w-full min-h-[42px] rounded-lg border border-[#8B8478] font-mono text-xs uppercase tracking-wider text-[#524E47] hover:text-[#1F1D1A] hover:bg-[#EFECE4] transition-colors"
+        className="w-full min-h-[42px] rounded-lg border border-[#7A7165] font-mono text-xs uppercase tracking-wider text-[#544E46] hover:text-[#1C1A18] hover:bg-[#DDD8CD] transition-colors"
       >
         Reset Filters
       </button>
@@ -330,9 +330,9 @@ export function CatalogClient({
   return (
     <div className="space-y-6">
       {/* Toolbar: Count, Mobile Filter Trigger & Sort */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#DFDAD0]">
-        <p className="font-mono text-xs text-[#524E47] tabular-nums">
-          Showing <strong className="text-[#1F1D1A]">{filteredProducts.length}</strong>{" "}
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#CBC4B5]">
+        <p className="font-mono text-xs text-[#544E46] tabular-nums">
+          Showing <strong className="text-[#1C1A18]">{filteredProducts.length}</strong>{" "}
           of {initialProducts.length} certified single-bolt cloths
         </p>
 
@@ -340,7 +340,7 @@ export function CatalogClient({
           <button
             type="button"
             onClick={() => setIsMobileFilterOpen(true)}
-            className="lg:hidden min-h-[44px] inline-flex items-center gap-2 px-4 rounded-lg bg-[#FCFAF6] border border-[#8B8478] font-mono text-xs uppercase tracking-wider text-[#1F1D1A]"
+            className="lg:hidden min-h-[44px] inline-flex items-center gap-2 px-4 rounded-lg bg-[#EAE6DD] border border-[#7A7165] font-mono text-xs uppercase tracking-wider text-[#1C1A18]"
           >
             <SlidersHorizontal size={15} />
             <span>Filters</span>
@@ -349,7 +349,7 @@ export function CatalogClient({
           <div className="flex items-center gap-2">
             <label
               htmlFor="catalog-sort-select"
-              className="font-mono text-xs text-[#69645B] hidden sm:inline"
+              className="font-mono text-xs text-[#59534B] hidden sm:inline"
             >
               Sort:
             </label>
@@ -357,7 +357,7 @@ export function CatalogClient({
               id="catalog-sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="min-h-[44px] rounded-lg bg-[#FCFAF6] border border-[#8B8478] px-3 font-mono text-xs text-[#1F1D1A]"
+              className="min-h-[44px] rounded-lg bg-[#EAE6DD] border border-[#7A7165] px-3 font-mono text-xs text-[#1C1A18]"
             >
               <option value="featured">Studio Featured</option>
               <option value="price_asc">Price: Low to High</option>
@@ -374,25 +374,25 @@ export function CatalogClient({
         <div className="fixed inset-0 z-[95] lg:hidden flex justify-end">
           <div
             onClick={() => setIsMobileFilterOpen(false)}
-            className="fixed inset-0 bg-[#1C1B18]/50"
+            className="fixed inset-0 bg-[#1C1A18]/50"
           />
           <div
             data-lenis-prevent
             role="dialog"
             aria-modal="true"
             aria-label="Filter fabrics"
-            className="relative z-10 w-full max-w-sm h-[100dvh] bg-[#FCFAF6] border-l border-[#B5AEA2] p-6 overflow-y-auto flex flex-col justify-between gap-6"
+            className="relative z-10 w-full max-w-sm h-[100dvh] bg-[#EAE6DD] border-l border-[#ACA392] p-6 overflow-y-auto flex flex-col justify-between gap-6"
           >
             <div className="space-y-6">
-              <div className="flex items-center justify-between pb-4 border-b border-[#DFDAD0]">
-                <h2 className="font-serif text-2xl text-[#1F1D1A]">
+              <div className="flex items-center justify-between pb-4 border-b border-[#CBC4B5]">
+                <h2 className="font-serif text-2xl text-[#1C1A18]">
                   Filter Bolts
                 </h2>
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
                   aria-label="Close filters"
-                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full hover:bg-[#EFECE4]"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full hover:bg-[#DDD8CD]"
                 >
                   <X size={20} />
                 </button>
@@ -414,8 +414,8 @@ export function CatalogClient({
       {/* Main Split Grid */}
       <div className="flex flex-col lg:flex-row gap-10">
         <aside className="hidden lg:block w-72 shrink-0">
-          <div className="sticky top-[130px] rounded-2xl bg-[#FCFAF6] border border-[#DFDAD0] p-6">
-            <h2 className="font-serif text-xl text-[#1F1D1A] pb-4 mb-5 border-b border-[#DFDAD0]">
+          <div className="sticky top-[130px] rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] p-6">
+            <h2 className="font-serif text-xl text-[#1C1A18] pb-4 mb-5 border-b border-[#CBC4B5]">
               Specification Filters
             </h2>
             {filterControls}
@@ -424,11 +424,11 @@ export function CatalogClient({
 
         <div className="flex-1">
           {filteredProducts.length === 0 ? (
-            <div className="rounded-2xl bg-[#FCFAF6] border border-[#DFDAD0] p-14 text-center space-y-4">
-              <h3 className="font-serif text-2xl text-[#1F1D1A]">
+            <div className="rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] p-14 text-center space-y-4">
+              <h3 className="font-serif text-2xl text-[#1C1A18]">
                 No open bolts match your current filter combination.
               </h3>
-              <p className="font-sans text-sm text-[#524E47] max-w-md mx-auto">
+              <p className="font-sans text-sm text-[#544E46] max-w-md mx-auto">
                 Reset filters to view all active single-dye-lot rolls, or
                 contact our Okhla cutting desk for custom mill sourcing.
               </p>
@@ -451,10 +451,10 @@ export function CatalogClient({
                   <Link
                     key={product.id}
                     href={`/fabrics/${product.slug}`}
-                    className="group rounded-2xl bg-[#FCFAF6] border border-[#DFDAD0] p-3.5 flex flex-col justify-between hover-lift"
+                    className="group rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] p-3.5 flex flex-col justify-between hover-lift"
                   >
                     <div>
-                      <div className="aspect-[3/4] rounded-xl overflow-hidden bg-[#EFECE4] border border-[#DFDAD0] relative mb-4">
+                      <div className="aspect-[3/4] rounded-xl overflow-hidden bg-[#DDD8CD] border border-[#CBC4B5] relative mb-4">
                         <img
                           src={product.heroImageUrl}
                           alt={`${product.title} — ${product.compositionSummary}`}
@@ -462,11 +462,11 @@ export function CatalogClient({
                           decoding="async"
                           className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
                         />
-                        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#FCFAF6]/95 border border-[#DFDAD0] font-mono text-[10px] uppercase tracking-wider text-[#1F1D1A] tabular-nums">
+                        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[10px] uppercase tracking-wider text-[#1C1A18] tabular-nums">
                           {product.gsm} GSM • {product.usableWidthCm} cm usable
                         </div>
                         {product.primaryBolt && (
-                          <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1B18]/85 text-[#F4F1EA] font-mono text-[10px] flex items-center justify-between tabular-nums">
+                          <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[10px] flex items-center justify-between tabular-nums">
                             <span>{product.primaryBolt.rollCode}</span>
                             <span>
                               Up to{" "}
@@ -481,7 +481,7 @@ export function CatalogClient({
 
                       <div className="space-y-1.5 px-0.5">
                         <div className="flex items-start justify-between gap-2">
-                          <h2 className="font-serif text-xl text-[#1F1D1A] group-hover:text-pine transition-colors leading-snug">
+                          <h2 className="font-serif text-xl text-[#1C1A18] group-hover:text-pine transition-colors leading-snug">
                             {product.title}
                           </h2>
                           <span className="font-mono text-sm font-medium text-pine tabular-nums shrink-0">
@@ -490,20 +490,20 @@ export function CatalogClient({
                               currency,
                               effectiveInrPerUsd
                             )}
-                            <span className="text-[11px] text-[#69645B]">
+                            <span className="text-[11px] text-[#59534B]">
                               {" "}
                               {formatRateUnitLabel(lengthUnit)}
                             </span>
                           </span>
                         </div>
 
-                        <p className="font-mono text-[11px] text-[#524E47]">
+                        <p className="font-mono text-[11px] text-[#544E46]">
                           {product.compositionSummary} • {product.weave}
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-3 pt-2.5 border-t border-[#DFDAD0] px-0.5 flex items-center justify-between font-mono text-[11px] text-[#69645B]">
+                    <div className="mt-3 pt-2.5 border-t border-[#CBC4B5] px-0.5 flex items-center justify-between font-mono text-[11px] text-[#59534B]">
                       <span>{product.colorFamily}</span>
                       <span className="text-pine font-medium inline-flex items-center gap-1">
                         Cut from 0.5m <ArrowUpRight size={13} />

@@ -123,7 +123,7 @@ export default async function ProductDetailPage({
   )}`;
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-10 md:py-14 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-10 md:py-14 px-4 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
@@ -133,24 +133,24 @@ export default async function ProductDetailPage({
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 font-mono text-xs text-[#69645B] flex flex-wrap items-center gap-2"
+          className="mb-6 font-mono text-xs text-[#59534B] flex flex-wrap items-center gap-2"
         >
-          <Link href="/" className="hover:text-[#1F1D1A]">
+          <Link href="/" className="hover:text-[#1C1A18]">
             Home
           </Link>
           <span>/</span>
-          <Link href="/fabrics" className="hover:text-[#1F1D1A]">
+          <Link href="/fabrics" className="hover:text-[#1C1A18]">
             Fabrics
           </Link>
           <span>/</span>
           <Link
             href={`/category/${fabric.categorySlug}`}
-            className="hover:text-[#1F1D1A] capitalize"
+            className="hover:text-[#1C1A18] capitalize"
           >
             {fabric.categorySlug}
           </Link>
           <span>/</span>
-          <span className="text-[#1F1D1A]">{fabric.title}</span>
+          <span className="text-[#1C1A18]">{fabric.title}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -170,8 +170,8 @@ export default async function ProductDetailPage({
           {/* Right Column: Modules 2..6 */}
           <div className="lg:col-span-6 space-y-8">
             {/* Title, Plain Fiber Disclosure & Description */}
-            <header className="space-y-3 border-b border-[#DFDAD0] pb-6">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#69645B]">
+            <header className="space-y-3 border-b border-[#CBC4B5] pb-6">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#59534B]">
                 <span>{fabric.compositionSummary}</span>
                 <span>•</span>
                 <span className="tabular-nums">{fabric.gsm} GSM (±5%)</span>
@@ -179,11 +179,11 @@ export default async function ProductDetailPage({
                 <span className="tabular-nums">SKU {fabric.sku}</span>
               </div>
 
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#1F1D1A] leading-[1.1]">
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl tracking-tight text-[#1C1A18] leading-[1.1]">
                 {fabric.title}
               </h1>
 
-              <p className="text-base text-[#524E47] leading-relaxed">
+              <p className="text-base text-[#544E46] leading-relaxed">
                 {fabric.description}
               </p>
             </header>
@@ -195,12 +195,12 @@ export default async function ProductDetailPage({
             />
 
             {/* Module 6A: Live Daylight WhatsApp Video Inspection CTA */}
-            <div className="bg-[#EFECE4] border border-[#DFDAD0] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-[#DDD8CD] border border-[#CBC4B5] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <p className="font-mono text-xs uppercase tracking-wider text-[#1F1D1A] font-semibold">
+                <p className="font-mono text-xs uppercase tracking-wider text-[#1C1A18] font-semibold">
                   Want to check shade &amp; fall in real daylight before cutting?
                 </p>
-                <p className="text-xs text-[#524E47]">
+                <p className="text-xs text-[#544E46]">
                   Our Okhla cutting table sends a live 15-second natural-window
                   drape video of Bolt{" "}
                   <span className="font-mono">
@@ -213,9 +213,9 @@ export default async function ProductDetailPage({
                 href={whatsappVideoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] px-4 py-2.5 bg-[#FCFAF6] border border-[#8B8478] text-[#1F1D1A] font-mono text-xs uppercase tracking-wider hover:border-[#1F1D1A] transition-colors inline-flex items-center gap-2 shrink-0"
+                className="min-h-[44px] px-4 py-2.5 bg-[#EAE6DD] border border-[#7A7165] text-[#1C1A18] font-mono text-xs uppercase tracking-wider hover:border-[#1C1A18] transition-colors inline-flex items-center gap-2 shrink-0"
               >
-                <MessageCircle className="w-4 h-4 text-[#2D4239]" />
+                <MessageCircle className="w-4 h-4 text-[#5C4D3E]" />
                 Request Bolt Video
               </a>
             </div>
@@ -223,21 +223,21 @@ export default async function ProductDetailPage({
             {/* Module 2: Standardized Truth Spec Table (IBM Plex Mono tabular-nums) */}
             <section
               aria-labelledby="spec-heading"
-              className="bg-[#FCFAF6] border border-[#DFDAD0]"
+              className="bg-[#EAE6DD] border border-[#CBC4B5]"
             >
-              <div className="px-5 py-3.5 border-b border-[#DFDAD0] bg-[#EFECE4] flex items-center justify-between">
+              <div className="px-5 py-3.5 border-b border-[#CBC4B5] bg-[#DDD8CD] flex items-center justify-between">
                 <h2
                   id="spec-heading"
-                  className="font-serif text-lg text-[#1F1D1A]"
+                  className="font-serif text-lg text-[#1C1A18]"
                 >
                   Calibrated Textile Specification Sheet
                 </h2>
-                <span className="font-mono text-[11px] text-[#69645B] tabular-nums">
+                <span className="font-mono text-[11px] text-[#59534B] tabular-nums">
                   HSN {fabric.hsnCode}
                 </span>
               </div>
 
-              <dl className="divide-y divide-[#DFDAD0] text-xs">
+              <dl className="divide-y divide-[#CBC4B5] text-xs">
                 {[
                   ["Exact Fiber Disclosure", fabric.compositionSummary],
                   [
@@ -267,10 +267,10 @@ export default async function ProductDetailPage({
                     key={label}
                     className="px-5 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4"
                   >
-                    <dt className="sm:col-span-5 font-mono text-[#69645B]">
+                    <dt className="sm:col-span-5 font-mono text-[#59534B]">
                       {label}
                     </dt>
-                    <dd className="sm:col-span-7 font-mono text-[#1F1D1A] tabular-nums">
+                    <dd className="sm:col-span-7 font-mono text-[#1C1A18] tabular-nums">
                       {val}
                     </dd>
                   </div>
@@ -282,17 +282,17 @@ export default async function ProductDetailPage({
             <GarmentYardageEstimator usableWidthCm={fabric.usableWidthCm} />
 
             {/* Module 5: Expandable Shipping, 2026 Customs & Cut-Goods Return Guarantee */}
-            <details className="bg-[#FCFAF6] border border-[#DFDAD0] group">
-              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1F1D1A]">
+            <details className="bg-[#EAE6DD] border border-[#CBC4B5] group">
+              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1C1A18]">
                 <span className="inline-flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-[#2D4239]" />
+                  <Truck className="w-4 h-4 text-[#5C4D3E]" />
                   Archival Packaging, Shipping Rates &amp; 2026 Customs
                 </span>
-                <span className="font-mono text-xs text-[#69645B] group-open:rotate-45 transition-transform duration-150">
+                <span className="font-mono text-xs text-[#59534B] group-open:rotate-45 transition-transform duration-150">
                   +
                 </span>
               </summary>
-              <div className="px-5 pb-5 pt-3 border-t border-[#DFDAD0] space-y-2.5 text-xs text-[#524E47] leading-relaxed">
+              <div className="px-5 pb-5 pt-3 border-t border-[#CBC4B5] space-y-2.5 text-xs text-[#544E46] leading-relaxed">
                 <p>
                   <strong>Domestic India:</strong> Free insured delivery on
                   orders &ge; ₹1,999 (₹149 below ₹1,999; ₹49 swatches-only).
@@ -311,24 +311,24 @@ export default async function ProductDetailPage({
                   $28 flat DHL Express (Free &ge; $250). Destination import
                   VAT/customs duties apply under 2026 US, EU (€3/item duty
                   &le; €150), UK (&gt; £135), and UAE rules.{" "}
-                  <Link href="/shipping" className="underline text-[#1F1D1A]">
+                  <Link href="/shipping" className="underline text-[#1C1A18]">
                     View full shipping &amp; customs table &rarr;
                   </Link>
                 </p>
               </div>
             </details>
 
-            <details className="bg-[#FCFAF6] border border-[#DFDAD0] group">
-              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1F1D1A]">
+            <details className="bg-[#EAE6DD] border border-[#CBC4B5] group">
+              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1C1A18]">
                 <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#2D4239]" />
+                  <ShieldCheck className="w-4 h-4 text-[#5C4D3E]" />
                   Cut-Goods Cancellation &amp; 14-Day Defect Guarantee
                 </span>
-                <span className="font-mono text-xs text-[#69645B] group-open:rotate-45 transition-transform duration-150">
+                <span className="font-mono text-xs text-[#59534B] group-open:rotate-45 transition-transform duration-150">
                   +
                 </span>
               </summary>
-              <div className="px-5 pb-5 pt-3 border-t border-[#DFDAD0] space-y-2 text-xs text-[#524E47] leading-relaxed">
+              <div className="px-5 pb-5 pt-3 border-t border-[#CBC4B5] space-y-2 text-xs text-[#544E46] leading-relaxed">
                 <p>
                   <strong>Before Cutting (Before Cutting):</strong> Full 100%
                   cancellation and refund with zero restocking fee before shears
@@ -341,7 +341,7 @@ export default async function ProductDetailPage({
                   stains, GSM/width variance beyond ±5%, or wrong dye-lot
                   dispatch—resolved with free pickup and a 100% replacement or
                   Section 34 GST refund.{" "}
-                  <Link href="/returns" className="underline text-[#1F1D1A]">
+                  <Link href="/returns" className="underline text-[#1C1A18]">
                     Read full return policy &rarr;
                   </Link>
                 </p>

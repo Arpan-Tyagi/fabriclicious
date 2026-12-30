@@ -14,19 +14,19 @@ interface CategoryEditorialProps {
 
 export function CategoryEditorial({ data }: CategoryEditorialProps) {
   return (
-    <section className="py-14 md:py-20 px-6 sm:px-10 lg:px-12 border-b border-[#DFDAD0] bg-surface">
+    <section className="py-14 md:py-20 px-6 sm:px-10 lg:px-12 border-b border-[#CBC4B5] bg-surface">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left: Discipline Title & Plain-Language Overview */}
         <div className="lg:col-span-6 space-y-5">
           {data.gsmRange && (
-            <span className="inline-block font-mono text-eyebrow uppercase tracking-[0.2em] text-pine bg-[#E5ECE8] border border-pine/20 px-3 py-1 rounded-full tabular-nums">
+            <span className="inline-block font-mono text-eyebrow uppercase tracking-[0.2em] text-pine bg-[#D9D2C4] border border-pine/20 px-3 py-1 rounded-full tabular-nums">
               Weight Window • {data.gsmRange}
             </span>
           )}
-          <h1 className="font-serif text-display leading-[1.06] tracking-[-0.02em] text-[#1F1D1A]">
+          <h1 className="font-serif text-display leading-[1.06] tracking-[-0.02em] text-[#1C1A18]">
             {data.title}
           </h1>
-          <p className="font-sans text-lead text-[#524E47] leading-relaxed max-w-2xl">
+          <p className="font-sans text-lead text-[#544E46] leading-relaxed max-w-2xl">
             {data.description}
           </p>
         </div>
@@ -41,12 +41,12 @@ export function CategoryEditorial({ data }: CategoryEditorialProps) {
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-xl bg-[#FCFAF6] border border-[#DFDAD0] p-4 space-y-1.5"
+              className="rounded-xl bg-[#EAE6DD] border border-[#CBC4B5] p-4 space-y-1.5"
             >
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#69645B]">
+              <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#59534B]">
                 {item.label}
               </h2>
-              <p className="font-sans text-sm text-[#1F1D1A] leading-relaxed">
+              <p className="font-sans text-sm text-[#1C1A18] leading-relaxed">
                 {item.value}
               </p>
             </div>

@@ -54,7 +54,7 @@ function renderFormattedText(text: string) {
           <Link
             key={i}
             href={url}
-            className="text-[#2D4239] font-medium underline underline-offset-4 hover:text-[#1F1D1A]"
+            className="text-[#5C4D3E] font-medium underline underline-offset-4 hover:text-[#1C1A18]"
           >
             {label}
           </Link>
@@ -64,7 +64,7 @@ function renderFormattedText(text: string) {
 
     if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
       return (
-        <strong key={i} className="font-semibold text-[#1F1D1A]">
+        <strong key={i} className="font-semibold text-[#1C1A18]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -74,7 +74,7 @@ function renderFormattedText(text: string) {
       return (
         <code
           key={i}
-          className="font-mono text-xs bg-[#EFECE4] text-[#1F1D1A] px-1.5 py-0.5 border border-[#DFDAD0]"
+          className="font-mono text-xs bg-[#DDD8CD] text-[#1C1A18] px-1.5 py-0.5 border border-[#CBC4B5]"
         >
           {part.slice(1, -1)}
         </code>
@@ -83,7 +83,7 @@ function renderFormattedText(text: string) {
 
     if (part.startsWith("*") && part.endsWith("*") && part.length >= 2) {
       return (
-        <em key={i} className="italic text-[#1F1D1A]">
+        <em key={i} className="italic text-[#1C1A18]">
           {part.slice(1, -1)}
         </em>
       );
@@ -144,7 +144,7 @@ export default async function JournalDetailPage({
   };
 
   return (
-    <article className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+    <article className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-12 md:py-16 px-4 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -153,23 +153,23 @@ export default async function JournalDetailPage({
       <div className="max-w-3xl mx-auto space-y-10">
         <nav
           aria-label="Breadcrumb"
-          className="font-mono text-xs text-[#69645B] flex flex-wrap items-center gap-2"
+          className="font-mono text-xs text-[#59534B] flex flex-wrap items-center gap-2"
         >
-          <Link href="/" className="hover:text-[#1F1D1A]">
+          <Link href="/" className="hover:text-[#1C1A18]">
             Home
           </Link>
           <span>/</span>
-          <Link href="/journal" className="hover:text-[#1F1D1A]">
+          <Link href="/journal" className="hover:text-[#1C1A18]">
             Journal
           </Link>
           <span>/</span>
-          <span className="text-[#1F1D1A] truncate max-w-xs">
+          <span className="text-[#1C1A18] truncate max-w-xs">
             {article.title}
           </span>
         </nav>
 
-        <header className="space-y-5 border-b border-[#DFDAD0] pb-8">
-          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#69645B] tabular-nums">
+        <header className="space-y-5 border-b border-[#CBC4B5] pb-8">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#59534B] tabular-nums">
             <span>{article.publishDate}</span>
             <span>•</span>
             <span className="uppercase">{article.category}</span>
@@ -182,12 +182,12 @@ export default async function JournalDetailPage({
           </h1>
 
           {/* Clean hairline-framed summary — zero AI-slop thick border-l-2 side-tab */}
-          <p className="font-serif italic text-lg sm:text-xl text-[#524E47] leading-relaxed bg-[#EFECE4] border border-[#DFDAD0] p-5">
+          <p className="font-serif italic text-lg sm:text-xl text-[#544E46] leading-relaxed bg-[#DDD8CD] border border-[#CBC4B5] p-5">
             {article.excerpt}
           </p>
         </header>
 
-        <div className="space-y-5 text-base text-[#1F1D1A] leading-relaxed">
+        <div className="space-y-5 text-base text-[#1C1A18] leading-relaxed">
           {article.content
             .trim()
             .split("\n\n")
@@ -196,7 +196,7 @@ export default async function JournalDetailPage({
 
               if (trimmed === "---") {
                 return (
-                  <hr key={idx} className="border-t border-[#DFDAD0] my-8" />
+                  <hr key={idx} className="border-t border-[#CBC4B5] my-8" />
                 );
               }
 
@@ -204,7 +204,7 @@ export default async function JournalDetailPage({
                 return (
                   <h2
                     key={idx}
-                    className="font-serif text-2xl md:text-3xl tracking-tight pt-6 border-b border-[#DFDAD0] pb-2"
+                    className="font-serif text-2xl md:text-3xl tracking-tight pt-6 border-b border-[#CBC4B5] pb-2"
                   >
                     {trimmed.replace("## ", "").trim()}
                   </h2>
@@ -242,7 +242,7 @@ export default async function JournalDetailPage({
                 return (
                   <blockquote
                     key={idx}
-                    className="bg-[#EFECE4] border border-[#DFDAD0] p-5 my-5 font-serif italic text-[#524E47]"
+                    className="bg-[#DDD8CD] border border-[#CBC4B5] p-5 my-5 font-serif italic text-[#544E46]"
                   >
                     {renderFormattedText(quoteText)}
                   </blockquote>
@@ -256,7 +256,7 @@ export default async function JournalDetailPage({
                 return (
                   <ul
                     key={idx}
-                    className="list-disc pl-6 space-y-2 text-[#524E47]"
+                    className="list-disc pl-6 space-y-2 text-[#544E46]"
                   >
                     {listItems.map((it: string, i: number) => (
                       <li key={i}>{renderFormattedText(it)}</li>
@@ -272,7 +272,7 @@ export default async function JournalDetailPage({
                 return (
                   <ol
                     key={idx}
-                    className="list-decimal pl-6 space-y-2 text-[#524E47]"
+                    className="list-decimal pl-6 space-y-2 text-[#544E46]"
                   >
                     {listItems.map((it: string, i: number) => (
                       <li key={i}>{renderFormattedText(it)}</li>
@@ -298,10 +298,10 @@ export default async function JournalDetailPage({
                 return (
                   <div
                     key={idx}
-                    className="overflow-x-auto my-6 border border-[#DFDAD0] bg-[#FCFAF6]"
+                    className="overflow-x-auto my-6 border border-[#CBC4B5] bg-[#EAE6DD]"
                   >
                     <table className="w-full text-left text-xs font-mono border-collapse">
-                      <thead className="bg-[#EFECE4] border-b border-[#DFDAD0]">
+                      <thead className="bg-[#DDD8CD] border-b border-[#CBC4B5]">
                         <tr>
                           {headerRow.map((cell: string, cIdx: number) => (
                             <th key={cIdx} className="p-3 font-semibold">
@@ -310,7 +310,7 @@ export default async function JournalDetailPage({
                           ))}
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#DFDAD0]">
+                      <tbody className="divide-y divide-[#CBC4B5]">
                         {bodyRows.map((row: string[], rIdx: number) => (
                           <tr key={rIdx}>
                             {row.map((cell: string, cIdx: number) => (
@@ -327,7 +327,7 @@ export default async function JournalDetailPage({
               }
 
               return (
-                <p key={idx} className="text-[#524E47] leading-relaxed">
+                <p key={idx} className="text-[#544E46] leading-relaxed">
                   {renderFormattedText(trimmed)}
                 </p>
               );
@@ -335,8 +335,8 @@ export default async function JournalDetailPage({
         </div>
 
         {/* Swatch & Continuous Cut CTA */}
-        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-7 space-y-4">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+        <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-7 space-y-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Feel First, Then Cut From One Bolt
           </p>
           <h2 className="font-serif text-2xl">
@@ -345,25 +345,25 @@ export default async function JournalDetailPage({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/swatches"
-              className="min-h-[44px] px-5 py-2.5 bg-[#2D4239] text-[#F7F5F0] font-mono text-xs uppercase tracking-wider inline-flex items-center"
+              className="min-h-[44px] px-5 py-2.5 bg-[#5C4D3E] text-[#E6E2D8] font-mono text-xs uppercase tracking-wider inline-flex items-center"
             >
               Order Daylight Swatches
             </Link>
             <Link
               href="/fabrics"
-              className="min-h-[44px] px-5 py-2.5 border border-[#8B8478] text-xs font-mono uppercase tracking-wider inline-flex items-center"
+              className="min-h-[44px] px-5 py-2.5 border border-[#7A7165] text-xs font-mono uppercase tracking-wider inline-flex items-center"
             >
               Browse Continuous Bolts
             </Link>
           </div>
-          <p className="text-xs text-[#69645B]">
+          <p className="text-xs text-[#59534B]">
             Automatic 15% off on 10.0m–19.9m retail bags. For 20m+ sealed
             wholesale rolls, visit{" "}
             <a
               href="https://mithilaenterprises.co.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline text-[#1F1D1A]"
+              className="underline text-[#1C1A18]"
             >
               mithilaenterprises.co.in
             </a>
@@ -372,8 +372,8 @@ export default async function JournalDetailPage({
         </section>
 
         {relatedArticles.length > 0 && (
-          <section className="space-y-4 pt-6 border-t border-[#DFDAD0]">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+          <section className="space-y-4 pt-6 border-t border-[#CBC4B5]">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
               Related Cutting-Table Guides
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -381,12 +381,12 @@ export default async function JournalDetailPage({
                 <Link
                   key={rel.slug}
                   href={`/journal/${rel.slug}`}
-                  className="bg-[#FCFAF6] border border-[#DFDAD0] hover:border-[#8B8478] p-4 space-y-2"
+                  className="bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] p-4 space-y-2"
                 >
-                  <p className="font-mono text-[11px] text-[#69645B] tabular-nums">
+                  <p className="font-mono text-[11px] text-[#59534B] tabular-nums">
                     {rel.publishDate} • {rel.readTime}
                   </p>
-                  <h3 className="font-serif text-base text-[#1F1D1A] leading-snug">
+                  <h3 className="font-serif text-base text-[#1C1A18] leading-snug">
                     {rel.title}
                   </h3>
                 </Link>

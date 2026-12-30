@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 
 export default function ReturnsPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-10">
-        <header className="space-y-3 border-b border-[#DFDAD0] pb-8">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+        <header className="space-y-3 border-b border-[#CBC4B5] pb-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Plain-English Cut-Goods Policy
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl tracking-tight">
             Cancellations, Returns &amp; 14-Day Quality Guarantee
           </h1>
-          <p className="text-sm text-[#524E47] leading-relaxed">
+          <p className="text-sm text-[#544E46] leading-relaxed">
             Because fractional yardage is severed from a continuous master bolt
             specifically to your pattern length, our return rules depend cleanly
             on one physical milestone: whether shears have touched your reserved
@@ -28,14 +28,14 @@ export default function ReturnsPolicyPage() {
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 space-y-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-[#2C5A43] font-semibold">
+          <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-wider text-[#4A5240] font-semibold">
               Stage 01 • Before Cutting (PENDING_CUT)
             </span>
             <h2 className="font-serif text-2xl">
               100% Free Pre-Cut Cancellation
             </h2>
-            <p className="text-xs text-[#524E47] leading-relaxed">
+            <p className="text-xs text-[#544E46] leading-relaxed">
               Any continuous cut order or swatch tray can be cancelled in full
               with <strong>zero restocking fee</strong> at any point before your
               cut slip transitions to Cut in Progress on our Okhla cutting
@@ -45,23 +45,23 @@ export default function ReturnsPolicyPage() {
             </p>
           </section>
 
-          <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 space-y-3">
+          <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 space-y-3">
             <span className="font-mono text-xs uppercase tracking-wider text-[#6E5443] font-semibold">
               Stage 02 • After Cutting (PHYSICALLY_CUT)
             </span>
             <h2 className="font-serif text-2xl">
               Why Custom Cuts Require Sampling First
             </h2>
-            <p className="text-xs text-[#524E47] leading-relaxed">
+            <p className="text-xs text-[#544E46] leading-relaxed">
               Once a 1.7m or 3.5m piece is cut from a master bolt, it cannot be
               rejoined to the roll. Change-of-mind returns are therefore not
               accepted on custom-cut yardage or 10×10 cm swatches. To eliminate
               guesswork before cutting, order a{" "}
-              <Link href="/swatches" className="underline text-[#1F1D1A]">
+              <Link href="/swatches" className="underline text-[#1C1A18]">
                 100% credited daylight swatch
               </Link>{" "}
               or request a{" "}
-              <Link href="/contact" className="underline text-[#1F1D1A]">
+              <Link href="/contact" className="underline text-[#1C1A18]">
                 free 15-second WhatsApp bolt video
               </Link>
               .
@@ -69,21 +69,21 @@ export default function ReturnsPolicyPage() {
           </section>
         </div>
 
-        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-4">
+        <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-4">
           <h2 className="font-serif text-2xl">
             14-Day Mill Defect, GSM &amp; Dye-Lot Guarantee
           </h2>
-          <p className="text-xs text-[#524E47] leading-relaxed">
+          <p className="text-xs text-[#544E46] leading-relaxed">
             Inspect your fabric before pre-washing, cutting, or fusing
             interfacing. Report any issue within <strong>14 calendar days</strong>{" "}
             of delivery via{" "}
-            <Link href="/contact" className="underline text-[#1F1D1A]">
+            <Link href="/contact" className="underline text-[#1C1A18]">
               /contact
             </Link>{" "}
             or WhatsApp (<strong>+91 98185 55220</strong>) with daylight photos
             if your parcel arrives with:
           </p>
-          <ul className="list-disc pl-5 text-xs text-[#524E47] space-y-1.5">
+          <ul className="list-disc pl-5 text-xs text-[#544E46] space-y-1.5">
             <li>Unflagged slub breaks, weaving holes, or mill oil/dye stains;</li>
             <li>
               Measured length shorter than invoiced, or GSM / usable panna width
@@ -94,7 +94,7 @@ export default function ReturnsPolicyPage() {
               lot mismatched from your confirmed order item.
             </li>
           </ul>
-          <p className="text-xs text-[#1F1D1A] font-medium pt-1">
+          <p className="text-xs text-[#1C1A18] font-medium pt-1">
             Remedy: We arrange free reverse courier pickup and either dispatch a
             verified unbroken replacement cut or issue a 100% refund backed by a
             statutory Section 34 GST Credit Note within 5 business days.

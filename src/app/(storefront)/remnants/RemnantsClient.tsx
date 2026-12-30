@@ -50,16 +50,16 @@ export function RemnantsClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-12 md:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1280px] mx-auto space-y-10">
-        <header className="max-w-3xl space-y-3 border-b border-[#DFDAD0] pb-8">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+        <header className="max-w-3xl space-y-3 border-b border-[#CBC4B5] pb-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Zero-Waste End-of-Bolt Pieces (&lt; 0.8m) • 25%–35% Off
           </p>
           <h1 className="font-serif text-4xl md:text-5xl tracking-tight leading-[1.1]">
             End-of-Bolt Studio Remnants
           </h1>
-          <p className="text-base text-[#524E47] leading-relaxed">
+          <p className="text-base text-[#544E46] leading-relaxed">
             Whenever an active bolt on our Okhla cutting table drops below 0.8
             meters, our ledger automatically retires it from continuous yardage
             and lists the exact remaining cut here as one discounted whole piece—ideal
@@ -69,17 +69,17 @@ export function RemnantsClient({
         </header>
 
         {remnants.length === 0 ? (
-          <div className="bg-[#FCFAF6] border border-[#DFDAD0] p-12 text-center space-y-4">
+          <div className="bg-[#EAE6DD] border border-[#CBC4B5] p-12 text-center space-y-4">
             <h2 className="font-serif text-2xl">
               All end-of-bolt remnants have been claimed today.
             </h2>
-            <p className="text-sm text-[#524E47]">
+            <p className="text-sm text-[#544E46]">
               New remnants appear automatically as master bolts finish on our
               cutting table.
             </p>
             <Link
               href="/fabrics"
-              className="min-h-[44px] px-6 py-3 bg-[#2D4239] text-[#F7F5F0] font-mono text-xs uppercase tracking-wider inline-flex items-center"
+              className="min-h-[44px] px-6 py-3 bg-[#5C4D3E] text-[#E6E2D8] font-mono text-xs uppercase tracking-wider inline-flex items-center"
             >
               Browse Continuous Bolts (0.5m+)
             </Link>
@@ -93,27 +93,27 @@ export function RemnantsClient({
               return (
                 <article
                   key={piece.boltId}
-                  className="bg-[#FCFAF6] border border-[#DFDAD0] flex flex-col justify-between"
+                  className="bg-[#EAE6DD] border border-[#CBC4B5] flex flex-col justify-between"
                 >
                   <div>
-                    <div className="aspect-[4/3] bg-[#EFECE4] relative overflow-hidden border-b border-[#DFDAD0]">
+                    <div className="aspect-[4/3] bg-[#DDD8CD] relative overflow-hidden border-b border-[#CBC4B5]">
                       { }
                       <img
                         src={piece.fabric.heroImageUrl}
                         alt={piece.fabric.title}
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#2D4239] text-[#F7F5F0] font-mono text-[11px] uppercase tracking-wider">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#5C4D3E] text-[#E6E2D8] font-mono text-[11px] uppercase tracking-wider">
                         -{piece.discountPct}% Whole Piece
                       </span>
                     </div>
 
                     <div className="p-5 space-y-2.5">
-                      <div className="flex items-center justify-between font-mono text-[11px] text-[#69645B] tabular-nums">
+                      <div className="flex items-center justify-between font-mono text-[11px] text-[#59534B] tabular-nums">
                         <span>Roll {piece.rollCode}</span>
                         <span>Lot {piece.dyeLot}</span>
                       </div>
-                      <h2 className="font-serif text-xl text-[#1F1D1A]">
+                      <h2 className="font-serif text-xl text-[#1C1A18]">
                         <Link
                           href={`/fabrics/${piece.fabric.slug}`}
                           className="hover:underline"
@@ -121,11 +121,11 @@ export function RemnantsClient({
                           {piece.fabric.title}
                         </Link>
                       </h2>
-                      <p className="font-mono text-xs text-[#524E47] tabular-nums">
+                      <p className="font-mono text-xs text-[#544E46] tabular-nums">
                         {piece.fabric.compositionSummary} • {piece.fabric.gsm}{" "}
                         GSM • {piece.fabric.usableWidthCm} cm usable panna
                       </p>
-                      <p className="font-mono text-xs text-[#2C5A43] font-medium tabular-nums">
+                      <p className="font-mono text-xs text-[#4A5240] font-medium tabular-nums">
                         Fixed Length:{" "}
                         {formatLengthFromDm(piece.lengthDm, lengthUnit)} (sold
                         as one uncut piece)
@@ -133,12 +133,12 @@ export function RemnantsClient({
                     </div>
                   </div>
 
-                  <div className="px-5 pb-5 pt-3 border-t border-[#DFDAD0] flex items-center justify-between gap-3">
+                  <div className="px-5 pb-5 pt-3 border-t border-[#CBC4B5] flex items-center justify-between gap-3">
                     <div className="font-mono tabular-nums">
-                      <span className="text-sm font-semibold text-[#1F1D1A]">
+                      <span className="text-sm font-semibold text-[#1C1A18]">
                         {fmt(piece.discountedPaise)}
                       </span>{" "}
-                      <span className="text-xs line-through text-[#69645B]">
+                      <span className="text-xs line-through text-[#59534B]">
                         {fmt(piece.originalPaise)}
                       </span>
                     </div>
@@ -148,8 +148,8 @@ export function RemnantsClient({
                       onClick={() => handleAddRemnant(piece)}
                       className={`min-h-[42px] px-4 py-2 font-mono text-xs uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors ${
                         inBag
-                          ? "bg-[#E5ECE8] text-[#2C5A43] border border-[#2C5A43]"
-                          : "bg-[#2D4239] text-[#F7F5F0] hover:bg-[#21322B]"
+                          ? "bg-[#D9D2C4] text-[#4A5240] border border-[#4A5240]"
+                          : "bg-[#5C4D3E] text-[#E6E2D8] hover:bg-[#1C1A18]"
                       }`}
                     >
                       {inBag ? (

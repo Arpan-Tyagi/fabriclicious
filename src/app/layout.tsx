@@ -168,7 +168,7 @@ export default function RootLayout({
       lang="en"
       className={`${newsreader.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="min-h-[100dvh] flex flex-col bg-[#F7F5F0] text-[#1F1D1A] antialiased">
+      <body className="min-h-[100dvh] flex flex-col bg-[#E6E2D8] text-[#1C1A18] antialiased">
         <Suspense fallback={null}>
           <NonceAnalyticsAndSchema />
         </Suspense>

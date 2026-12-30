@@ -67,7 +67,7 @@ export function CartDrawer({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#1C1B18]/55 z-[100]"
+            className="fixed inset-0 bg-[#1C1A18]/55 z-[100]"
           />
 
           <motion.aside
@@ -80,15 +80,15 @@ export function CartDrawer({
             animate={shouldReduceMotion ? { opacity: 1 } : { x: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { x: "100%" }}
             transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}
-            className="fixed top-0 right-0 h-[100dvh] w-full max-w-md bg-[#FCFAF6] text-[#1F1D1A] z-[101] flex flex-col border-l border-[#B5AEA2]"
+            className="fixed top-0 right-0 h-[100dvh] w-full max-w-md bg-[#EAE6DD] text-[#1C1A18] z-[101] flex flex-col border-l border-[#ACA392]"
           >
             {/* Header */}
-            <div className="px-6 py-5 flex items-center justify-between border-b border-[#DFDAD0]">
+            <div className="px-6 py-5 flex items-center justify-between border-b border-[#CBC4B5]">
               <div>
-                <h2 className="font-serif text-2xl text-[#1F1D1A]">
+                <h2 className="font-serif text-2xl text-[#1C1A18]">
                   Cutting Bag
                 </h2>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#69645B] tabular-nums">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#59534B] tabular-nums">
                   {items.length} {items.length === 1 ? "line" : "lines"} •{" "}
                   {formatLengthFromDm(quote.totalCutDm, lengthUnit)} cut cloth
                 </p>
@@ -97,7 +97,7 @@ export function CartDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close cutting bag"
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full hover:bg-[#EFECE4] transition-colors duration-150"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full hover:bg-[#DDD8CD] transition-colors duration-150"
               >
                 <X size={20} strokeWidth={1.6} />
               </button>
@@ -110,10 +110,10 @@ export function CartDrawer({
             >
               {/* 10m+ Volume Tier & 20m+ Mithila Wholesale Callout */}
               {quote.totalCutDm > 0 && (
-                <div className="p-4 rounded-xl bg-[#EFECE4] border border-[#DFDAD0] space-y-2">
+                <div className="p-4 rounded-xl bg-[#DDD8CD] border border-[#CBC4B5] space-y-2">
                   {!quote.qualifiesForVolumeTier ? (
                     <>
-                      <p className="font-sans text-xs text-[#1F1D1A]">
+                      <p className="font-sans text-xs text-[#1C1A18]">
                         Add{" "}
                         <strong className="font-mono tabular-nums">
                           {formatLengthFromDm(
@@ -124,7 +124,7 @@ export function CartDrawer({
                         more continuous cloth to unlock{" "}
                         <strong>15% Retail Tier Off</strong>.
                       </p>
-                      <div className="w-full h-1.5 bg-[#DFDAD0] rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-[#CBC4B5] rounded-full overflow-hidden">
                         <div
                           className="h-full bg-pine transition-[transform] duration-200 origin-left"
                           style={{
@@ -132,14 +132,14 @@ export function CartDrawer({
                           }}
                         />
                       </div>
-                      <p className="font-mono text-[11px] text-[#69645B] tabular-nums">
+                      <p className="font-mono text-[11px] text-[#59534B] tabular-nums">
                         {formatLengthFromDm(regularCutDm, lengthUnit)} /{" "}
                         {formatLengthFromDm(B2C_VOLUME_TIER_DM, lengthUnit)}
                       </p>
                     </>
                   ) : (
                     <div className="space-y-1.5 text-xs">
-                      <div className="flex items-center justify-between text-[#2C5A43] font-medium">
+                      <div className="flex items-center justify-between text-[#4A5240] font-medium">
                         <span>15% Retail Volume Tier Applied (10m+)</span>
                         <span className="font-mono tabular-nums">
                           -
@@ -150,7 +150,7 @@ export function CartDrawer({
                           )}
                         </span>
                       </div>
-                      <p className="text-[#524E47] leading-relaxed">
+                      <p className="text-[#544E46] leading-relaxed">
                         Need <strong>20m+ sealed wholesale rolls</strong> or
                         surplus lots? Source directly at{" "}
                         <a
@@ -170,7 +170,7 @@ export function CartDrawer({
 
               {/* Swatch Bundle & Credit Eligibility Note */}
               {quote.swatchCount > 0 && (
-                <div className="p-3.5 rounded-xl bg-[#E5ECE8] border border-[#2D4239]/20 text-xs text-[#1F1D1A] space-y-1">
+                <div className="p-3.5 rounded-xl bg-[#D9D2C4] border border-[#5C4D3E]/20 text-xs text-[#1C1A18] space-y-1">
                   <p className="font-medium">
                     {quote.swatchCount} Daylight{" "}
                     {quote.swatchCount === 1 ? "Swatch" : "Swatches"} (10×10 cm)
@@ -183,7 +183,7 @@ export function CartDrawer({
                       )}
                     </span>
                   </p>
-                  <p className="text-[#524E47]">
+                  <p className="text-[#544E46]">
                     {quote.swatchCount < 5
                       ? `5-Swatch Discovery Box is ${formatMoneyFromPaise(
                           SWATCH_BOX_5_PAISE,
@@ -200,10 +200,10 @@ export function CartDrawer({
 
               {items.length === 0 ? (
                 <div className="py-14 text-center space-y-4">
-                  <p className="font-serif text-xl text-[#1F1D1A]">
+                  <p className="font-serif text-xl text-[#1C1A18]">
                     Your cutting bag is empty.
                   </p>
-                  <p className="font-sans text-sm text-[#524E47] max-w-xs mx-auto">
+                  <p className="font-sans text-sm text-[#544E46] max-w-xs mx-auto">
                     Inspect single-bolt fabrics in 0.1m steps from 0.5m, or
                     start with 10×10 cm daylight swatches.
                   </p>
@@ -218,14 +218,14 @@ export function CartDrawer({
                     <Link
                       href="/swatches"
                       onClick={onClose}
-                      className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#8B8478] text-xs font-mono uppercase tracking-[0.14em] text-[#1F1D1A] hover:bg-[#EFECE4] transition-colors"
+                      className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#7A7165] text-xs font-mono uppercase tracking-[0.14em] text-[#1C1A18] hover:bg-[#DDD8CD] transition-colors"
                     >
                       Order Daylight Swatches
                     </Link>
                   </div>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#DFDAD0]">
+                <ul className="divide-y divide-[#CBC4B5]">
                   {items.map((item) => {
                     const priced = lineMap.get(item.id);
                     const lineNetPaise = priced
@@ -242,7 +242,7 @@ export function CartDrawer({
 
                     return (
                       <li key={item.id} className="py-5 first:pt-0 flex gap-4">
-                        <div className="w-20 h-28 rounded-lg bg-[#EFECE4] border border-[#DFDAD0] overflow-hidden shrink-0">
+                        <div className="w-20 h-28 rounded-lg bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden shrink-0">
                           <img
                             src={item.imageUrl || "/placeholder-fabric.jpg"}
                             alt={item.title}
@@ -260,7 +260,7 @@ export function CartDrawer({
                                     : "/fabrics"
                                 }
                                 onClick={onClose}
-                                className="font-serif text-base text-[#1F1D1A] hover:text-pine leading-snug line-clamp-2"
+                                className="font-serif text-base text-[#1C1A18] hover:text-pine leading-snug line-clamp-2"
                               >
                                 {item.title}
                               </Link>
@@ -268,19 +268,19 @@ export function CartDrawer({
                                 type="button"
                                 onClick={() => removeItem(item.id)}
                                 aria-label={`Remove ${item.title}`}
-                                className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 inline-flex items-center justify-center rounded-full text-[#69645B] hover:text-[#8C332B] hover:bg-[#EFECE4] transition-colors"
+                                className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 inline-flex items-center justify-center rounded-full text-[#59534B] hover:text-[#8C332B] hover:bg-[#DDD8CD] transition-colors"
                               >
                                 <Trash2 size={15} strokeWidth={1.6} />
                               </button>
                             </div>
 
-                            <p className="font-mono text-[11px] text-[#69645B] uppercase tracking-wider mt-0.5">
+                            <p className="font-mono text-[11px] text-[#59534B] uppercase tracking-wider mt-0.5">
                               {item.colorName}
                               {item.rollCode ? ` • ${item.rollCode}` : ""}
                               {item.dyeLot ? ` (${item.dyeLot})` : ""}
                             </p>
 
-                            <p className="font-mono text-xs text-[#524E47] mt-1.5 tabular-nums">
+                            <p className="font-mono text-xs text-[#544E46] mt-1.5 tabular-nums">
                               {item.isSwatch
                                 ? "10×10 cm Pinking-Cut Swatch"
                                 : item.isRemnant
@@ -298,7 +298,7 @@ export function CartDrawer({
                           <div className="flex items-center justify-between gap-2 pt-3">
                             {/* Instant 0.1m (1 dm) Stepper for Continuous Cuts */}
                             {!item.isSwatch && !item.isRemnant ? (
-                              <div className="inline-flex items-center rounded-lg border border-[#8B8478] bg-[#FCFAF6]">
+                              <div className="inline-flex items-center rounded-lg border border-[#7A7165] bg-[#EAE6DD]">
                                 <button
                                   type="button"
                                   disabled={item.lengthDm <= B2C_MIN_CUT_DM}
@@ -306,11 +306,11 @@ export function CartDrawer({
                                     updateLengthDm(item.id, item.lengthDm - 1)
                                   }
                                   aria-label={`Decrease cut length for ${item.title}`}
-                                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#1F1D1A] disabled:opacity-35 hover:bg-[#EFECE4]"
+                                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#1C1A18] disabled:opacity-35 hover:bg-[#DDD8CD]"
                                 >
                                   <Minus size={13} />
                                 </button>
-                                <span className="px-2.5 font-mono text-xs tabular-nums text-[#1F1D1A]">
+                                <span className="px-2.5 font-mono text-xs tabular-nums text-[#1C1A18]">
                                   {formatLengthFromDm(
                                     item.lengthDm,
                                     lengthUnit
@@ -323,18 +323,18 @@ export function CartDrawer({
                                     updateLengthDm(item.id, item.lengthDm + 1)
                                   }
                                   aria-label={`Increase cut length for ${item.title}`}
-                                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#1F1D1A] disabled:opacity-35 hover:bg-[#EFECE4]"
+                                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#1C1A18] disabled:opacity-35 hover:bg-[#DDD8CD]"
                                 >
                                   <Plus size={13} />
                                 </button>
                               </div>
                             ) : (
-                              <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#EFECE4] text-[#524E47]">
+                              <span className="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#DDD8CD] text-[#544E46]">
                                 {item.isSwatch ? "Specimen" : "Fixed Piece"}
                               </span>
                             )}
 
-                            <span className="font-mono text-sm font-medium text-[#1F1D1A] tabular-nums">
+                            <span className="font-mono text-sm font-medium text-[#1C1A18] tabular-nums">
                               {formatMoneyFromPaise(
                                 lineNetPaise,
                                 currency,
@@ -352,9 +352,9 @@ export function CartDrawer({
 
             {/* Footer Totals & Checkout CTA */}
             {items.length > 0 && (
-              <div className="px-6 py-5 bg-[#EFECE4] border-t border-[#DFDAD0] space-y-4">
+              <div className="px-6 py-5 bg-[#DDD8CD] border-t border-[#CBC4B5] space-y-4">
                 <div className="space-y-1.5 font-mono text-xs tabular-nums">
-                  <div className="flex justify-between text-[#524E47]">
+                  <div className="flex justify-between text-[#544E46]">
                     <span>Goods Subtotal (Excl. GST)</span>
                     <span>
                       {formatMoneyFromPaise(
@@ -364,7 +364,7 @@ export function CartDrawer({
                       )}
                     </span>
                   </div>
-                  <div className="flex justify-between text-[#524E47]">
+                  <div className="flex justify-between text-[#544E46]">
                     <span>Est. Domestic Shipping</span>
                     <span>
                       {quote.shippingPaise === 0
@@ -380,7 +380,7 @@ export function CartDrawer({
                           )}
                     </span>
                   </div>
-                  <div className="flex justify-between text-[#524E47]">
+                  <div className="flex justify-between text-[#544E46]">
                     <span>Est. GST 2.0 (5% Textiles)</span>
                     <span>
                       {formatMoneyFromPaise(
@@ -390,7 +390,7 @@ export function CartDrawer({
                       )}
                     </span>
                   </div>
-                  <div className="flex justify-between text-base font-medium text-[#1F1D1A] pt-2.5 border-t border-[#B5AEA2]">
+                  <div className="flex justify-between text-base font-medium text-[#1C1A18] pt-2.5 border-t border-[#ACA392]">
                     <span>Estimated Total</span>
                     <span>
                       {formatMoneyFromPaise(
@@ -402,7 +402,7 @@ export function CartDrawer({
                   </div>
                 </div>
 
-                <p className="font-sans text-[11px] text-[#524E47] leading-snug">
+                <p className="font-sans text-[11px] text-[#544E46] leading-snug">
                   15-minute bolt hold &amp; international Export LUT zero-rating
                   are calculated at checkout.
                 </p>

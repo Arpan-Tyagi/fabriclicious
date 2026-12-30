@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-8">
-        <header className="space-y-3 border-b border-[#DFDAD0] pb-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+        <header className="space-y-3 border-b border-[#CBC4B5] pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Data Protection &amp; DPDP Act 2023
           </p>
           <h1 className="font-serif text-4xl tracking-tight">Privacy Policy</h1>
-          <p className="text-sm text-[#524E47] leading-relaxed">
+          <p className="text-sm text-[#544E46] leading-relaxed">
             Fabriclicious (a retail trade division of Mithila Enterprises,
             GSTIN 07AGUPM2548P1ZH, New Delhi) collects only the personal data
             necessary to fulfill your continuous fabric orders, issue statutory
@@ -25,8 +25,8 @@ export default function PrivacyPage() {
           </p>
         </header>
 
-        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 space-y-4 text-sm text-[#524E47] leading-relaxed">
-          <h2 className="font-serif text-xl text-[#1F1D1A]">
+        <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 space-y-4 text-sm text-[#544E46] leading-relaxed">
+          <h2 className="font-serif text-xl text-[#1C1A18]">
             1. Information We Process
           </h2>
           <p>
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             servers.
           </p>
 
-          <h2 className="font-serif text-xl text-[#1F1D1A] pt-2">
+          <h2 className="font-serif text-xl text-[#1C1A18] pt-2">
             2. Telemetry Scrubbing &amp; AI Privacy
           </h2>
           <p>
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
             signed-in sessions or verified WhatsApp numbers.
           </p>
 
-          <h2 className="font-serif text-xl text-[#1F1D1A] pt-2">
+          <h2 className="font-serif text-xl text-[#1C1A18] pt-2">
             3. Your Data Rights &amp; Grievance Officer
           </h2>
           <p>
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
             under CGST Section 36). Contact our Data Protection Desk at{" "}
             <a
               href="mailto:mithlaenterprises11@gmail.com"
-              className="underline text-[#1F1D1A]"
+              className="underline text-[#1C1A18]"
             >
               mithlaenterprises11@gmail.com
             </a>{" "}

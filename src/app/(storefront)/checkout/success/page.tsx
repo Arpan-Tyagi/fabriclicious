@@ -18,9 +18,9 @@ export default async function CheckoutSuccessPage({
   const swatchVoucher = params.voucher || null;
 
   return (
-    <div className="min-h-[78svh] bg-[#F7F5F0] text-[#1F1D1A] py-16 px-6">
-      <div className="max-w-2xl mx-auto bg-[#FCFAF6] border border-[#DFDAD0] p-8 md:p-12 space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#E5ECE8] text-[#2C5A43] font-mono text-xs uppercase tracking-wider">
+    <div className="min-h-[78svh] bg-[#E6E2D8] text-[#1C1A18] py-16 px-6">
+      <div className="max-w-2xl mx-auto bg-[#EAE6DD] border border-[#CBC4B5] p-8 md:p-12 space-y-6">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D9D2C4] text-[#4A5240] font-mono text-xs uppercase tracking-wider">
           <CheckCircle2 className="w-4 h-4" /> Single-Bolt Cut Committed
         </div>
 
@@ -28,40 +28,40 @@ export default async function CheckoutSuccessPage({
           Thank you. Your fabric is queued on our Okhla cutting table.
         </h1>
 
-        <p className="text-sm text-[#524E47] leading-relaxed">
+        <p className="text-sm text-[#544E46] leading-relaxed">
           Every continuous cut is relaxed before measuring, inspected under
           5500K daylight for weave and dye-lot continuity, and packed from our
           Okhla Estate Marg studio within 24–48 business hours.
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#EFECE4] border border-[#DFDAD0] p-5 font-mono text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#DDD8CD] border border-[#CBC4B5] p-5 font-mono text-xs">
           <div>
-            <span className="block text-[10px] uppercase text-[#69645B]">
+            <span className="block text-[10px] uppercase text-[#59534B]">
               Order Reference
             </span>
-            <span className="text-sm font-medium text-[#1F1D1A] tabular-nums">
+            <span className="text-sm font-medium text-[#1C1A18] tabular-nums">
               {orderNumber}
             </span>
           </div>
           <div>
-            <span className="block text-[10px] uppercase text-[#69645B]">
+            <span className="block text-[10px] uppercase text-[#59534B]">
               CGST Rule 46 Tax Invoice
             </span>
-            <span className="text-sm font-medium text-[#1F1D1A] tabular-nums">
+            <span className="text-sm font-medium text-[#1C1A18] tabular-nums">
               {invoiceNumber}
             </span>
           </div>
         </div>
 
         {swatchVoucher && (
-          <div className="bg-[#E5ECE8] border border-[#2D4239]/30 p-5 space-y-1.5">
-            <p className="font-mono text-xs uppercase tracking-wider text-[#2C5A43] font-semibold">
+          <div className="bg-[#D9D2C4] border border-[#5C4D3E]/30 p-5 space-y-1.5">
+            <p className="font-mono text-xs uppercase tracking-wider text-[#4A5240] font-semibold">
               100% Swatch Credit Voucher Unlocked
             </p>
-            <p className="font-mono text-lg text-[#1F1D1A] font-semibold">
+            <p className="font-mono text-lg text-[#1C1A18] font-semibold">
               {swatchVoucher}
             </p>
-            <p className="text-xs text-[#524E47]">
+            <p className="text-xs text-[#544E46]">
               Redeem this code at checkout on any continuous fabric order of
               2.0 meters or more within 180 days (also saved automatically to
               your Swatch Wallet if signed in).
@@ -72,7 +72,7 @@ export default async function CheckoutSuccessPage({
         <div className="flex flex-wrap gap-3 pt-2">
           <Link
             href="/account"
-            className="min-h-[44px] px-6 py-3 bg-[#2D4239] text-[#F7F5F0] font-mono text-xs uppercase tracking-wider hover:bg-[#21322B] transition-colors inline-flex items-center gap-2"
+            className="min-h-[44px] px-6 py-3 bg-[#5C4D3E] text-[#E6E2D8] font-mono text-xs uppercase tracking-wider hover:bg-[#1C1A18] transition-colors inline-flex items-center gap-2"
           >
             <FileText className="w-3.5 h-3.5" /> View Order &amp; Cut Slip
           </Link>
@@ -82,7 +82,7 @@ export default async function CheckoutSuccessPage({
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[44px] px-6 py-3 border border-[#8B8478] text-[#1F1D1A] font-mono text-xs uppercase tracking-wider hover:border-[#1F1D1A] transition-colors inline-flex items-center gap-2"
+            className="min-h-[44px] px-6 py-3 border border-[#7A7165] text-[#1C1A18] font-mono text-xs uppercase tracking-wider hover:border-[#1C1A18] transition-colors inline-flex items-center gap-2"
           >
             <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Cutting Desk
           </a>

@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto space-y-8">
-        <header className="space-y-3 border-b border-[#DFDAD0] pb-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+        <header className="space-y-3 border-b border-[#CBC4B5] pb-6">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Mithila Enterprises • Retail Division Terms
           </p>
           <h1 className="font-serif text-4xl tracking-tight">
             Terms of Service
           </h1>
-          <p className="text-sm text-[#524E47] leading-relaxed">
+          <p className="text-sm text-[#544E46] leading-relaxed">
             These terms govern retail purchases on{" "}
             <strong>fabriclicious.com</strong>, operated by Mithila Enterprises
             (GSTIN 07AGUPM2548P1ZH, Reg. Office: X-3458/7, Street-1, Raghubar
@@ -27,8 +27,8 @@ export default function TermsPage() {
           </p>
         </header>
 
-        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 space-y-4 text-sm text-[#524E47] leading-relaxed">
-          <h2 className="font-serif text-xl text-[#1F1D1A]">
+        <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 space-y-4 text-sm text-[#544E46] leading-relaxed">
+          <h2 className="font-serif text-xl text-[#1C1A18]">
             1. Retail Cut Window (0.5m – 19.9m) &amp; Wholesale Handoff (20m+)
           </h2>
           <p>
@@ -41,14 +41,14 @@ export default function TermsPage() {
               href="https://mithilaenterprises.co.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline text-[#1F1D1A]"
+              className="underline text-[#1C1A18]"
             >
               mithilaenterprises.co.in
             </a>
             .
           </p>
 
-          <h2 className="font-serif text-xl text-[#1F1D1A] pt-2">
+          <h2 className="font-serif text-xl text-[#1C1A18] pt-2">
             2. Textile Tolerances &amp; Swatch Credits
           </h2>
           <p>
@@ -59,17 +59,17 @@ export default function TermsPage() {
             swatch credits have no cash surrender value.
           </p>
 
-          <h2 className="font-serif text-xl text-[#1F1D1A] pt-2">
+          <h2 className="font-serif text-xl text-[#1C1A18] pt-2">
             3. Cancellations, Defects &amp; Governing Law
           </h2>
           <p>
             Pre-cut cancellations and 14-day defect claims follow our{" "}
-            <Link href="/returns" className="underline text-[#1F1D1A]">
+            <Link href="/returns" className="underline text-[#1C1A18]">
               Cut-Goods Return Policy
             </Link>
             . International buyers are responsible for destination import VAT,
             duties, and carrier clearance fees as disclosed at checkout and on{" "}
-            <Link href="/shipping" className="underline text-[#1F1D1A]">
+            <Link href="/shipping" className="underline text-[#1C1A18]">
               /shipping
             </Link>
             . All disputes are subject to the exclusive jurisdiction of the

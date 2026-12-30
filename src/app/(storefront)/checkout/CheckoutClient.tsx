@@ -171,15 +171,15 @@ export function CheckoutClient({
 
   if (items.length === 0) {
     return (
-      <div className="min-h-[70svh] bg-[#F7F5F0] py-20 px-6">
-        <div className="max-w-xl mx-auto bg-[#FCFAF6] border border-[#DFDAD0] p-10 text-center space-y-5">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+      <div className="min-h-[70svh] bg-[#E6E2D8] py-20 px-6">
+        <div className="max-w-xl mx-auto bg-[#EAE6DD] border border-[#CBC4B5] p-10 text-center space-y-5">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Cutting Table Bag Empty
           </p>
-          <h1 className="font-serif text-3xl text-[#1F1D1A]">
+          <h1 className="font-serif text-3xl text-[#1C1A18]">
             No fabrics or swatches reserved yet
           </h1>
-          <p className="text-sm text-[#524E47] leading-relaxed">
+          <p className="text-sm text-[#544E46] leading-relaxed">
             Explore calibrated continuous bolts starting at 0.5 meters or order
             daylight-verified 10×10 cm swatches (100% credited on 2.0m+ fabric
             orders).
@@ -187,13 +187,13 @@ export function CheckoutClient({
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link
               href="/fabrics"
-              className="px-6 py-3 bg-[#2D4239] text-[#F7F5F0] text-xs font-mono uppercase tracking-wider hover:bg-[#21322B] transition-colors"
+              className="px-6 py-3 bg-[#5C4D3E] text-[#E6E2D8] text-xs font-mono uppercase tracking-wider hover:bg-[#1C1A18] transition-colors"
             >
               Browse Fabric Archive
             </Link>
             <Link
               href="/swatches"
-              className="px-6 py-3 border border-[#8B8478] text-[#1F1D1A] text-xs font-mono uppercase tracking-wider hover:border-[#1F1D1A] transition-colors"
+              className="px-6 py-3 border border-[#7A7165] text-[#1C1A18] text-xs font-mono uppercase tracking-wider hover:border-[#1C1A18] transition-colors"
             >
               Order Swatches
             </Link>
@@ -317,7 +317,7 @@ export function CheckoutClient({
           email: customerEmail,
           contact: customerPhone,
         },
-        theme: { color: "#2D4239" },
+        theme: { color: "#5C4D3E" },
         handler: async (response: {
           razorpay_order_id: string;
           razorpay_payment_id: string;
@@ -351,18 +351,18 @@ export function CheckoutClient({
     formatMoneyFromPaise(paise, currency, serverEffectiveInrPerUsd);
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-10 md:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-10 md:py-16 px-4 sm:px-6 lg:px-8">
       <Script
         src="https://checkout.razorpay.com/v1/checkout.js"
         strategy="lazyOnload"
       />
 
       <div className="max-w-[1280px] mx-auto">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DFDAD0] pb-5">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#CBC4B5] pb-5">
           <div>
             <Link
               href="/fabrics"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#524E47] hover:text-[#1F1D1A]"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#544E46] hover:text-[#1C1A18]"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> Continue Browsing Bolts
             </Link>
@@ -371,14 +371,14 @@ export function CheckoutClient({
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 bg-[#EFECE4] p-1 border border-[#8B8478]/50">
+          <div className="flex items-center gap-2 bg-[#DDD8CD] p-1 border border-[#7A7165]/50">
             <button
               type="button"
               onClick={() => setCurrency("INR")}
               className={`min-h-[38px] px-3 text-xs font-mono transition-colors ${
                 currency === "INR"
-                  ? "bg-[#2D4239] text-[#F7F5F0]"
-                  : "text-[#1F1D1A] hover:bg-[#FCFAF6]"
+                  ? "bg-[#5C4D3E] text-[#E6E2D8]"
+                  : "text-[#1C1A18] hover:bg-[#EAE6DD]"
               }`}
             >
               ₹ INR
@@ -388,8 +388,8 @@ export function CheckoutClient({
               onClick={() => setCurrency("USD")}
               className={`min-h-[38px] px-3 text-xs font-mono transition-colors ${
                 currency === "USD"
-                  ? "bg-[#2D4239] text-[#F7F5F0]"
-                  : "text-[#1F1D1A] hover:bg-[#FCFAF6]"
+                  ? "bg-[#5C4D3E] text-[#E6E2D8]"
+                  : "text-[#1C1A18] hover:bg-[#EAE6DD]"
               }`}
             >
               $ USD
@@ -403,13 +403,13 @@ export function CheckoutClient({
         >
           {/* Left Column: Customer, Destination, Packaging & Customs */}
           <div className="lg:col-span-7 space-y-8">
-            <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-5">
-              <div className="flex items-center justify-between border-b border-[#DFDAD0] pb-3">
+            <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-5">
+              <div className="flex items-center justify-between border-b border-[#CBC4B5] pb-3">
                 <h2 className="font-serif text-xl">1. Contact &amp; Dispatch Details</h2>
                 {!initialCustomer.isAuthenticated && (
                   <Link
                     href="/login?redirect=/checkout"
-                    className="text-xs font-mono underline text-[#2D4239]"
+                    className="text-xs font-mono underline text-[#5C4D3E]"
                   >
                     Have an account? Sign in
                   </Link>
@@ -420,7 +420,7 @@ export function CheckoutClient({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="checkout-name"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     Full Name *
                   </label>
@@ -433,14 +433,14 @@ export function CheckoutClient({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Aarav Sharma"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="checkout-email"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     Email (Invoice &amp; Swatch Credit) *
                   </label>
@@ -453,14 +453,14 @@ export function CheckoutClient({
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="maker@studio.com"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="checkout-phone"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     Mobile / WhatsApp Number *
                   </label>
@@ -473,14 +473,14 @@ export function CheckoutClient({
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="+91 98185 55220"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
               </div>
             </section>
 
-            <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-5">
-              <h2 className="font-serif text-xl border-b border-[#DFDAD0] pb-3">
+            <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-5">
+              <h2 className="font-serif text-xl border-b border-[#CBC4B5] pb-3">
                 2. Delivery Address &amp; Statutory Tax Jurisdiction
               </h2>
 
@@ -488,7 +488,7 @@ export function CheckoutClient({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="checkout-country"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     Destination Country *
                   </label>
@@ -502,7 +502,7 @@ export function CheckoutClient({
                       if (next !== "IN") setCurrency("USD");
                       else setCurrency("INR");
                     }}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   >
                     {COUNTRIES.map((c) => (
                       <option key={c.code} value={c.code}>
@@ -515,7 +515,7 @@ export function CheckoutClient({
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="checkout-line1"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     Street Address &amp; Building *
                   </label>
@@ -528,14 +528,14 @@ export function CheckoutClient({
                     value={addressLine1}
                     onChange={(e) => setAddressLine1(e.target.value)}
                     placeholder="House / Studio No., Street, Locality"
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="checkout-line2"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     Landmark / Suite (Optional)
                   </label>
@@ -546,14 +546,14 @@ export function CheckoutClient({
                     autoComplete="address-line2"
                     value={addressLine2}
                     onChange={(e) => setAddressLine2(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="checkout-city"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     City *
                   </label>
@@ -565,7 +565,7 @@ export function CheckoutClient({
                     required
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
 
@@ -573,7 +573,7 @@ export function CheckoutClient({
                   <div>
                     <label
                       htmlFor="checkout-state"
-                      className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                     >
                       Indian State (Place of Supply) *
                     </label>
@@ -581,7 +581,7 @@ export function CheckoutClient({
                       id="checkout-state"
                       value={stateCode}
                       onChange={(e) => setStateCode(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                     >
                       {INDIAN_STATES.map((st) => (
                         <option key={st.code} value={st.code}>
@@ -594,7 +594,7 @@ export function CheckoutClient({
                   <div>
                     <label
                       htmlFor="checkout-region"
-                      className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                      className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                     >
                       State / Province / Emirate *
                     </label>
@@ -605,7 +605,7 @@ export function CheckoutClient({
                       value={customRegionName}
                       onChange={(e) => setCustomRegionName(e.target.value)}
                       placeholder="e.g. New York / Bavaria / Dubai"
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                     />
                   </div>
                 )}
@@ -613,7 +613,7 @@ export function CheckoutClient({
                 <div>
                   <label
                     htmlFor="checkout-postal"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     {countryCode === "IN" ? "6-Digit PIN Code *" : "Postal / ZIP Code *"}
                   </label>
@@ -626,14 +626,14 @@ export function CheckoutClient({
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     placeholder={countryCode === "IN" ? "110019" : "10013"}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm font-mono text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm font-mono text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="checkout-gstin"
-                    className="block text-xs font-mono uppercase tracking-wider text-[#524E47] mb-1.5"
+                    className="block text-xs font-mono uppercase tracking-wider text-[#544E46] mb-1.5"
                   >
                     {countryCode === "IN"
                       ? "Buyer GSTIN (Optional for B2B Input Credit)"
@@ -649,20 +649,20 @@ export function CheckoutClient({
                     placeholder={
                       countryCode === "IN" ? "07AAAAA0000A1Z5" : "Optional Tax ID"
                     }
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#8B8478] text-sm font-mono text-[#1F1D1A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2D4239]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#7A7165] text-sm font-mono text-[#1C1A18] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5C4D3E]"
                   />
                 </div>
               </div>
 
               {/* 2026 Destination Customs & De Minimis Disclosure */}
-              <div className="bg-[#EFECE4] border border-[#DFDAD0] p-4 space-y-2.5">
-                <p className="font-mono text-xs font-medium text-[#1F1D1A]">
+              <div className="bg-[#DDD8CD] border border-[#CBC4B5] p-4 space-y-2.5">
+                <p className="font-mono text-xs font-medium text-[#1C1A18]">
                   {customs.headline}
                 </p>
-                <p className="text-xs text-[#524E47] leading-relaxed">
+                <p className="text-xs text-[#544E46] leading-relaxed">
                   {customs.regulatoryNotice}
                 </p>
-                <p className="font-mono text-[11px] text-[#69645B]">
+                <p className="font-mono text-[11px] text-[#59534B]">
                   Estimated Transit: {customs.estimatedTransitBusinessDays}
                 </p>
 
@@ -679,9 +679,9 @@ export function CheckoutClient({
                       required
                       checked={customsAcknowledged}
                       onChange={(e) => setCustomsAcknowledged(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 accent-[#2D4239]"
+                      className="mt-0.5 w-4 h-4 accent-[#5C4D3E]"
                     />
-                    <span className="text-xs text-[#1F1D1A]">
+                    <span className="text-xs text-[#1C1A18]">
                       I understand this export shipment is zero-rated for Indian
                       GST under Form RFD-11 LUT and that destination import
                       duties/VAT and carrier clearance charges are payable at
@@ -693,9 +693,9 @@ export function CheckoutClient({
             </section>
 
             {/* Archival Packaging & Volumetric Transparency */}
-            <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-4">
-              <div className="flex items-center gap-2 border-b border-[#DFDAD0] pb-3">
-                <PackageCheck className="w-4 h-4 text-[#2D4239]" />
+            <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-4">
+              <div className="flex items-center gap-2 border-b border-[#CBC4B5] pb-3">
+                <PackageCheck className="w-4 h-4 text-[#5C4D3E]" />
                 <h2 className="font-serif text-xl">
                   3. Archival Packaging &amp; Parcel Weight Model
                 </h2>
@@ -703,19 +703,19 @@ export function CheckoutClient({
 
               {quote.totalCutDm > 30 ? (
                 <div className="space-y-3">
-                  <label className="flex items-start gap-3 p-3.5 border border-[#8B8478] bg-white cursor-pointer">
+                  <label className="flex items-start gap-3 p-3.5 border border-[#7A7165] bg-white cursor-pointer">
                     <input
                       type="radio"
                       name="packagingMode"
                       checked={packagingMode === "standard_boxed_core"}
                       onChange={() => setPackagingMode("standard_boxed_core")}
-                      className="mt-1 accent-[#2D4239]"
+                      className="mt-1 accent-[#5C4D3E]"
                     />
                     <div className="text-xs space-y-1">
-                      <p className="font-medium text-[#1F1D1A]">
+                      <p className="font-medium text-[#1C1A18]">
                         Standard 84–85 cm Double-Fold Book-Rolled Boxed Kraft Core (Included)
                       </p>
-                      <p className="text-[#524E47]">
+                      <p className="text-[#544E46]">
                         Cloth is book-folded once along the center grain onto a
                         rigid kraft core inside a square outer carton (&le; 100 cm),
                         preventing hard cross-folds while avoiding DHL &gt; 100 cm
@@ -724,19 +724,19 @@ export function CheckoutClient({
                     </div>
                   </label>
 
-                  <label className="flex items-start gap-3 p-3.5 border border-[#DFDAD0] bg-white cursor-pointer">
+                  <label className="flex items-start gap-3 p-3.5 border border-[#CBC4B5] bg-white cursor-pointer">
                     <input
                       type="radio"
                       name="packagingMode"
                       checked={packagingMode === "couture_open_width_tube"}
                       onChange={() => setPackagingMode("couture_open_width_tube")}
-                      className="mt-1 accent-[#2D4239]"
+                      className="mt-1 accent-[#5C4D3E]"
                     />
                     <div className="text-xs space-y-1">
-                      <p className="font-medium text-[#1F1D1A]">
+                      <p className="font-medium text-[#1C1A18]">
                         Couture Open-Width Boxed Tube (+{fmt(250000)} Carrier Oversize Fee)
                       </p>
-                      <p className="text-[#524E47]">
+                      <p className="text-[#544E46]">
                         Full 155 cm uncreased open-width core recommended only for
                         delicate bias silks or heavy pile velvets.
                       </p>
@@ -744,16 +744,16 @@ export function CheckoutClient({
                   </label>
                 </div>
               ) : (
-                <p className="text-xs text-[#524E47]">
+                <p className="text-xs text-[#544E46]">
                   Orders up to 3.0 meters ship in our{" "}
                   <strong>{parcelProfile.packagingLabel}</strong> with acid-free
                   tissue interleaving.
                 </p>
               )}
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono text-xs bg-[#EFECE4] p-3 border border-[#DFDAD0]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono text-xs bg-[#DDD8CD] p-3 border border-[#CBC4B5]">
                 <div>
-                  <span className="block text-[10px] uppercase text-[#69645B]">
+                  <span className="block text-[10px] uppercase text-[#59534B]">
                     Net Cloth Wt
                   </span>
                   <span className="tabular-nums font-medium">
@@ -761,7 +761,7 @@ export function CheckoutClient({
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase text-[#69645B]">
+                  <span className="block text-[10px] uppercase text-[#59534B]">
                     Carton Dim
                   </span>
                   <span className="tabular-nums font-medium">
@@ -770,7 +770,7 @@ export function CheckoutClient({
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase text-[#69645B]">
+                  <span className="block text-[10px] uppercase text-[#59534B]">
                     Volumetric
                   </span>
                   <span className="tabular-nums font-medium">
@@ -778,7 +778,7 @@ export function CheckoutClient({
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[10px] uppercase text-[#69645B]">
+                  <span className="block text-[10px] uppercase text-[#59534B]">
                     Billable Slab
                   </span>
                   <span className="tabular-nums font-medium">
@@ -790,23 +790,23 @@ export function CheckoutClient({
           </div>
 
           {/* Right Column: Sticky Order Summary, Swatch Credit & Manual-Capture CTA */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-28 bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-6">
-            <div className="border-b border-[#DFDAD0] pb-4">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-[#69645B]">
+          <aside className="lg:col-span-5 lg:sticky lg:top-28 bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-6">
+            <div className="border-b border-[#CBC4B5] pb-4">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[#59534B]">
                 15-Minute Single-Bolt Soft Hold
               </p>
               <h2 className="font-serif text-2xl mt-1">Cutting Table Summary</h2>
             </div>
 
-            <ul className="divide-y divide-[#DFDAD0] max-h-72 overflow-y-auto pr-1">
+            <ul className="divide-y divide-[#CBC4B5] max-h-72 overflow-y-auto pr-1">
               {items.map((item) => (
                 <li
                   key={item.id}
                   className="py-3 flex items-start justify-between gap-3 text-sm"
                 >
                   <div>
-                    <p className="font-medium text-[#1F1D1A]">{item.title}</p>
-                    <p className="font-mono text-xs text-[#69645B] tabular-nums">
+                    <p className="font-medium text-[#1C1A18]">{item.title}</p>
+                    <p className="font-mono text-xs text-[#59534B] tabular-nums">
                       {item.isSwatch
                         ? "10×10 cm Daylight Swatch (100% Credited)"
                         : item.isRemnant
@@ -814,7 +814,7 @@ export function CheckoutClient({
                           : `${formatLengthFromDm(item.lengthDm, lengthUnit)} Continuous Cut`}
                     </p>
                   </div>
-                  <span className="font-mono text-xs tabular-nums text-[#1F1D1A] shrink-0">
+                  <span className="font-mono text-xs tabular-nums text-[#1C1A18] shrink-0">
                     {item.isSwatch
                       ? "Bundled"
                       : fmt(
@@ -831,12 +831,12 @@ export function CheckoutClient({
             </ul>
 
             {/* Swatch Credit Wallet / Voucher Redemption */}
-            <div className="border-t border-b border-[#DFDAD0] py-4 space-y-3">
+            <div className="border-t border-b border-[#CBC4B5] py-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-wider text-[#524E47]">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#544E46]">
                   Swatch Fee Credit (&ge; 2.0m Cut)
                 </span>
-                <span className="font-mono text-[11px] text-[#2C5A43]">
+                <span className="font-mono text-[11px] text-[#4A5240]">
                   {quote.qualifiesForSwatchCredit
                     ? "Eligible"
                     : `Add ${formatLengthFromDm(quote.remainingDmForSwatchCredit, lengthUnit)} to unlock`}
@@ -844,14 +844,14 @@ export function CheckoutClient({
               </div>
 
               {walletBalancePaise > 0 && (
-                <label className="flex items-center justify-between text-xs bg-[#E5ECE8] p-2.5 border border-[#2D4239]/30 cursor-pointer">
+                <label className="flex items-center justify-between text-xs bg-[#D9D2C4] p-2.5 border border-[#5C4D3E]/30 cursor-pointer">
                   <span className="flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={useWalletCredit}
                       disabled={!quote.qualifiesForSwatchCredit}
                       onChange={(e) => setUseWalletCredit(e.target.checked)}
-                      className="accent-[#2D4239]"
+                      className="accent-[#5C4D3E]"
                     />
                     Apply Account Swatch Wallet
                   </span>
@@ -881,26 +881,26 @@ export function CheckoutClient({
                       ? "Have a guest swatch voucher? (e.g. SW-8F2A...)"
                       : "Swatch voucher unlocks at 2.0m+ cut fabric"
                   }
-                  className="w-full min-h-[40px] px-3 py-2 bg-white border border-[#8B8478] text-xs font-mono disabled:bg-[#EFECE4] disabled:text-[#69645B]"
+                  className="w-full min-h-[40px] px-3 py-2 bg-white border border-[#7A7165] text-xs font-mono disabled:bg-[#DDD8CD] disabled:text-[#59534B]"
                 />
               </div>
             </div>
 
             {/* Financial Breakdown */}
             <div className="space-y-2 text-xs font-mono tabular-nums">
-              <div className="flex justify-between text-[#524E47]">
+              <div className="flex justify-between text-[#544E46]">
                 <span>Gross Goods Value</span>
                 <span>{fmt(quote.grossSubtotalPaise)}</span>
               </div>
 
               {quote.tradeDiscountPaise > 0 && (
-                <div className="flex justify-between text-[#2C5A43] font-medium">
+                <div className="flex justify-between text-[#4A5240] font-medium">
                   <span>10m+ Retail Volume Tier (15% Off)</span>
                   <span>-{fmt(quote.tradeDiscountPaise)}</span>
                 </div>
               )}
 
-              <div className="flex justify-between text-[#524E47]">
+              <div className="flex justify-between text-[#544E46]">
                 <span>
                   {countryCode === "IN"
                     ? "Insured Express Shipping"
@@ -913,11 +913,11 @@ export function CheckoutClient({
 
               {quote.supplyClassification === "INTRA_STATE_DELHI" && (
                 <>
-                  <div className="flex justify-between text-[#524E47]">
+                  <div className="flex justify-between text-[#544E46]">
                     <span>CGST (2.5% — Delhi State 07)</span>
                     <span>{fmt(quote.cgstPaise)}</span>
                   </div>
-                  <div className="flex justify-between text-[#524E47]">
+                  <div className="flex justify-between text-[#544E46]">
                     <span>SGST (2.5% — Delhi State 07)</span>
                     <span>{fmt(quote.sgstPaise)}</span>
                   </div>
@@ -925,27 +925,27 @@ export function CheckoutClient({
               )}
 
               {quote.supplyClassification === "INTER_STATE_INDIA" && (
-                <div className="flex justify-between text-[#524E47]">
+                <div className="flex justify-between text-[#544E46]">
                   <span>IGST (5.0% — Uniform Textile GST 2.0)</span>
                   <span>{fmt(quote.igstPaise)}</span>
                 </div>
               )}
 
               {quote.supplyClassification === "EXPORT_LUT_ZERO_RATED" && (
-                <div className="flex justify-between text-[#2C5A43]">
+                <div className="flex justify-between text-[#4A5240]">
                   <span>Export Under Form RFD-11 LUT (IGST 0%)</span>
                   <span>{fmt(0)}</span>
                 </div>
               )}
 
               {quote.appliedSwatchCreditPaise > 0 && (
-                <div className="flex justify-between text-[#2C5A43] font-medium">
+                <div className="flex justify-between text-[#4A5240] font-medium">
                   <span>100% Swatch Fee Credit Applied</span>
                   <span>-{fmt(quote.appliedSwatchCreditPaise)}</span>
                 </div>
               )}
 
-              <div className="border-t border-[#DFDAD0] pt-3 mt-2 flex justify-between items-baseline text-base text-[#1F1D1A] font-semibold">
+              <div className="border-t border-[#CBC4B5] pt-3 mt-2 flex justify-between items-baseline text-base text-[#1C1A18] font-semibold">
                 <span className="font-serif">Net Payable</span>
                 <span>{fmt(quote.netPayablePaise)}</span>
               </div>
@@ -964,7 +964,7 @@ export function CheckoutClient({
             <button
               type="submit"
               disabled={isSubmitting || Boolean(customs.blockedForDirectRetail)}
-              className="w-full min-h-[50px] px-6 py-3.5 bg-[#2D4239] text-[#F7F5F0] font-mono text-xs uppercase tracking-widest hover:bg-[#21322B] disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+              className="w-full min-h-[50px] px-6 py-3.5 bg-[#5C4D3E] text-[#E6E2D8] font-mono text-xs uppercase tracking-widest hover:bg-[#1C1A18] disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
             >
               <Lock className="w-3.5 h-3.5" />
               {isSubmitting
@@ -972,8 +972,8 @@ export function CheckoutClient({
                 : `Reserve Bolt & Pay ${fmt(quote.netPayablePaise)}`}
             </button>
 
-            <div className="space-y-2 text-[11px] text-[#69645B] leading-relaxed">
-              <p className="flex items-center gap-1.5 font-mono text-[#2C5A43]">
+            <div className="space-y-2 text-[11px] text-[#59534B] leading-relaxed">
+              <p className="flex items-center gap-1.5 font-mono text-[#4A5240]">
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                 Zero-Fee Hold Guarantee: Funds are captured only after your single
                 unbroken bolt &amp; dye lot are locked.
@@ -986,7 +986,7 @@ export function CheckoutClient({
                   href="https://mithilaenterprises.co.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline text-[#1F1D1A]"
+                  className="underline text-[#1C1A18]"
                 >
                   Visit mithilaenterprises.co.in
                 </a>

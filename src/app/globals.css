@@ -4,40 +4,42 @@
 
 @layer base {
   :root {
-    /* Atelier Loom & Limestone — Verified WCAG 2.1 AA/AAA & APCA Tokens */
-    --bg-canvas: #F7F5F0;
-    --bg-surface: #EFECE4;
-    --bg-elevated: #FCFAF6;
-    --bg-dark-atelier: #1C1B18;
-    --bg-dark-surface: #272521;
+    /* Restored Original Warm Linen, Limestone, Umber, Hemp & Loam Palette (WCAG 2.2 AA Verified) */
+    --bg-canvas: #E6E2D8;
+    --bg-surface: #DDD8CD;
+    --bg-elevated: #EAE6DD;
+    --bg-dark-atelier: #1C1A18;
+    --bg-dark-surface: #282522;
 
-    --border-subtle: #DFDAD0;
-    --border-strong: #B5AEA2;
-    --border-ui: #8B8478;
+    --border-subtle: #CBC4B5;
+    --border-strong: #ACA392;
+    --border-ui: #7A7165;
 
-    --text-primary: #1F1D1A;
-    --text-secondary: #524E47;
-    --text-muted: #69645B;
-    --text-on-dark: #F4F1EA;
-    --text-on-dark-sec: #C9C3B8;
+    --text-primary: #1C1A18;
+    --text-secondary: #544E46;
+    --text-muted: #59534B;
+    --text-on-dark: #E6E2D8;
+    --text-on-dark-sec: #CBC4B5;
 
-    --accent-primary: #2D4239;
-    --accent-hover: #21322B;
-    --accent-soft-bg: #E5ECE8;
-    --accent-secondary: #6E5443;
+    --accent-primary: #1C1A18;
+    --accent-hover: #5C4D3E;
+    --accent-loam: #8A7968;
+    --accent-loam-ink: #5C4D3E;
+    --accent-soft-bg: #D9D2C4;
+    --accent-secondary: #5C4D3E;
 
-    --status-success: #2C5A43;
+    --status-success: #4A5240;
     --status-warning: #7C5221;
     --status-error: #8C332B;
 
-    /* Backward-compatible semantic aliases */
-    --background: var(--bg-canvas);
-    --surface: var(--bg-surface);
-    --ink: var(--text-primary);
-    --ink-muted: var(--text-secondary);
-    --border: var(--border-subtle);
-    --accent: var(--accent-primary);
-    --badge: var(--status-success);
+    /* Original Semantic Tokens */
+    --background: #E6E2D8;
+    --surface: #DDD8CD;
+    --ink: #1C1A18;
+    --ink-muted: #544E46;
+    --border: #CBC4B5;
+    --accent: #8A7968;
+    --badge: #767E6B;
 
     /* Fluid Modular Typography Scale (375px -> 1440px) */
     --text-display: clamp(2.250rem, 1.546rem + 3.005vw, 4.250rem);
@@ -49,7 +51,7 @@
     --text-mono: clamp(0.781rem, 0.759rem + 0.094vw, 0.844rem);
     --text-eyebrow: clamp(0.688rem, 0.665rem + 0.094vw, 0.750rem);
 
-    /* Emil Kowalski Calibrated Motion Tokens */
+    /* Calibrated Motion Tokens */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -59,33 +61,39 @@
   }
 
   html {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: var(--background);
+    color: var(--ink);
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    background-color: var(--background);
+    color: var(--ink);
     font-size: var(--text-body);
     line-height: 1.6;
-    @apply font-sans antialiased selection:bg-pine selection:text-chalk;
+    @apply font-sans antialiased selection:bg-loam selection:text-linen;
   }
 
-  /* Tabular numerals for GSM, widths, bolt codes, meters/yards, and prices */
   .font-mono,
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 
-  /* WCAG 2.2 AA Accessible Keyboard Focus Ring */
   :focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--accent-loam-ink);
     outline-offset: 2px;
   }
 }
 
 @layer utilities {
+  .double-bezel {
+    @apply relative p-1.5 rounded-[2rem] bg-limestone/60 border border-hemp/60;
+  }
+
+  .double-bezel-inner {
+    @apply bg-limestone rounded-[calc(2rem-0.375rem)] shadow-[inset_0_1px_1px_rgba(203,196,181,0.4)];
+  }
+
   .selvedge-card {
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
@@ -97,8 +105,8 @@
     justify-content: center;
     min-height: 44px;
     border-radius: 9999px;
-    background-color: var(--accent-primary);
-    color: var(--bg-elevated);
+    background-color: var(--ink);
+    color: var(--background);
     padding: 0.75rem 1.5rem;
     font-weight: 500;
     transition-property: background-color, color, border-color, transform, opacity;
@@ -124,7 +132,7 @@
 
     .hover-lift:hover {
       transform: translateY(-2px);
-      border-color: var(--border-strong);
+      border-color: var(--accent-loam);
     }
   }
 
@@ -146,7 +154,7 @@
   }
 
   .luxury-input:focus {
-    border-color: var(--accent-primary);
+    border-color: var(--accent-loam-ink);
   }
 
   .hide-scrollbar {

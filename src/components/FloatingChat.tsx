@@ -93,7 +93,7 @@ export function FloatingChat() {
             }
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-[90] min-w-[52px] min-h-[52px] bg-pine text-[#FCFAF6] rounded-full flex items-center justify-center border border-[#FCFAF6]/20 hover:bg-pineHover active:scale-[0.97] transition-[background-color,transform] duration-200"
+            className="fixed bottom-6 right-6 z-[90] min-w-[52px] min-h-[52px] bg-pine text-[#EAE6DD] rounded-full flex items-center justify-center border border-[#EAE6DD]/20 hover:bg-pineHover active:scale-[0.97] transition-[background-color,transform] duration-200"
           >
             <MessageSquare size={21} strokeWidth={1.6} />
           </motion.button>
@@ -109,7 +109,7 @@ export function FloatingChat() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 z-[95] bg-[#1C1B18]/40"
+              className="fixed inset-0 z-[95] bg-[#1C1A18]/40"
             />
 
             <motion.div
@@ -128,14 +128,14 @@ export function FloatingChat() {
                   : { opacity: 0, y: 10, scale: 0.96 }
               }
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="fixed bottom-6 right-6 z-[100] w-[calc(100vw-3rem)] max-w-[370px] h-[500px] max-h-[80dvh] bg-[#FCFAF6] border border-[#B5AEA2] rounded-2xl flex flex-col overflow-hidden"
+              className="fixed bottom-6 right-6 z-[100] w-[calc(100vw-3rem)] max-w-[370px] h-[500px] max-h-[80dvh] bg-[#EAE6DD] border border-[#ACA392] rounded-2xl flex flex-col overflow-hidden"
             >
-              <div className="bg-[#1C1B18] text-[#F4F1EA] px-5 py-4 flex justify-between items-center">
+              <div className="bg-[#1C1A18] text-[#E6E2D8] px-5 py-4 flex justify-between items-center">
                 <div>
                   <h2 className="font-serif text-lg leading-tight">
                     Cutting-Desk Assistant
                   </h2>
-                  <p className="font-mono text-[10px] text-[#C9C3B8] uppercase tracking-wider">
+                  <p className="font-mono text-[10px] text-[#CBC4B5] uppercase tracking-wider">
                     GSM • Yardage • Swatch Guidance
                   </p>
                 </div>
@@ -143,7 +143,7 @@ export function FloatingChat() {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close assistant"
-                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-[#C9C3B8] hover:text-[#F4F1EA]"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-[#CBC4B5] hover:text-[#E6E2D8]"
                 >
                   <X size={19} strokeWidth={1.6} />
                 </button>
@@ -151,10 +151,10 @@ export function FloatingChat() {
 
               <div
                 data-lenis-prevent
-                className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#F7F5F0]"
+                className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 bg-[#E6E2D8]"
               >
                 <div className="flex justify-start">
-                  <div className="bg-[#FCFAF6] border border-[#DFDAD0] text-[#1F1D1A] px-3.5 py-2.5 rounded-xl text-xs leading-relaxed max-w-[88%]">
+                  <div className="bg-[#EAE6DD] border border-[#CBC4B5] text-[#1C1A18] px-3.5 py-2.5 rounded-xl text-xs leading-relaxed max-w-[88%]">
                     Ask about GSM weights, usable panna width, garment yardage
                     estimates, 10m+ 15% tier pricing, or 20m+ Mithila wholesale
                     rolls.
@@ -171,8 +171,8 @@ export function FloatingChat() {
                     <div
                       className={`px-3.5 py-2.5 rounded-xl text-xs leading-relaxed max-w-[88%] ${
                         msg.role === "user"
-                          ? "bg-pine text-[#FCFAF6]"
-                          : "bg-[#FCFAF6] border border-[#DFDAD0] text-[#1F1D1A]"
+                          ? "bg-pine text-[#EAE6DD]"
+                          : "bg-[#EAE6DD] border border-[#CBC4B5] text-[#1C1A18]"
                       }`}
                     >
                       {msg.parts[0].text}
@@ -182,7 +182,7 @@ export function FloatingChat() {
 
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-[#FCFAF6] border border-[#DFDAD0] text-[#524E47] px-3.5 py-2.5 rounded-xl text-xs font-mono">
+                    <div className="bg-[#EAE6DD] border border-[#CBC4B5] text-[#544E46] px-3.5 py-2.5 rounded-xl text-xs font-mono">
                       Checking bolt ledger...
                     </div>
                   </div>
@@ -191,7 +191,7 @@ export function FloatingChat() {
 
               <form
                 onSubmit={sendMessage}
-                className="p-3 bg-[#FCFAF6] border-t border-[#DFDAD0] flex gap-2"
+                className="p-3 bg-[#EAE6DD] border-t border-[#CBC4B5] flex gap-2"
               >
                 <label htmlFor="floating-chat-input" className="sr-only">
                   Ask a fabric question
@@ -208,7 +208,7 @@ export function FloatingChat() {
                   type="submit"
                   aria-label="Send message"
                   disabled={!message.trim() || isLoading}
-                  className="min-w-[44px] min-h-[44px] rounded-lg bg-pine text-[#FCFAF6] inline-flex items-center justify-center disabled:opacity-40 hover:bg-pineHover transition-colors"
+                  className="min-w-[44px] min-h-[44px] rounded-lg bg-pine text-[#EAE6DD] inline-flex items-center justify-center disabled:opacity-40 hover:bg-pineHover transition-colors"
                 >
                   <Send size={16} strokeWidth={1.6} />
                 </button>

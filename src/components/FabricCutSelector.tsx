@@ -153,31 +153,31 @@ export function FabricCutSelector({
   return (
     <section
       aria-label="Single-bolt cut length selector"
-      className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-6"
+      className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-6"
     >
       {/* Rate & Inline Unit/Currency Toggle */}
-      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#DFDAD0] pb-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#CBC4B5] pb-4">
         <div>
-          <p className="font-mono text-2xl md:text-3xl font-semibold text-[#1F1D1A] tabular-nums">
+          <p className="font-mono text-2xl md:text-3xl font-semibold text-[#1C1A18] tabular-nums">
             {fmt(unitRatePaise)}{" "}
-            <span className="text-sm font-normal text-[#524E47]">
+            <span className="text-sm font-normal text-[#544E46]">
               {formatRateUnitLabel(lengthUnit)}
             </span>
           </p>
-          <p className="font-mono text-[11px] text-[#69645B] mt-0.5">
+          <p className="font-mono text-[11px] text-[#59534B] mt-0.5">
             5% Textile GST (0% Export LUT on international shipments)
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex border border-[#8B8478]/60 bg-[#EFECE4] p-0.5 font-mono text-[11px]">
+          <div className="inline-flex border border-[#7A7165]/60 bg-[#DDD8CD] p-0.5 font-mono text-[11px]">
             <button
               type="button"
               onClick={() => setLengthUnit("m")}
               className={`min-h-[34px] px-2.5 ${
                 lengthUnit === "m"
-                  ? "bg-[#2D4239] text-[#F7F5F0]"
-                  : "text-[#1F1D1A]"
+                  ? "bg-[#5C4D3E] text-[#E6E2D8]"
+                  : "text-[#1C1A18]"
               }`}
             >
               m
@@ -187,22 +187,22 @@ export function FabricCutSelector({
               onClick={() => setLengthUnit("yd")}
               className={`min-h-[34px] px-2.5 ${
                 lengthUnit === "yd"
-                  ? "bg-[#2D4239] text-[#F7F5F0]"
-                  : "text-[#1F1D1A]"
+                  ? "bg-[#5C4D3E] text-[#E6E2D8]"
+                  : "text-[#1C1A18]"
               }`}
             >
               yd
             </button>
           </div>
 
-          <div className="inline-flex border border-[#8B8478]/60 bg-[#EFECE4] p-0.5 font-mono text-[11px]">
+          <div className="inline-flex border border-[#7A7165]/60 bg-[#DDD8CD] p-0.5 font-mono text-[11px]">
             <button
               type="button"
               onClick={() => setCurrency("INR")}
               className={`min-h-[34px] px-2.5 ${
                 currency === "INR"
-                  ? "bg-[#2D4239] text-[#F7F5F0]"
-                  : "text-[#1F1D1A]"
+                  ? "bg-[#5C4D3E] text-[#E6E2D8]"
+                  : "text-[#1C1A18]"
               }`}
             >
               ₹
@@ -212,8 +212,8 @@ export function FabricCutSelector({
               onClick={() => setCurrency("USD")}
               className={`min-h-[34px] px-2.5 ${
                 currency === "USD"
-                  ? "bg-[#2D4239] text-[#F7F5F0]"
-                  : "text-[#1F1D1A]"
+                  ? "bg-[#5C4D3E] text-[#E6E2D8]"
+                  : "text-[#1C1A18]"
               }`}
             >
               $
@@ -223,13 +223,13 @@ export function FabricCutSelector({
       </div>
 
       {/* Live Single-Bolt & Dye-Lot Verification Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EFECE4] border border-[#DFDAD0] px-3.5 py-2.5 font-mono text-xs">
-        <span className="inline-flex items-center gap-1.5 text-[#2C5A43] font-medium">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-[#DDD8CD] border border-[#CBC4B5] px-3.5 py-2.5 font-mono text-xs">
+        <span className="inline-flex items-center gap-1.5 text-[#4A5240] font-medium">
           <Check className="w-3.5 h-3.5" />
           Bolt {fabric.primaryBolt?.rollCode || "BLT-ACTIVE"} • Lot{" "}
           {fabric.primaryBolt?.dyeLot || "DL-VERIFIED"}
         </span>
-        <span className="text-[#524E47] tabular-nums">
+        <span className="text-[#544E46] tabular-nums">
           Max single cut:{" "}
           {formatLengthFromDm(maxSelectableDm, lengthUnit)}
         </span>
@@ -237,7 +237,7 @@ export function FabricCutSelector({
 
       {/* Quick Garment Presets */}
       <div className="space-y-2">
-        <p className="font-mono text-xs uppercase tracking-wider text-[#524E47]">
+        <p className="font-mono text-xs uppercase tracking-wider text-[#544E46]">
           Continuous Cut Length (0.5m – 19.9m in 0.1m steps)
         </p>
         <div className="flex flex-wrap gap-2">
@@ -248,8 +248,8 @@ export function FabricCutSelector({
               onClick={() => adjustDm(dm)}
               className={`min-h-[40px] px-3 font-mono text-xs tabular-nums border ${
                 lengthDm === dm
-                  ? "bg-[#2D4239] text-[#F7F5F0] border-[#2D4239]"
-                  : "bg-white text-[#1F1D1A] border-[#8B8478] hover:border-[#1F1D1A]"
+                  ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+                  : "bg-white text-[#1C1A18] border-[#7A7165] hover:border-[#1C1A18]"
               }`}
             >
               {formatLengthFromDm(dm, lengthUnit)}
@@ -266,17 +266,17 @@ export function FabricCutSelector({
           aria-label="Decrease cut length by 0.1 meters"
           disabled={lengthDm <= B2C_MIN_CUT_DM}
           onClick={() => adjustDm(lengthDm - 1)}
-          className="min-h-[48px] min-w-[48px] border border-[#8B8478] bg-white font-mono text-lg text-[#1F1D1A] hover:bg-[#EFECE4] disabled:opacity-40"
+          className="min-h-[48px] min-w-[48px] border border-[#7A7165] bg-white font-mono text-lg text-[#1C1A18] hover:bg-[#DDD8CD] disabled:opacity-40"
         >
           &minus;
         </button>
 
-        <div className="flex-1 min-h-[48px] border border-[#8B8478] bg-white flex flex-col items-center justify-center px-4">
-          <span className="font-mono text-xl font-semibold text-[#1F1D1A] tabular-nums">
+        <div className="flex-1 min-h-[48px] border border-[#7A7165] bg-white flex flex-col items-center justify-center px-4">
+          <span className="font-mono text-xl font-semibold text-[#1C1A18] tabular-nums">
             {formatLengthFromDm(lengthDm, lengthUnit)}
           </span>
           {lengthUnit === "yd" && (
-            <span className="font-mono text-[10px] text-[#69645B] tabular-nums">
+            <span className="font-mono text-[10px] text-[#59534B] tabular-nums">
               ({decimetersToMeters(lengthDm).toFixed(1)} m canonical cut)
             </span>
           )}
@@ -287,23 +287,23 @@ export function FabricCutSelector({
           aria-label="Increase cut length by 0.1 meters"
           disabled={lengthDm >= maxSelectableDm}
           onClick={() => adjustDm(lengthDm + 1)}
-          className="min-h-[48px] min-w-[48px] border border-[#8B8478] bg-white font-mono text-lg text-[#1F1D1A] hover:bg-[#EFECE4] disabled:opacity-40"
+          className="min-h-[48px] min-w-[48px] border border-[#7A7165] bg-white font-mono text-lg text-[#1C1A18] hover:bg-[#DDD8CD] disabled:opacity-40"
         >
           +
         </button>
       </div>
 
       {/* 10m+ 15% Savings Progress Bar & 20m+ Mithila Wholesale Boundary */}
-      <div className="bg-[#EFECE4] border border-[#DFDAD0] p-3.5 space-y-2">
+      <div className="bg-[#DDD8CD] border border-[#CBC4B5] p-3.5 space-y-2">
         <div className="flex items-center justify-between text-xs font-mono">
           {qualifiesForVolumeDiscount ? (
-            <span className="text-[#2C5A43] font-semibold">
+            <span className="text-[#4A5240] font-semibold">
               15% Retail Volume Tier Unlocked (-{fmt(discountLinePaise)})
             </span>
           ) : (
-            <span className="text-[#524E47]">
+            <span className="text-[#544E46]">
               Add{" "}
-              <strong className="text-[#1F1D1A] tabular-nums">
+              <strong className="text-[#1C1A18] tabular-nums">
                 {formatLengthFromDm(
                   B2C_VOLUME_TIER_DM - combinedCutDm,
                   lengthUnit
@@ -312,21 +312,21 @@ export function FabricCutSelector({
               more across your bag for automatic 15% off
             </span>
           )}
-          <span className="tabular-nums text-[#69645B]">{progressPct}%</span>
+          <span className="tabular-nums text-[#59534B]">{progressPct}%</span>
         </div>
-        <div className="w-full h-1.5 bg-[#DFDAD0] overflow-hidden">
+        <div className="w-full h-1.5 bg-[#CBC4B5] overflow-hidden">
           <div
-            className="h-full bg-[#2D4239]"
+            className="h-full bg-[#5C4D3E]"
             style={{ width: `${progressPct}%` }}
           />
         </div>
-        <p className="text-[11px] text-[#524E47]">
+        <p className="text-[11px] text-[#544E46]">
           Need <strong>20.0m+</strong> sealed wholesale rolls or surplus lots?{" "}
           <a
             href="https://mithilaenterprises.co.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono underline text-[#1F1D1A]"
+            className="font-mono underline text-[#1C1A18]"
           >
             Order at Mithila Enterprises &rarr;
           </a>
@@ -339,7 +339,7 @@ export function FabricCutSelector({
           type="button"
           disabled={!fabric.inStock}
           onClick={handleAddContinuousCut}
-          className="w-full min-h-[52px] px-6 py-3.5 bg-[#2D4239] text-[#F7F5F0] font-mono text-xs uppercase tracking-widest hover:bg-[#21322B] disabled:opacity-40 transition-colors flex items-center justify-between"
+          className="w-full min-h-[52px] px-6 py-3.5 bg-[#5C4D3E] text-[#E6E2D8] font-mono text-xs uppercase tracking-widest hover:bg-[#1C1A18] disabled:opacity-40 transition-colors flex items-center justify-between"
         >
           <span className="inline-flex items-center gap-2">
             <Scissors className="w-4 h-4" />
@@ -355,10 +355,10 @@ export function FabricCutSelector({
         <button
           type="button"
           onClick={handleAddSwatch}
-          className="w-full min-h-[48px] px-5 py-3 border border-[#8B8478] bg-white text-[#1F1D1A] font-mono text-xs uppercase tracking-wider hover:bg-[#EFECE4] transition-colors flex items-center justify-between"
+          className="w-full min-h-[48px] px-5 py-3 border border-[#7A7165] bg-white text-[#1C1A18] font-mono text-xs uppercase tracking-wider hover:bg-[#DDD8CD] transition-colors flex items-center justify-between"
         >
           <span className="inline-flex items-center gap-2">
-            <Layers className="w-3.5 h-3.5 text-[#2D4239]" />
+            <Layers className="w-3.5 h-3.5 text-[#5C4D3E]" />
             {swatchAlreadyInBag
               ? "10×10 cm Swatch in Bag"
               : "Order 10×10 cm Daylight Swatch"}
@@ -368,7 +368,7 @@ export function FabricCutSelector({
           </span>
         </button>
 
-        <p className="text-[11px] text-[#69645B] leading-relaxed">
+        <p className="text-[11px] text-[#59534B] leading-relaxed">
           100% of your swatch fee is credited back when you return for 2.0m or
           more. Uncut orders may be cancelled freely before physical cutting.
         </p>

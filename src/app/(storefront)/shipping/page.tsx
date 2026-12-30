@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 
 export default function ShippingPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-14 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto space-y-10">
-        <header className="space-y-3 border-b border-[#DFDAD0] pb-8">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+        <header className="space-y-3 border-b border-[#CBC4B5] pb-8">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Okhla Dispatch Studio • New Delhi 110019
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl tracking-tight">
             Shipping Rates, Archival Packaging &amp; Cross-Border Customs
           </h1>
-          <p className="text-sm text-[#524E47] leading-relaxed">
+          <p className="text-sm text-[#544E46] leading-relaxed">
             Every swatch portfolio and continuous fabric cut is inspected under
             5500K daylight and dispatched from our Okhla Estate Marg warehouse
             within <strong>24 hours for swatches</strong> and{" "}
@@ -32,17 +32,17 @@ export default function ShippingPolicyPage() {
           <h2 className="font-serif text-2xl">
             1. Transparent Domestic &amp; International Shipping Rates
           </h2>
-          <div className="overflow-x-auto border border-[#DFDAD0] bg-[#FCFAF6]">
+          <div className="overflow-x-auto border border-[#CBC4B5] bg-[#EAE6DD]">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-[#EFECE4] font-mono">
+              <thead className="bg-[#DDD8CD] font-mono">
                 <tr>
-                  <th className="p-3 border-b border-[#DFDAD0]">Service Tier</th>
-                  <th className="p-3 border-b border-[#DFDAD0]">Order Value</th>
-                  <th className="p-3 border-b border-[#DFDAD0]">Shipping Fee</th>
-                  <th className="p-3 border-b border-[#DFDAD0]">Estimated Transit</th>
+                  <th className="p-3 border-b border-[#CBC4B5]">Service Tier</th>
+                  <th className="p-3 border-b border-[#CBC4B5]">Order Value</th>
+                  <th className="p-3 border-b border-[#CBC4B5]">Shipping Fee</th>
+                  <th className="p-3 border-b border-[#CBC4B5]">Estimated Transit</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DFDAD0] font-mono tabular-nums">
+              <tbody className="divide-y divide-[#CBC4B5] font-mono tabular-nums">
                 <tr>
                   <td className="p-3 font-sans font-medium">India — Swatches Only</td>
                   <td className="p-3">Under ₹1,999</td>
@@ -55,10 +55,10 @@ export default function ShippingPolicyPage() {
                   <td className="p-3">₹149.00</td>
                   <td className="p-3">1–2 days NCR • 2–4 days Metros • 4–6 days ROI</td>
                 </tr>
-                <tr className="bg-[#E5ECE8]/50">
-                  <td className="p-3 font-sans font-semibold text-[#2C5A43]">India — Free Insured Express</td>
+                <tr className="bg-[#D9D2C4]/50">
+                  <td className="p-3 font-sans font-semibold text-[#4A5240]">India — Free Insured Express</td>
                   <td className="p-3">&ge; ₹1,999.00</td>
-                  <td className="p-3 font-semibold text-[#2C5A43]">FREE (₹0)</td>
+                  <td className="p-3 font-semibold text-[#4A5240]">FREE (₹0)</td>
                   <td className="p-3">2–4 business days</td>
                 </tr>
                 <tr>
@@ -67,10 +67,10 @@ export default function ShippingPolicyPage() {
                   <td className="p-3">$28.00 USD</td>
                   <td className="p-3">4–7 business days worldwide</td>
                 </tr>
-                <tr className="bg-[#E5ECE8]/50">
-                  <td className="p-3 font-sans font-semibold text-[#2C5A43]">International — Free DHL Express</td>
+                <tr className="bg-[#D9D2C4]/50">
+                  <td className="p-3 font-sans font-semibold text-[#4A5240]">International — Free DHL Express</td>
                   <td className="p-3">&ge; $250.00 USD</td>
-                  <td className="p-3 font-semibold text-[#2C5A43]">FREE ($0)</td>
+                  <td className="p-3 font-semibold text-[#4A5240]">FREE ($0)</td>
                   <td className="p-3">4–7 business days worldwide</td>
                 </tr>
               </tbody>
@@ -79,18 +79,18 @@ export default function ShippingPolicyPage() {
         </section>
 
         {/* 84-85 cm Double-Fold Boxed Core Packaging Standard */}
-        <section className="bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-4">
+        <section className="bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-4">
           <h2 className="font-serif text-2xl">
             2. Why Cuts Over 3.0m Ship on 84–85 cm Double-Fold Boxed Kraft Cores
           </h2>
-          <p className="text-sm text-[#524E47] leading-relaxed">
+          <p className="text-sm text-[#544E46] leading-relaxed">
             Rolling 148–150 cm wide apparel cloth open-width produces 155–157 cm
             cylindrical tubes that trigger DHL Express&apos;s January 2026{" "}
             <strong>&gt; 100 cm Oversize Piece</strong> and{" "}
             <strong>Cylindrical Non-Conveyable</strong> surcharges while
             inflating volumetric weight.
           </p>
-          <ul className="list-disc pl-5 text-xs text-[#524E47] space-y-2 leading-relaxed">
+          <ul className="list-disc pl-5 text-xs text-[#544E46] space-y-2 leading-relaxed">
             <li>
               <strong>0.5m – 3.0m Cuts:</strong> Tissue-interleaved inside a
               rigid 35×26×5–7 cm corrugated archival box so selvedges never
@@ -117,24 +117,24 @@ export default function ShippingPolicyPage() {
           <h2 className="font-serif text-2xl">
             3. 2026 International Customs, De Minimis &amp; Export LUT Rules
           </h2>
-          <p className="text-xs text-[#524E47] leading-relaxed">
+          <p className="text-xs text-[#544E46] leading-relaxed">
             All international orders export from New Delhi zero-rated for Indian
             tax (<strong>0% IGST under Form GST RFD-11 LUT</strong>) with
             DHL Paperless Trade (PLT) commercial invoices and 8-digit ITC-HS
             codes. Destination import duties and VAT apply as follows:
           </p>
 
-          <div className="overflow-x-auto border border-[#DFDAD0] bg-[#FCFAF6]">
+          <div className="overflow-x-auto border border-[#CBC4B5] bg-[#EAE6DD]">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="bg-[#EFECE4] font-mono">
+              <thead className="bg-[#DDD8CD] font-mono">
                 <tr>
-                  <th className="p-3 border-b border-[#DFDAD0]">Destination</th>
-                  <th className="p-3 border-b border-[#DFDAD0]">2026 Customs &amp; VAT Regime</th>
+                  <th className="p-3 border-b border-[#CBC4B5]">Destination</th>
+                  <th className="p-3 border-b border-[#CBC4B5]">2026 Customs &amp; VAT Regime</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DFDAD0] text-[#524E47]">
+              <tbody className="divide-y divide-[#CBC4B5] text-[#544E46]">
                 <tr>
-                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">United States</td>
+                  <td className="p-3 font-mono font-semibold text-[#1C1A18]">United States</td>
                   <td className="p-3">
                     The $800 Section 321 de minimis exemption was suspended on
                     August 29, 2025. All commercial textile parcels are assessed
@@ -143,7 +143,7 @@ export default function ShippingPolicyPage() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">European Union</td>
+                  <td className="p-3 font-mono font-semibold text-[#1C1A18]">European Union</td>
                   <td className="p-3">
                     The €150 duty relief was abolished on July 1, 2026 (Council
                     Regulation (EU) 2026/382). Consignments &le; €150 carry a €3
@@ -153,7 +153,7 @@ export default function ShippingPolicyPage() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">United Kingdom</td>
+                  <td className="p-3 font-mono font-semibold text-[#1C1A18]">United Kingdom</td>
                   <td className="p-3">
                     Direct B2C retail orders &gt; £135 (or UK VAT-registered B2B
                     orders supplying a valid GB VAT ID) clear import VAT and
@@ -163,7 +163,7 @@ export default function ShippingPolicyPage() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">UAE (Dubai)</td>
+                  <td className="p-3 font-mono font-semibold text-[#1C1A18]">UAE (Dubai)</td>
                   <td className="p-3">
                     Under Dubai Customs Notice 16/2026 (August 3, 2026),
                     e-commerce parcels up to AED 1,000 CIF qualify for Dubai
@@ -172,7 +172,7 @@ export default function ShippingPolicyPage() {
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono font-semibold text-[#1F1D1A]">Australia &amp; Canada</td>
+                  <td className="p-3 font-mono font-semibold text-[#1C1A18]">Australia &amp; Canada</td>
                   <td className="p-3">
                     Australia: A$1,000 import threshold. Canada: CAD 20 courier
                     de minimis threshold (Canadian GST/HST and textile duty
@@ -184,7 +184,7 @@ export default function ShippingPolicyPage() {
           </div>
         </section>
 
-        <div className="bg-[#EFECE4] border border-[#DFDAD0] p-5 text-xs flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-[#DDD8CD] border border-[#CBC4B5] p-5 text-xs flex flex-wrap items-center justify-between gap-4">
           <span>
             Need <strong>20m+ wholesale rolls</strong>, sea/air freight quotes,
             or FOB Delhi export documentation?
@@ -193,19 +193,19 @@ export default function ShippingPolicyPage() {
             href="https://mithilaenterprises.co.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono uppercase tracking-wider underline text-[#1F1D1A]"
+            className="font-mono uppercase tracking-wider underline text-[#1C1A18]"
           >
             Mithila Enterprises Trade Desk &rarr;
           </a>
         </div>
 
-        <p className="text-xs text-[#69645B]">
+        <p className="text-xs text-[#59534B]">
           Questions before ordering?{" "}
-          <Link href="/contact" className="underline text-[#1F1D1A]">
+          <Link href="/contact" className="underline text-[#1C1A18]">
             Contact our Okhla cutting desk
           </Link>{" "}
           or review our{" "}
-          <Link href="/returns" className="underline text-[#1F1D1A]">
+          <Link href="/returns" className="underline text-[#1C1A18]">
             Cut-Goods Return Policy
           </Link>
           .

@@ -37,17 +37,17 @@ export default async function StorefrontJournalPage({
   const gridArticles = featured ? filtered.slice(1) : filtered;
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-14 md:py-16 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-14 md:py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1280px] mx-auto space-y-12">
         {/* Header — Clean Brand Isolation */}
-        <header className="border-b border-[#DFDAD0] pb-8 space-y-3 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+        <header className="border-b border-[#CBC4B5] pb-8 space-y-3 max-w-3xl">
+          <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Fabriclicious Atelier Journal • Practical Tailoring &amp; Cloth Guides
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.06]">
             Plain-English Fabric &amp; Sewing Guides
           </h1>
-          <p className="text-base text-[#524E47] leading-relaxed">
+          <p className="text-base text-[#544E46] leading-relaxed">
             Clear charts on GSM, usable panna width, needle sizes, bias drape,
             and pre-wash shrinkage so you choose the right bolt on the first
             try.
@@ -58,33 +58,33 @@ export default async function StorefrontJournalPage({
         {featured && (
           <Link
             href={`/journal/${featured.slug}`}
-            className="block bg-[#FCFAF6] border border-[#DFDAD0] hover:border-[#8B8478] transition-colors p-6 md:p-10"
+            className="block bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors p-6 md:p-10"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-3">
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#69645B] tabular-nums">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#59534B] tabular-nums">
                   <span>{featured.publishDate}</span>
                   <span>•</span>
                   <span className="uppercase">{featured.category}</span>
                   <span>•</span>
                   <span>{featured.readTime}</span>
                 </div>
-                <h2 className="font-serif text-3xl md:text-4xl text-[#1F1D1A] leading-tight">
+                <h2 className="font-serif text-3xl md:text-4xl text-[#1C1A18] leading-tight">
                   {featured.title}
                 </h2>
-                <p className="text-sm text-[#524E47] leading-relaxed max-w-2xl">
+                <p className="text-sm text-[#544E46] leading-relaxed max-w-2xl">
                   {featured.excerpt}
                 </p>
-                <span className="inline-block pt-2 font-mono text-xs uppercase tracking-wider text-[#2D4239]">
+                <span className="inline-block pt-2 font-mono text-xs uppercase tracking-wider text-[#5C4D3E]">
                   Read Full Guide &rarr;
                 </span>
               </div>
 
-              <div className="lg:col-span-4 bg-[#EFECE4] border border-[#DFDAD0] p-6 space-y-2">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#69645B]">
+              <div className="lg:col-span-4 bg-[#DDD8CD] border border-[#CBC4B5] p-6 space-y-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#59534B]">
                   Cutting Table Note
                 </p>
-                <p className="font-serif italic text-xl text-[#1F1D1A]">
+                <p className="font-serif italic text-xl text-[#1C1A18]">
                   &ldquo;Measure usable width inside the selvedges, pre-wash for
                   relaxation shrinkage, and match needle point to weave
                   density.&rdquo;
@@ -96,7 +96,7 @@ export default async function StorefrontJournalPage({
 
         {/* Category Filter Bar */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DFDAD0] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#CBC4B5] pb-3">
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => {
                 const selected =
@@ -111,8 +111,8 @@ export default async function StorefrontJournalPage({
                     }
                     className={`min-h-[38px] px-3.5 py-2 font-mono text-xs uppercase tracking-wider border inline-flex items-center transition-colors ${
                       selected
-                        ? "bg-[#2D4239] text-[#F7F5F0] border-[#2D4239]"
-                        : "bg-[#FCFAF6] text-[#1F1D1A] border-[#DFDAD0] hover:border-[#8B8478]"
+                        ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+                        : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
                     }`}
                   >
                     {cat}
@@ -120,7 +120,7 @@ export default async function StorefrontJournalPage({
                 );
               })}
             </div>
-            <span className="font-mono text-xs text-[#69645B] tabular-nums">
+            <span className="font-mono text-xs text-[#59534B] tabular-nums">
               {filtered.length} Guides Published
             </span>
           </div>
@@ -130,25 +130,25 @@ export default async function StorefrontJournalPage({
               <Link
                 key={article.slug}
                 href={`/journal/${article.slug}`}
-                className="bg-[#FCFAF6] border border-[#DFDAD0] hover:border-[#8B8478] transition-colors p-6 flex flex-col justify-between space-y-4"
+                className="bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2.5">
-                  <div className="flex items-center justify-between font-mono text-[11px] text-[#69645B] tabular-nums">
+                  <div className="flex items-center justify-between font-mono text-[11px] text-[#59534B] tabular-nums">
                     <span>{article.publishDate}</span>
                     <span>{article.readTime}</span>
                   </div>
-                  <span className="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#EFECE4] text-[#524E47] border border-[#DFDAD0]">
+                  <span className="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#DDD8CD] text-[#544E46] border border-[#CBC4B5]">
                     {article.category}
                   </span>
-                  <h3 className="font-serif text-xl text-[#1F1D1A] leading-snug">
+                  <h3 className="font-serif text-xl text-[#1C1A18] leading-snug">
                     {article.title}
                   </h3>
-                  <p className="text-xs text-[#524E47] leading-relaxed line-clamp-3">
+                  <p className="text-xs text-[#544E46] leading-relaxed line-clamp-3">
                     {article.excerpt}
                   </p>
                 </div>
 
-                <span className="pt-3 border-t border-[#DFDAD0] font-mono text-xs uppercase tracking-wider text-[#2D4239]">
+                <span className="pt-3 border-t border-[#CBC4B5] font-mono text-xs uppercase tracking-wider text-[#5C4D3E]">
                   Read Guide &rarr;
                 </span>
               </Link>

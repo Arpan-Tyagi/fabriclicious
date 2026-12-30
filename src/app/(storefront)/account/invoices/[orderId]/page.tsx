@@ -47,17 +47,17 @@ export default async function TaxInvoiceDetailPage({
   const isExport = Boolean(order.is_export_lut);
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1F1D1A] py-12 px-4 sm:px-6">
-      <div className="max-w-3xl mx-auto bg-white border border-[#8B8478] p-8 md:p-12 space-y-6">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DFDAD0] pb-6">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-12 px-4 sm:px-6">
+      <div className="max-w-3xl mx-auto bg-white border border-[#7A7165] p-8 md:p-12 space-y-6">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#CBC4B5] pb-6">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#69645B]">
+            <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
               {isExport
                 ? "Commercial Export Invoice (Form GST RFD-11 LUT)"
                 : "Tax Invoice (CGST Rule 46 — GST 2.0)"}
             </p>
             <h1 className="font-serif text-2xl mt-1">{SUPPLIER_LEGAL_NAME}</h1>
-            <p className="text-xs text-[#524E47] mt-1 max-w-md">
+            <p className="text-xs text-[#544E46] mt-1 max-w-md">
               {SUPPLIER_REGISTERED_ADDRESS}
             </p>
             <p className="font-mono text-xs font-semibold mt-1">
@@ -78,15 +78,15 @@ export default async function TaxInvoiceDetailPage({
         </div>
 
         {isExport && (
-          <div className="p-3.5 bg-[#EFECE4] border border-[#8B8478] font-mono text-[11px] leading-relaxed">
+          <div className="p-3.5 bg-[#DDD8CD] border border-[#7A7165] font-mono text-[11px] leading-relaxed">
             {VERBATIM_RULE46_EXPORT_LUT_ENDORSEMENT}
           </div>
         )}
 
         <div className="text-xs space-y-1">
-          <p className="font-mono uppercase text-[#69645B]">Billed &amp; Shipped To</p>
+          <p className="font-mono uppercase text-[#59534B]">Billed &amp; Shipped To</p>
           <p className="font-semibold text-sm">{String(order.customer_name || "")}</p>
-          <p className="text-[#524E47]">
+          <p className="text-[#544E46]">
             Place of Supply: {String(order.destination_country || "IN")} (State Code{" "}
             {String(order.destination_state_code || "07")})
           </p>
@@ -95,31 +95,31 @@ export default async function TaxInvoiceDetailPage({
           )}
         </div>
 
-        <table className="w-full text-xs border-collapse border border-[#DFDAD0]">
-          <thead className="bg-[#EFECE4] font-mono">
+        <table className="w-full text-xs border-collapse border border-[#CBC4B5]">
+          <thead className="bg-[#DDD8CD] font-mono">
             <tr>
-              <th className="p-2.5 text-left border border-[#DFDAD0]">Description</th>
-              <th className="p-2.5 text-left border border-[#DFDAD0]">HSN</th>
-              <th className="p-2.5 text-right border border-[#DFDAD0]">Qty</th>
-              <th className="p-2.5 text-right border border-[#DFDAD0]">Taxable</th>
+              <th className="p-2.5 text-left border border-[#CBC4B5]">Description</th>
+              <th className="p-2.5 text-left border border-[#CBC4B5]">HSN</th>
+              <th className="p-2.5 text-right border border-[#CBC4B5]">Qty</th>
+              <th className="p-2.5 text-right border border-[#CBC4B5]">Taxable</th>
             </tr>
           </thead>
           <tbody className="font-mono tabular-nums">
             {items.map((it) => (
               <tr key={String(it.id)}>
-                <td className="p-2.5 border border-[#DFDAD0] font-sans">
+                <td className="p-2.5 border border-[#CBC4B5] font-sans">
                   {String(it.title_snapshot || "Fabric")}
                   {it.roll_code ? ` (Bolt ${String(it.roll_code)} / Lot ${String(it.dye_lot || "")})` : ""}
                 </td>
-                <td className="p-2.5 border border-[#DFDAD0]">
+                <td className="p-2.5 border border-[#CBC4B5]">
                   {String(it.hsn_code || "52081200")}
                 </td>
-                <td className="p-2.5 text-right border border-[#DFDAD0]">
+                <td className="p-2.5 text-right border border-[#CBC4B5]">
                   {it.is_swatch
                     ? "1 PCS"
                     : `${(Number(it.length_dm || 10) / 10).toFixed(1)} MTR`}
                 </td>
-                <td className="p-2.5 text-right border border-[#DFDAD0]">
+                <td className="p-2.5 text-right border border-[#CBC4B5]">
                   {formatMoneyFromPaise(Number(it.line_total_paise || 0), "INR")}
                 </td>
               </tr>
@@ -133,7 +133,7 @@ export default async function TaxInvoiceDetailPage({
             <span>{formatMoneyFromPaise(Number(order.subtotal_paise || 0), "INR")}</span>
           </div>
           {Number(order.trade_discount_paise || 0) > 0 && (
-            <div className="flex justify-between text-[#2C5A43]">
+            <div className="flex justify-between text-[#4A5240]">
               <span>10m+ Trade Discount (15%):</span>
               <span>-{formatMoneyFromPaise(Number(order.trade_discount_paise), "INR")}</span>
             </div>
@@ -158,28 +158,28 @@ export default async function TaxInvoiceDetailPage({
               </div>
             </>
           ) : (
-            <div className="flex justify-between text-[#2C5A43]">
+            <div className="flex justify-between text-[#4A5240]">
               <span>IGST (0% Export LUT):</span>
               <span>₹0.00</span>
             </div>
           )}
           {Number(order.swatch_credit_paise || 0) > 0 && (
-            <div className="flex justify-between text-[#2C5A43]">
+            <div className="flex justify-between text-[#4A5240]">
               <span>Swatch Credit Applied:</span>
               <span>-{formatMoneyFromPaise(Number(order.swatch_credit_paise), "INR")}</span>
             </div>
           )}
-          <div className="flex justify-between font-semibold text-sm border-t border-[#8B8478] pt-2">
+          <div className="flex justify-between font-semibold text-sm border-t border-[#7A7165] pt-2">
             <span>Net Paid:</span>
             <span>₹{Number(order.total_amount || 0).toFixed(2)}</span>
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#DFDAD0] flex items-center justify-between text-xs">
-          <Link href="/account" className="font-mono underline text-[#2D4239]">
+        <div className="pt-4 border-t border-[#CBC4B5] flex items-center justify-between text-xs">
+          <Link href="/account" className="font-mono underline text-[#5C4D3E]">
             &larr; Back to Account
           </Link>
-          <span className="font-mono text-[#69645B]">
+          <span className="font-mono text-[#59534B]">
             Use browser Print (Ctrl/Cmd+P) to save PDF
           </span>
         </div>

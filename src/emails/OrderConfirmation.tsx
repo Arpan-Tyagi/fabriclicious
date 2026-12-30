@@ -23,12 +23,12 @@ export const OrderConfirmationEmail = ({
   items = [],
   total_formatted,
 }: OrderConfirmationProps) => {
-  const ink = "#1F1D1A";
-  const muted = "#524E47";
-  const bg = "#F7F5F0";
-  const container = "#FCFAF6";
-  const border = "#DFDAD0";
-  const accent = "#2D4239";
+  const ink = "#1C1A18";
+  const muted = "#544E46";
+  const bg = "#E6E2D8";
+  const container = "#EAE6DD";
+  const border = "#CBC4B5";
+  const accent = "#5C4D3E";
 
   return (
     <html lang="en">
@@ -245,7 +245,7 @@ export const OrderConfirmationEmail = ({
                           <div
                             style={{
                               padding: "14px 16px",
-                              backgroundColor: "#E5ECE8",
+                              backgroundColor: "#D9D2C4",
                               borderRadius: "10px",
                               marginBottom: "24px",
                               fontFamily: "monospace",

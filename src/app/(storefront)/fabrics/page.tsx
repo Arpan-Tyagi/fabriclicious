@@ -48,15 +48,15 @@ export default async function FabricsPage({ searchParams }: Props) {
       {currentEditorial ? (
         <CategoryEditorial data={currentEditorial} />
       ) : (
-        <section className="px-6 sm:px-10 lg:px-12 pt-14 pb-12 border-b border-[#DFDAD0] bg-surface">
+        <section className="px-6 sm:px-10 lg:px-12 pt-14 pb-12 border-b border-[#CBC4B5] bg-surface">
           <div className="max-w-[1400px] mx-auto space-y-5">
             <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium">
               Okhla Cutting Studio • Single-Bolt Retail Ledger
             </span>
-            <h1 className="font-serif text-display leading-[1.06] tracking-[-0.02em] text-[#1F1D1A]">
+            <h1 className="font-serif text-display leading-[1.06] tracking-[-0.02em] text-[#1C1A18]">
               Continuous Bolts Catalog
             </h1>
-            <p className="font-sans text-lead text-[#524E47] max-w-2xl leading-relaxed">
+            <p className="font-sans text-lead text-[#544E46] max-w-2xl leading-relaxed">
               Every listed bolt is physically in stock on our New Delhi cutting
               tables. Order continuous cuts from 0.5m to 19.9m in 0.1m steps,
               unlock <strong>15% off automatically at 10m+</strong>, or inspect{" "}
@@ -68,13 +68,13 @@ export default async function FabricsPage({ searchParams }: Props) {
               </Link>
               .
             </p>
-            <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-[#FCFAF6] border border-[#DFDAD0] text-xs font-mono text-[#1F1D1A] tabular-nums">
+            <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-[#EAE6DD] border border-[#CBC4B5] text-xs font-mono text-[#1C1A18] tabular-nums">
               <span>0.5m–9.9m: Retail Cut</span>
-              <span className="text-[#8B8478]">•</span>
-              <span className="text-[#2C5A43] font-medium">
+              <span className="text-[#7A7165]">•</span>
+              <span className="text-[#4A5240] font-medium">
                 10.0m–19.9m: Auto 15% Off
               </span>
-              <span className="text-[#8B8478]">•</span>
+              <span className="text-[#7A7165]">•</span>
               <a
                 href="https://mithilaenterprises.co.in"
                 target="_blank"

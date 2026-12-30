@@ -41,14 +41,14 @@ export default async function HomePage() {
       />
 
       {/* 2. Stocked Continuous Bolts Gallery (3:4 Tactile Cards) */}
-      <section className="py-20 px-6 sm:px-10 lg:px-12 border-b border-[#DFDAD0]">
+      <section className="py-20 px-6 sm:px-10 lg:px-12 border-b border-[#CBC4B5]">
         <div className="max-w-[1400px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium">
                 Ready on the Okhla Cutting Table • 0.5m to 19.9m
               </span>
-              <h2 className="font-serif text-fluid-h2 text-[#1F1D1A]">
+              <h2 className="font-serif text-fluid-h2 text-[#1C1A18]">
                 Open Single-Dye-Lot Bolts
               </h2>
             </div>
@@ -73,20 +73,20 @@ export default async function HomePage() {
       <HomeAtelierProcessSection />
 
       {/* 4. Active Categories Showcase (Zero-Stock Categories Auto-Hidden per F-04) */}
-      <section className="py-20 px-6 sm:px-10 lg:px-12 bg-canvas border-b border-[#DFDAD0]">
+      <section className="py-20 px-6 sm:px-10 lg:px-12 bg-canvas border-b border-[#CBC4B5]">
         <div className="max-w-[1400px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#69645B]">
+              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#59534B]">
                 Browse by Weave &amp; Fiber Family
               </span>
-              <h2 className="font-serif text-fluid-h2 text-[#1F1D1A]">
+              <h2 className="font-serif text-fluid-h2 text-[#1C1A18]">
                 Stocked Textile Disciplines
               </h2>
             </div>
             <Link
               href="/remnants"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#524E47] hover:text-pine"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#544E46] hover:text-pine"
             >
               <span>View End-of-Bolt Remnants (&lt; 0.8m)</span>
               <ArrowUpRight size={14} />
@@ -98,9 +98,9 @@ export default async function HomePage() {
               <Link
                 key={cat.slug}
                 href={`/category/${cat.slug}`}
-                className="group rounded-2xl bg-[#FCFAF6] border border-[#DFDAD0] overflow-hidden flex flex-col hover-lift"
+                className="group rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] overflow-hidden flex flex-col hover-lift"
               >
-                <div className="aspect-[16/10] bg-[#EFECE4] overflow-hidden relative border-b border-[#DFDAD0]">
+                <div className="aspect-[16/10] bg-[#DDD8CD] overflow-hidden relative border-b border-[#CBC4B5]">
                   <img
                     src={cat.heroImage}
                     alt={cat.title}
@@ -108,21 +108,21 @@ export default async function HomePage() {
                     decoding="async"
                     className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
                   />
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#FCFAF6]/95 border border-[#DFDAD0] font-mono text-[10px] uppercase tracking-wider text-[#1F1D1A] tabular-nums">
+                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[10px] uppercase tracking-wider text-[#1C1A18] tabular-nums">
                     {cat.activeBoltCount}{" "}
                     {cat.activeBoltCount === 1 ? "bolt" : "bolts"} open
                   </span>
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
-                    <h3 className="font-serif text-fluid-h4 text-[#1F1D1A] group-hover:text-pine transition-colors">
+                    <h3 className="font-serif text-fluid-h4 text-[#1C1A18] group-hover:text-pine transition-colors">
                       {cat.title}
                     </h3>
-                    <p className="font-sans text-xs text-[#524E47] leading-relaxed">
+                    <p className="font-sans text-xs text-[#544E46] leading-relaxed">
                       {cat.subtitle}
                     </p>
                   </div>
-                  <div className="pt-2 border-t border-[#DFDAD0] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-pine font-medium">
+                  <div className="pt-2 border-t border-[#CBC4B5] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-pine font-medium">
                     <span>
                       Explore {cat.activeProductCount}{" "}
                       {cat.activeProductCount === 1 ? "Cloth" : "Cloths"}
@@ -140,16 +140,16 @@ export default async function HomePage() {
       <SwatchPricingBanner />
 
       {/* 6. Retail (0.5m–19.9m) vs. Mithila Enterprises Wholesale (20m+) Channel Architecture */}
-      <section className="py-20 px-6 sm:px-10 lg:px-12 bg-canvas border-b border-[#DFDAD0]">
+      <section className="py-20 px-6 sm:px-10 lg:px-12 bg-canvas border-b border-[#CBC4B5]">
         <div className="max-w-[1400px] mx-auto space-y-10">
           <div className="max-w-2xl space-y-2.5">
             <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium">
               Fabriclicious × Mithila Enterprises (Est. 1984)
             </span>
-            <h2 className="font-serif text-fluid-h2 text-[#1F1D1A]">
+            <h2 className="font-serif text-fluid-h2 text-[#1C1A18]">
               Transparent Pricing Across Every Yardage Tier
             </h2>
-            <p className="font-sans text-sm md:text-base text-[#524E47] leading-relaxed">
+            <p className="font-sans text-sm md:text-base text-[#544E46] leading-relaxed">
               Fabriclicious is the retail cutting studio of Mithila Enterprises.
               Buy exact garment yardage here without roll minimums, or step
               directly into factory-sealed wholesale rolls when scaling
@@ -158,36 +158,36 @@ export default async function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-2xl bg-[#FCFAF6] border border-[#DFDAD0] p-7 flex flex-col justify-between space-y-6">
+            <div className="rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] p-7 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#69645B]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#59534B]">
                   Tier 01 • Bespoke &amp; Individual Cuts
                 </span>
-                <h3 className="font-serif text-3xl text-[#1F1D1A] tabular-nums">
+                <h3 className="font-serif text-3xl text-[#1C1A18] tabular-nums">
                   0.5m – 9.9m
                 </h3>
-                <p className="font-sans text-sm text-[#524E47] leading-relaxed">
+                <p className="font-sans text-sm text-[#544E46] leading-relaxed">
                   Precision 0.1m increments cut from one continuous dye lot for
                   shirts, trousers, kurtas, blouses, and custom tailoring.
                 </p>
               </div>
               <Link
                 href="/fabrics"
-                className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#8B8478] px-6 font-mono text-xs uppercase tracking-[0.14em] text-[#1F1D1A] hover:bg-[#EFECE4] transition-colors"
+                className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#7A7165] px-6 font-mono text-xs uppercase tracking-[0.14em] text-[#1C1A18] hover:bg-[#DDD8CD] transition-colors"
               >
                 Shop Retail Cuts
               </Link>
             </div>
 
-            <div className="rounded-2xl bg-[#E5ECE8] border border-pine/30 p-7 flex flex-col justify-between space-y-6">
+            <div className="rounded-2xl bg-[#D9D2C4] border border-pine/30 p-7 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
-                <span className="inline-block font-mono text-[11px] uppercase tracking-wider bg-pine text-[#FCFAF6] px-3 py-1 rounded-full">
+                <span className="inline-block font-mono text-[11px] uppercase tracking-wider bg-pine text-[#EAE6DD] px-3 py-1 rounded-full">
                   Tier 02 • Boutique Volume • Auto 15% Off
                 </span>
-                <h3 className="font-serif text-3xl text-[#1F1D1A] tabular-nums">
+                <h3 className="font-serif text-3xl text-[#1C1A18] tabular-nums">
                   10.0m – 19.9m
                 </h3>
-                <p className="font-sans text-sm text-[#1F1D1A]/85 leading-relaxed">
+                <p className="font-sans text-sm text-[#1C1A18]/85 leading-relaxed">
                   Combine 10 meters or more across regular continuous cuts to
                   receive <strong>15% off automatically</strong> at checkout
                   with full GST input-tax credit invoicing.
@@ -201,15 +201,15 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            <div className="rounded-2xl bg-[#1C1B18] text-[#F4F1EA] border border-[#272521] p-7 flex flex-col justify-between space-y-6">
+            <div className="rounded-2xl bg-[#1C1A18] text-[#E6E2D8] border border-[#282522] p-7 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#CFE0D7]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#C8BCA9]">
                   Tier 03 • Mithila Enterprises Wholesale
                 </span>
-                <h3 className="font-serif text-3xl text-[#F4F1EA] tabular-nums">
+                <h3 className="font-serif text-3xl text-[#E6E2D8] tabular-nums">
                   20.0m+ Sealed Rolls
                 </h3>
-                <p className="font-sans text-sm text-[#C9C3B8] leading-relaxed">
+                <p className="font-sans text-sm text-[#CBC4B5] leading-relaxed">
                   Sourcing full factory rolls, multi-roll dye lots, or export
                   surplus lots for production runs? Buy directly from our parent
                   wholesale house.
@@ -219,7 +219,7 @@ export default async function HomePage() {
                 href="https://mithilaenterprises.co.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#8B8478] px-6 font-mono text-xs uppercase tracking-[0.14em] text-[#F4F1EA] hover:bg-[#272521] transition-colors"
+                className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#7A7165] px-6 font-mono text-xs uppercase tracking-[0.14em] text-[#E6E2D8] hover:bg-[#282522] transition-colors"
               >
                 Visit mithilaenterprises.co.in ↗
               </a>
@@ -234,10 +234,10 @@ export default async function HomePage() {
           {/* Left: Concise High-Trust FAQ */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-2">
-              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#69645B]">
+              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#59534B]">
                 Direct Answers
               </span>
-              <h2 className="font-serif text-fluid-h3 text-[#1F1D1A]">
+              <h2 className="font-serif text-fluid-h3 text-[#1C1A18]">
                 Cutting &amp; Dispatch Standards
               </h2>
             </div>
@@ -259,10 +259,10 @@ export default async function HomePage() {
               ].map((item) => (
                 <div
                   key={item.q}
-                  className="rounded-xl bg-[#FCFAF6] border border-[#DFDAD0] p-5 space-y-2"
+                  className="rounded-xl bg-[#EAE6DD] border border-[#CBC4B5] p-5 space-y-2"
                 >
-                  <h3 className="font-serif text-lg text-[#1F1D1A]">{item.q}</h3>
-                  <p className="font-sans text-sm text-[#524E47] leading-relaxed">
+                  <h3 className="font-serif text-lg text-[#1C1A18]">{item.q}</h3>
+                  <p className="font-sans text-sm text-[#544E46] leading-relaxed">
                     {item.a}
                   </p>
                 </div>
@@ -277,7 +277,7 @@ export default async function HomePage() {
                 <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine">
                   Technical Tailoring Archive
                 </span>
-                <h2 className="font-serif text-fluid-h3 text-[#1F1D1A]">
+                <h2 className="font-serif text-fluid-h3 text-[#1C1A18]">
                   From the Cutting Journal
                 </h2>
               </div>
@@ -294,16 +294,16 @@ export default async function HomePage() {
                 <Link
                   key={article.slug}
                   href={`/journal/${article.slug}`}
-                  className="group block rounded-xl bg-[#FCFAF6] border border-[#DFDAD0] p-5 hover-lift space-y-2"
+                  className="group block rounded-xl bg-[#EAE6DD] border border-[#CBC4B5] p-5 hover-lift space-y-2"
                 >
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#69645B] tabular-nums">
+                  <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[#59534B] tabular-nums">
                     <span>{article.category}</span>
                     <span>{article.readTime}</span>
                   </div>
-                  <h3 className="font-serif text-xl text-[#1F1D1A] group-hover:text-pine transition-colors">
+                  <h3 className="font-serif text-xl text-[#1C1A18] group-hover:text-pine transition-colors">
                     {article.title}
                   </h3>
-                  <p className="font-sans text-sm text-[#524E47] line-clamp-2 leading-relaxed">
+                  <p className="font-sans text-sm text-[#544E46] line-clamp-2 leading-relaxed">
                     {article.excerpt}
                   </p>
                 </Link>

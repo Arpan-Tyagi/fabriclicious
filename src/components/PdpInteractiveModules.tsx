@@ -50,7 +50,7 @@ export function PdpVisualGallery({
 
   return (
     <div className="space-y-4">
-      <div className="aspect-[4/5] w-full bg-[#EFECE4] relative overflow-hidden">
+      <div className="aspect-[4/5] w-full bg-[#DDD8CD] relative overflow-hidden">
         {activeTab === "macro" && (
           <MacroWeaveLoupe
             imageSrc={macroWeaveUrl || heroImageUrl}
@@ -59,21 +59,21 @@ export function PdpVisualGallery({
         )}
 
         {activeTab === "drape" && (
-          <div className="w-full h-full relative border border-[#DFDAD0]">
+          <div className="w-full h-full relative border border-[#CBC4B5]">
             { }
             <img
               src={drapeImageUrl || heroImageUrl}
               alt={`${title} — natural daylight fall and fold recovery`}
               className="w-full h-full object-cover"
             />
-            <div className="absolute bottom-4 left-4 bg-[#FCFAF6]/95 border border-[#DFDAD0] px-3 py-1.5 font-mono text-[11px]">
+            <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
               Natural Daylight Drape • {gsm} GSM (±5%)
             </div>
           </div>
         )}
 
         {activeTab === "scale" && (
-          <div className="w-full h-full relative border border-[#DFDAD0]">
+          <div className="w-full h-full relative border border-[#CBC4B5]">
             { }
             <img
               src={heroImageUrl}
@@ -81,22 +81,22 @@ export function PdpVisualGallery({
               className="w-full h-full object-cover"
             />
             {/* Calibrated Centimeter Scale Overlay Reference */}
-            <div className="absolute inset-x-4 bottom-4 bg-[#FCFAF6]/95 border border-[#8B8478] p-3 font-mono text-[11px] space-y-1.5">
-              <div className="flex justify-between text-[#1F1D1A] font-medium">
+            <div className="absolute inset-x-4 bottom-4 bg-[#EAE6DD]/95 border border-[#7A7165] p-3 font-mono text-[11px] space-y-1.5">
+              <div className="flex justify-between text-[#1C1A18] font-medium">
                 <span>0 cm</span>
                 <span>5 cm</span>
                 <span>10 cm (Swatch Scale)</span>
                 <span>15 cm</span>
               </div>
-              <div className="h-2 border-t border-x border-[#1F1D1A] flex justify-between">
+              <div className="h-2 border-t border-x border-[#1C1A18] flex justify-between">
                 {Array.from({ length: 16 }).map((_, i) => (
                   <span
                     key={i}
-                    className={`w-px bg-[#1F1D1A] ${i % 5 === 0 ? "h-2" : "h-1"}`}
+                    className={`w-px bg-[#1C1A18] ${i % 5 === 0 ? "h-2" : "h-1"}`}
                   />
                 ))}
               </div>
-              <p className="text-[10px] text-[#524E47]">
+              <p className="text-[10px] text-[#544E46]">
                 Usable Stitchable Width (Panna): {usableWidthCm} cm (
                 {(usableWidthCm / 2.54).toFixed(1)} in) excluding selvedge pin-holes.
               </p>
@@ -105,7 +105,7 @@ export function PdpVisualGallery({
         )}
 
         {activeTab === "video" && drapeVideoUrl && (
-          <div className="w-full h-full relative border border-[#DFDAD0] bg-[#1C1B18]">
+          <div className="w-full h-full relative border border-[#CBC4B5] bg-[#1C1A18]">
             <video
               ref={videoRef}
               src={drapeVideoUrl}
@@ -116,7 +116,7 @@ export function PdpVisualGallery({
               preload="none"
               className="w-full h-full object-cover"
             />
-            <div className="absolute bottom-4 left-4 bg-[#1C1B18]/90 text-[#F4F1EA] border border-[#8B8478] px-3 py-1.5 font-mono text-[11px]">
+            <div className="absolute bottom-4 left-4 bg-[#1C1A18]/90 text-[#E6E2D8] border border-[#7A7165] px-3 py-1.5 font-mono text-[11px]">
               7s Natural-Light Drape Motion (Audio-Stripped)
             </div>
           </div>
@@ -130,8 +130,8 @@ export function PdpVisualGallery({
           onClick={() => setActiveTab("macro")}
           className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
             activeTab === "macro"
-              ? "bg-[#2D4239] text-[#F7F5F0] border-[#2D4239]"
-              : "bg-[#FCFAF6] text-[#1F1D1A] border-[#DFDAD0] hover:border-[#8B8478]"
+              ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+              : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
           }`}
         >
           01. 4× Weave
@@ -141,8 +141,8 @@ export function PdpVisualGallery({
           onClick={() => setActiveTab("drape")}
           className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
             activeTab === "drape"
-              ? "bg-[#2D4239] text-[#F7F5F0] border-[#2D4239]"
-              : "bg-[#FCFAF6] text-[#1F1D1A] border-[#DFDAD0] hover:border-[#8B8478]"
+              ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+              : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
           }`}
         >
           02. Daylight Drape
@@ -152,8 +152,8 @@ export function PdpVisualGallery({
           onClick={() => setActiveTab("scale")}
           className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
             activeTab === "scale"
-              ? "bg-[#2D4239] text-[#F7F5F0] border-[#2D4239]"
-              : "bg-[#FCFAF6] text-[#1F1D1A] border-[#DFDAD0] hover:border-[#8B8478]"
+              ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+              : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
           }`}
         >
           03. cm Scale
@@ -164,8 +164,8 @@ export function PdpVisualGallery({
             onClick={() => setActiveTab("video")}
             className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
               activeTab === "video"
-                ? "bg-[#2D4239] text-[#F7F5F0] border-[#2D4239]"
-                : "bg-[#FCFAF6] text-[#1F1D1A] border-[#DFDAD0] hover:border-[#8B8478]"
+                ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+                : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
             }`}
           >
             04. Drape Clip
@@ -174,7 +174,7 @@ export function PdpVisualGallery({
       </div>
 
       {/* Honest Screen Calibration Disclaimer */}
-      <p className="text-xs text-[#69645B] leading-relaxed bg-[#EFECE4] border border-[#DFDAD0] p-3">
+      <p className="text-xs text-[#59534B] leading-relaxed bg-[#DDD8CD] border border-[#CBC4B5] p-3">
         <strong>5500K sRGB Daylight Calibration Note:</strong> Photographed under
         calibrated 5500K daylight lamps with sRGB profile preservation. OLED and
         True-Tone displays still vary by 5–8% in warmth—for exact bridal or
@@ -218,19 +218,19 @@ export function GarmentYardageEstimator({
   const recommendedDm = Math.ceil(baseDm * sizeMult * biasMult);
 
   return (
-    <details className="bg-[#FCFAF6] border border-[#DFDAD0] group">
-      <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1F1D1A]">
+    <details className="bg-[#EAE6DD] border border-[#CBC4B5] group">
+      <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1C1A18]">
         <span>How Much Fabric Do I Need? (Usable {usableWidthCm} cm Panna)</span>
-        <span className="font-mono text-xs text-[#69645B] group-open:rotate-45 transition-transform duration-150">
+        <span className="font-mono text-xs text-[#59534B] group-open:rotate-45 transition-transform duration-150">
           +
         </span>
       </summary>
-      <div className="px-5 pb-5 pt-2 border-t border-[#DFDAD0] space-y-4 text-xs">
+      <div className="px-5 pb-5 pt-2 border-t border-[#CBC4B5] space-y-4 text-xs">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label
               htmlFor="est-garment"
-              className="block font-mono uppercase text-[10px] text-[#69645B] mb-1"
+              className="block font-mono uppercase text-[10px] text-[#59534B] mb-1"
             >
               Garment Silhouette
             </label>
@@ -238,7 +238,7 @@ export function GarmentYardageEstimator({
               id="est-garment"
               value={garmentId}
               onChange={(e) => setGarmentId(e.target.value)}
-              className="w-full min-h-[42px] px-3 bg-white border border-[#8B8478] text-xs"
+              className="w-full min-h-[42px] px-3 bg-white border border-[#7A7165] text-xs"
             >
               {GARMENT_ESTIMATES.map((g) => (
                 <option key={g.id} value={g.id}>
@@ -251,7 +251,7 @@ export function GarmentYardageEstimator({
           <div>
             <label
               htmlFor="est-size"
-              className="block font-mono uppercase text-[10px] text-[#69645B] mb-1"
+              className="block font-mono uppercase text-[10px] text-[#59534B] mb-1"
             >
               Chest / Hip Marker Size
             </label>
@@ -261,7 +261,7 @@ export function GarmentYardageEstimator({
               onChange={(e) =>
                 setSizeTier(e.target.value as "S_M" | "L_XL" | "XXL")
               }
-              className="w-full min-h-[42px] px-3 bg-white border border-[#8B8478] text-xs"
+              className="w-full min-h-[42px] px-3 bg-white border border-[#7A7165] text-xs"
             >
               <option value="S_M">XS – M (34&quot;–39&quot; chest)</option>
               <option value="L_XL">L – XL (40&quot;–44&quot; chest, +15%)</option>
@@ -275,18 +275,18 @@ export function GarmentYardageEstimator({
             type="checkbox"
             checked={isBiasCut}
             onChange={(e) => setIsBiasCut(e.target.checked)}
-            className="accent-[#2D4239]"
+            className="accent-[#5C4D3E]"
           />
-          <span className="text-[#524E47]">
+          <span className="text-[#544E46]">
             Cutting on 45° True Bias (+25% diagonal marker allowance)
           </span>
         </label>
 
-        <div className="bg-[#EFECE4] border border-[#DFDAD0] p-3.5 flex items-center justify-between font-mono">
-          <span className="text-[#524E47]">
+        <div className="bg-[#DDD8CD] border border-[#CBC4B5] p-3.5 flex items-center justify-between font-mono">
+          <span className="text-[#544E46]">
             Recommended cut ({isWidePanna ? "Wide 56–58\" Panna" : "Narrow 44\" Panna"}, incl. shrinkage buffer):
           </span>
-          <strong className="text-base text-[#1F1D1A] tabular-nums">
+          <strong className="text-base text-[#1C1A18] tabular-nums">
             {formatLengthFromDm(recommendedDm, lengthUnit)}
           </strong>
         </div>

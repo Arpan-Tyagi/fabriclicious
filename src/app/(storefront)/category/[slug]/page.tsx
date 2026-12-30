@@ -173,23 +173,23 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       />
 
       {/* Breadcrumb Bar */}
-      <div className="px-6 sm:px-10 lg:px-12 py-3.5 border-b border-[#DFDAD0] bg-[#FCFAF6]">
+      <div className="px-6 sm:px-10 lg:px-12 py-3.5 border-b border-[#CBC4B5] bg-[#EAE6DD]">
         <nav
           aria-label="Breadcrumb"
-          className="max-w-[1400px] mx-auto flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#69645B]"
+          className="max-w-[1400px] mx-auto flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#59534B]"
         >
-          <Link href="/" className="hover:text-[#1F1D1A] transition-colors">
+          <Link href="/" className="hover:text-[#1C1A18] transition-colors">
             Home
           </Link>
           <span>/</span>
           <Link
             href="/fabrics"
-            className="hover:text-[#1F1D1A] transition-colors"
+            className="hover:text-[#1C1A18] transition-colors"
           >
             Fabrics
           </Link>
           <span>/</span>
-          <span className="text-[#1F1D1A] font-medium">
+          <span className="text-[#1C1A18] font-medium">
             {currentEditorial.title}
           </span>
         </nav>
@@ -199,20 +199,20 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <CategoryEditorial data={currentEditorial} />
 
       {/* Direct Tailoring & Sourcing Fact Block */}
-      <section className="py-10 px-6 sm:px-10 lg:px-12 border-b border-[#DFDAD0] bg-canvas">
-        <div className="max-w-[1400px] mx-auto rounded-2xl bg-[#FCFAF6] border border-[#DFDAD0] p-6 md:p-8 space-y-3">
+      <section className="py-10 px-6 sm:px-10 lg:px-12 border-b border-[#CBC4B5] bg-canvas">
+        <div className="max-w-[1400px] mx-auto rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] p-6 md:p-8 space-y-3">
           <span className="font-mono text-eyebrow uppercase tracking-[0.18em] text-pine font-medium">
             Tailor Specification Summary • {currentEditorial.gsmRange}
           </span>
-          <h2 className="font-serif text-fluid-h3 text-[#1F1D1A]">
+          <h2 className="font-serif text-fluid-h3 text-[#1C1A18]">
             Ordering {currentEditorial.title} by the Continuous Meter
           </h2>
-          <p className="font-sans text-sm md:text-base text-[#524E47] leading-relaxed max-w-4xl">
+          <p className="font-sans text-sm md:text-base text-[#544E46] leading-relaxed max-w-4xl">
             {currentEditorial.aeoAnswer}
           </p>
-          <div className="pt-2 flex flex-wrap gap-5 font-mono text-xs text-[#524E47] tabular-nums">
+          <div className="pt-2 flex flex-wrap gap-5 font-mono text-xs text-[#544E46] tabular-nums">
             <span>Single-bolt cuts: 0.5m–19.9m</span>
-            <span className="text-[#2C5A43] font-medium">
+            <span className="text-[#4A5240] font-medium">
               10.0m+ Tier: Auto 15% Off
             </span>
             <span>Swatches: ₹149 single / ₹599 5-pack (100% credited on 2m+)</span>
@@ -232,7 +232,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <section className="px-6 sm:px-10 lg:px-12 py-14">
         <div className="max-w-[1400px] mx-auto space-y-8">
           <div className="flex flex-col sm:flex-row justify-between items-baseline gap-4">
-            <h2 className="font-serif text-fluid-h2 text-[#1F1D1A]">
+            <h2 className="font-serif text-fluid-h2 text-[#1C1A18]">
               Open {currentEditorial.title} Bolts
             </h2>
             <Link
@@ -249,11 +249,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               lockedCategorySlug={canonicalCategorySlug}
             />
           ) : (
-            <div className="rounded-2xl bg-[#FCFAF6] border border-[#DFDAD0] p-12 text-center space-y-4">
-              <h3 className="font-serif text-2xl text-[#1F1D1A]">
+            <div className="rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] p-12 text-center space-y-4">
+              <h3 className="font-serif text-2xl text-[#1C1A18]">
                 Fresh {currentEditorial.title} Rolls Resting in Inspection
               </h3>
-              <p className="font-sans text-sm text-[#524E47] max-w-md mx-auto">
+              <p className="font-sans text-sm text-[#544E46] max-w-md mx-auto">
                 All open retail bolts in this weave are currently allocated.
                 Contact our Okhla cutting desk to reserve from the next dye lot
                 or browse other stocked natural fabrics.
@@ -267,7 +267,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 </Link>
                 <Link
                   href="/contact"
-                  className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#8B8478] px-6 font-mono text-xs uppercase tracking-[0.14em] text-[#1F1D1A] hover:bg-[#EFECE4]"
+                  className="min-h-[44px] inline-flex items-center justify-center rounded-full border border-[#7A7165] px-6 font-mono text-xs uppercase tracking-[0.14em] text-[#1C1A18] hover:bg-[#DDD8CD]"
                 >
                   Request Mill Lot Notice
                 </Link>

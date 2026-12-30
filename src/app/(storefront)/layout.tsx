@@ -31,7 +31,7 @@ function SegmentedPreferences({ compact = false }: { compact?: boolean }) {
       <div
         role="group"
         aria-label="Display currency"
-        className="inline-flex items-center rounded border border-[#8B8478]/60 bg-[#272521] p-0.5"
+        className="inline-flex items-center rounded border border-[#7A7165]/60 bg-[#282522] p-0.5"
       >
         <button
           type="button"
@@ -39,8 +39,8 @@ function SegmentedPreferences({ compact = false }: { compact?: boolean }) {
           onClick={() => setCurrency("INR")}
           className={`${btnBase} ${
             currency === "INR"
-              ? "bg-[#FCFAF6] text-[#1F1D1A] font-medium"
-              : "text-[#C9C3B8] hover:text-[#F4F1EA]"
+              ? "bg-[#EAE6DD] text-[#1C1A18] font-medium"
+              : "text-[#CBC4B5] hover:text-[#E6E2D8]"
           }`}
         >
           ₹ INR
@@ -51,8 +51,8 @@ function SegmentedPreferences({ compact = false }: { compact?: boolean }) {
           onClick={() => setCurrency("USD")}
           className={`${btnBase} ${
             currency === "USD"
-              ? "bg-[#FCFAF6] text-[#1F1D1A] font-medium"
-              : "text-[#C9C3B8] hover:text-[#F4F1EA]"
+              ? "bg-[#EAE6DD] text-[#1C1A18] font-medium"
+              : "text-[#CBC4B5] hover:text-[#E6E2D8]"
           }`}
         >
           $ USD
@@ -62,7 +62,7 @@ function SegmentedPreferences({ compact = false }: { compact?: boolean }) {
       <div
         role="group"
         aria-label="Length measurement unit"
-        className="inline-flex items-center rounded border border-[#8B8478]/60 bg-[#272521] p-0.5"
+        className="inline-flex items-center rounded border border-[#7A7165]/60 bg-[#282522] p-0.5"
       >
         <button
           type="button"
@@ -70,8 +70,8 @@ function SegmentedPreferences({ compact = false }: { compact?: boolean }) {
           onClick={() => setLengthUnit("m")}
           className={`${btnBase} ${
             lengthUnit === "m"
-              ? "bg-[#FCFAF6] text-[#1F1D1A] font-medium"
-              : "text-[#C9C3B8] hover:text-[#F4F1EA]"
+              ? "bg-[#EAE6DD] text-[#1C1A18] font-medium"
+              : "text-[#CBC4B5] hover:text-[#E6E2D8]"
           }`}
         >
           m
@@ -82,8 +82,8 @@ function SegmentedPreferences({ compact = false }: { compact?: boolean }) {
           onClick={() => setLengthUnit("yd")}
           className={`${btnBase} ${
             lengthUnit === "yd"
-              ? "bg-[#FCFAF6] text-[#1F1D1A] font-medium"
-              : "text-[#C9C3B8] hover:text-[#F4F1EA]"
+              ? "bg-[#EAE6DD] text-[#1C1A18] font-medium"
+              : "text-[#CBC4B5] hover:text-[#E6E2D8]"
           }`}
         >
           yd
@@ -122,31 +122,31 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
     <div className="flex flex-col min-h-[100dvh] bg-canvas text-umber">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-pine focus:text-[#FCFAF6] focus:font-mono focus:text-xs"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-pine focus:text-[#EAE6DD] focus:font-mono focus:text-xs"
       >
         Skip to main content
       </a>
       {/* Fixed Atelier Header Stack */}
       <div className="fixed top-0 left-0 right-0 z-50">
         {/* Single-Row Static Utility Bar (Replaces Duplicated Marquee) */}
-        <div className="w-full bg-[#1C1B18] text-[#F4F1EA] border-b border-[#272521]">
+        <div className="w-full bg-[#1C1A18] text-[#E6E2D8] border-b border-[#282522]">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 min-h-[38px] py-1 flex items-center justify-between gap-4">
-            <p className="font-mono text-[11px] tracking-[0.06em] text-[#F4F1EA] truncate">
+            <p className="font-mono text-[11px] tracking-[0.06em] text-[#E6E2D8] truncate">
               Single-bolt cuts 0.5m–19.9m
-              <span className="mx-2 text-[#8B8478]">•</span>
-              <span className="text-[#CFE0D7] font-medium">
+              <span className="mx-2 text-[#7A7165]">•</span>
+              <span className="text-[#C8BCA9] font-medium">
                 Auto 15% off 10m+
               </span>
               <span className="hidden md:inline">
-                <span className="mx-2 text-[#8B8478]">•</span>
+                <span className="mx-2 text-[#7A7165]">•</span>
                 Swatches 100% credited on 2m+
-                <span className="mx-2 text-[#8B8478]">•</span>
+                <span className="mx-2 text-[#7A7165]">•</span>
                 20m+ Rolls:{" "}
                 <a
                   href="https://mithilaenterprises.co.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-[#F4F1EA]"
+                  className="underline underline-offset-2 hover:text-[#E6E2D8]"
                 >
                   Mithila Enterprises ↗
                 </a>
@@ -159,7 +159,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
         </div>
 
         {/* Soft Chalk Primary Header */}
-        <header className="bg-[#FCFAF6]/95 backdrop-blur-md border-b border-[#DFDAD0] text-[#1F1D1A]">
+        <header className="bg-[#EAE6DD]/95 backdrop-blur-md border-b border-[#CBC4B5] text-[#1C1A18]">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-16 md:h-[72px] flex items-center justify-between gap-4">
             <Link
               href="/"
@@ -182,7 +182,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
             {/* Primary Desktop Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden xl:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.14em] text-[#1F1D1A]"
+              className="hidden xl:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.14em] text-[#1C1A18]"
             >
               <Link
                 href="/fabrics"
@@ -258,7 +258,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
               >
                 <span className="sr-only">Open cutting bag, items: </span>
                 <ShoppingBag size={18} strokeWidth={1.6} aria-hidden="true" />
-                <span className="absolute top-1.5 right-1 bg-pine text-[#FCFAF6] text-[10px] font-mono tabular-nums min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center font-medium">
+                <span className="absolute top-1.5 right-1 bg-pine text-[#EAE6DD] text-[10px] font-mono tabular-nums min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center font-medium">
                   {itemsCount}
                 </span>
               </button>
@@ -283,7 +283,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
           {isSearchOpen && (
             <div
               id="header-catalog-search"
-              className="border-t border-[#DFDAD0] bg-[#FCFAF6] px-4 sm:px-6 lg:px-10 py-3"
+              className="border-t border-[#CBC4B5] bg-[#EAE6DD] px-4 sm:px-6 lg:px-10 py-3"
             >
               <form
                 action="/fabrics"
@@ -324,7 +324,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setIsMobileNavOpen(false)}
-              className="fixed inset-0 top-[104px] bg-[#1C1B18]/50 z-40 xl:hidden"
+              className="fixed inset-0 top-[104px] bg-[#1C1A18]/50 z-40 xl:hidden"
             />
 
             <motion.div
@@ -338,7 +338,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="fixed top-[104px] left-0 right-0 bg-[#FCFAF6] border-b border-[#B5AEA2] z-50 xl:hidden px-6 py-6 flex flex-col gap-5 max-h-[calc(100dvh-104px)] overflow-y-auto overscroll-contain"
+              className="fixed top-[104px] left-0 right-0 bg-[#EAE6DD] border-b border-[#ACA392] z-50 xl:hidden px-6 py-6 flex flex-col gap-5 max-h-[calc(100dvh-104px)] overflow-y-auto overscroll-contain"
             >
               <form
                 action="/fabrics"
@@ -364,8 +364,8 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                 </button>
               </form>
 
-              <div className="flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#1C1B18] text-[#F4F1EA]">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#C9C3B8]">
+              <div className="flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#1C1A18] text-[#E6E2D8]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#CBC4B5]">
                   Display &amp; Units
                 </span>
                 <SegmentedPreferences compact />
@@ -373,7 +373,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
 
               <nav
                 aria-label="Mobile navigation"
-                className="flex flex-col divide-y divide-[#DFDAD0] font-mono text-xs uppercase tracking-[0.16em]"
+                className="flex flex-col divide-y divide-[#CBC4B5] font-mono text-xs uppercase tracking-[0.16em]"
               >
                 {[
                   { href: "/fabrics", label: "Fabrics Catalog" },
@@ -388,10 +388,10 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsMobileNavOpen(false)}
-                    className="min-h-[46px] py-3 flex items-center justify-between text-[#1F1D1A] hover:text-pine transition-colors"
+                    className="min-h-[46px] py-3 flex items-center justify-between text-[#1C1A18] hover:text-pine transition-colors"
                   >
                     <span>{item.label}</span>
-                    <ArrowRight size={14} className="text-[#69645B]" />
+                    <ArrowRight size={14} className="text-[#59534B]" />
                   </Link>
                 ))}
                 <a
@@ -420,9 +420,9 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
       <CartDrawer isOpen={isCartOpen} onClose={() => closeCart()} />
 
       {/* Deep Loom Charcoal Footer (Zero #000000, Zero Agency Slop, Verified Mithila Credentials) */}
-      <footer className="bg-[#1C1B18] text-[#F4F1EA] pt-20 pb-12 px-6 sm:px-10 lg:px-12 border-t border-[#272521]">
+      <footer className="bg-[#1C1A18] text-[#E6E2D8] pt-20 pb-12 px-6 sm:px-10 lg:px-12 border-t border-[#282522]">
         <div className="max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 pb-16 border-b border-[#272521]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 pb-16 border-b border-[#282522]">
             {/* Column 1: Brand & Mithila Corporate Lineage */}
             <div className="lg:col-span-4 space-y-5">
               <Link href="/" className="inline-block">
@@ -432,27 +432,27 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                   imgClassName="h-11 sm:h-12 w-auto object-contain"
                 />
               </Link>
-              <p className="font-sans text-sm text-[#C9C3B8] leading-relaxed max-w-md">
+              <p className="font-sans text-sm text-[#CBC4B5] leading-relaxed max-w-md">
                 The online retail fabric cutting studio of{" "}
                 <a
                   href="https://mithilaenterprises.co.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F4F1EA] font-medium underline underline-offset-4 decoration-[#8B8478] hover:decoration-[#F4F1EA]"
+                  className="text-[#E6E2D8] font-medium underline underline-offset-4 decoration-[#7A7165] hover:decoration-[#E6E2D8]"
                 >
                   Mithila Enterprises
                 </a>{" "}
                 (Est. 1984). Continuous single-bolt cuts from 0.5m to 19.9m with
                 automatic 15% off at 10m+ and 100% credited swatches.
               </p>
-              <div className="p-4 rounded-xl bg-[#272521] border border-[#8B8478]/30 space-y-1.5 font-mono text-xs text-[#C9C3B8] tabular-nums">
-                <p className="text-[#F4F1EA] font-medium">
+              <div className="p-4 rounded-xl bg-[#282522] border border-[#7A7165]/30 space-y-1.5 font-mono text-xs text-[#CBC4B5] tabular-nums">
+                <p className="text-[#E6E2D8] font-medium">
                   Cutting Studio &amp; Dispatch
                 </p>
                 <p>
                   TA-106, Okhla Estate Marg, Tughlakabad Ext., New Delhi - 110019
                 </p>
-                <p className="text-[11px] text-[#C9C3B8]/80">
+                <p className="text-[11px] text-[#CBC4B5]/80">
                   Reg. Office: X-3458/7, St-1, Raghubar Pura-2, Gandhi Nagar, Delhi - 110031
                 </p>
                 <p>GSTIN: 07AGUPM2548P1ZH • Tel: +91 98185 55220</p>
@@ -462,32 +462,32 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
             {/* Column 2: Shop & Studio */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-8">
               <div className="space-y-3">
-                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#C9C3B8]">
+                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#CBC4B5]">
                   Cutting Table
                 </h3>
-                <ul className="space-y-2.5 font-sans text-sm text-[#C9C3B8]">
+                <ul className="space-y-2.5 font-sans text-sm text-[#CBC4B5]">
                   <li>
-                    <Link href="/fabrics" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/fabrics" className="hover:text-[#E6E2D8] transition-colors">
                       All Fabrics (0.5m–19.9m)
                     </Link>
                   </li>
                   <li>
-                    <Link href="/swatches" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/swatches" className="hover:text-[#E6E2D8] transition-colors">
                       Daylight Swatch Box
                     </Link>
                   </li>
                   <li>
-                    <Link href="/remnants" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/remnants" className="hover:text-[#E6E2D8] transition-colors">
                       End-of-Bolt Remnants
                     </Link>
                   </li>
                   <li>
-                    <Link href="/journal" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/journal" className="hover:text-[#E6E2D8] transition-colors">
                       Tailoring Journal
                     </Link>
                   </li>
                   <li>
-                    <Link href="/about" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/about" className="hover:text-[#E6E2D8] transition-colors">
                       Our Studio
                     </Link>
                   </li>
@@ -496,7 +496,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                       href="https://mithilaenterprises.co.in"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#CFE0D7] hover:text-[#F4F1EA] transition-colors"
+                      className="text-[#C8BCA9] hover:text-[#E6E2D8] transition-colors"
                     >
                       Wholesale 20m+ Rolls ↗
                     </a>
@@ -505,37 +505,37 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
               </div>
 
               <div className="space-y-3">
-                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#C9C3B8]">
+                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#CBC4B5]">
                   Policies &amp; Support
                 </h3>
-                <ul className="space-y-2.5 font-sans text-sm text-[#C9C3B8]">
+                <ul className="space-y-2.5 font-sans text-sm text-[#CBC4B5]">
                   <li>
-                    <Link href="/contact" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/contact" className="hover:text-[#E6E2D8] transition-colors">
                       Contact &amp; Concierge
                     </Link>
                   </li>
                   <li>
-                    <Link href="/shipping" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/shipping" className="hover:text-[#E6E2D8] transition-colors">
                       Shipping, Export LUT &amp; Duties
                     </Link>
                   </li>
                   <li>
-                    <Link href="/returns" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/returns" className="hover:text-[#E6E2D8] transition-colors">
                       Cut-Boundary Returns Policy
                     </Link>
                   </li>
                   <li>
-                    <Link href="/privacy" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/privacy" className="hover:text-[#E6E2D8] transition-colors">
                       DPDP Privacy Policy
                     </Link>
                   </li>
                   <li>
-                    <Link href="/terms" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/terms" className="hover:text-[#E6E2D8] transition-colors">
                       Terms of Sale &amp; GST
                     </Link>
                   </li>
                   <li>
-                    <Link href="/login" className="hover:text-[#F4F1EA] transition-colors">
+                    <Link href="/login" className="hover:text-[#E6E2D8] transition-colors">
                       Client Sign-In
                     </Link>
                   </li>
@@ -545,10 +545,10 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
 
             {/* Column 3: Live Bolt Release Newsletter */}
             <div className="lg:col-span-3 space-y-4">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#C9C3B8]">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#CBC4B5]">
                 Bolt Release Ledger
               </h3>
-              <p className="font-sans text-xs text-[#C9C3B8] leading-relaxed">
+              <p className="font-sans text-xs text-[#CBC4B5] leading-relaxed">
                 Receive direct notices when fresh single-dye-lot rolls and
                 discounted end-of-bolt remnants land on our Okhla tables.
               </p>
@@ -564,13 +564,13 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                     required
                     autoComplete="email"
                     placeholder="you@domain.com"
-                    className="flex-1 min-h-[44px] rounded-lg bg-[#272521] border border-[#8B8478] px-3.5 py-2 text-sm text-[#F4F1EA] placeholder:text-[#C9C3B8] focus:border-[#CFE0D7]"
+                    className="flex-1 min-h-[44px] rounded-lg bg-[#282522] border border-[#7A7165] px-3.5 py-2 text-sm text-[#E6E2D8] placeholder:text-[#CBC4B5] focus:border-[#C8BCA9]"
                   />
                   <button
                     type="submit"
                     disabled={isNewsletterPending}
                     aria-label="Join bolt release ledger"
-                    className="min-w-[44px] min-h-[44px] px-4 rounded-lg bg-pine text-[#FCFAF6] hover:bg-pineHover transition-colors duration-150 font-mono text-xs uppercase tracking-wider disabled:opacity-60"
+                    className="min-w-[44px] min-h-[44px] px-4 rounded-lg bg-pine text-[#EAE6DD] hover:bg-pineHover transition-colors duration-150 font-mono text-xs uppercase tracking-wider disabled:opacity-60"
                   >
                     {isNewsletterPending ? "..." : "Join"}
                   </button>
@@ -581,7 +581,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                   </p>
                 )}
                 {newsletterState?.success && (
-                  <p role="status" className="font-mono text-xs text-[#CFE0D7]">
+                  <p role="status" className="font-mono text-xs text-[#C8BCA9]">
                     {newsletterState.success}
                   </p>
                 )}
@@ -590,7 +590,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
           </div>
 
           {/* Footer Bottom Strip */}
-          <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono text-[11px] text-[#C9C3B8]">
+          <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono text-[11px] text-[#CBC4B5]">
             <p>
               &copy; {new Date().getFullYear()} Fabriclicious (Mithila
               Enterprises). All rights reserved.
@@ -600,13 +600,13 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                 href="https://wa.me/919818555220"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#F4F1EA] transition-colors"
+                className="hover:text-[#E6E2D8] transition-colors"
               >
                 WhatsApp Cutting Desk
               </a>
               <a
                 href="mailto:mithlaenterprises11@gmail.com"
-                className="hover:text-[#F4F1EA] transition-colors"
+                className="hover:text-[#E6E2D8] transition-colors"
               >
                 mithlaenterprises11@gmail.com
               </a>
@@ -614,7 +614,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                 href="https://mithilaenterprises.co.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#F4F1EA] transition-colors"
+                className="hover:text-[#E6E2D8] transition-colors"
               >
                 mithilaenterprises.co.in ↗
               </a>
