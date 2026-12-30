@@ -54,7 +54,7 @@ export function PdpVisualGallery({
 
   return (
     <div className="space-y-4">
-      <div className="h-[min(62dvh,560px)] min-h-[320px] w-full bg-[#DDD8CD] border border-[#CBC4B5] relative overflow-hidden">
+      <div className="w-full flex justify-center">
         <AnimatePresence mode="wait" initial={false}>
           {activeTab === "macro" && (
             <motion.div
@@ -63,7 +63,7 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="w-full h-full"
+              className="w-fit max-w-full"
             >
               <MacroWeaveLoupe
                 imageSrc={macroWeaveUrl || heroImageUrl}
@@ -79,12 +79,12 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="w-full h-full relative"
+              className="relative w-fit max-w-full bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden"
             >
               <img
                 src={drapeImageUrl || heroImageUrl}
                 alt={`${title} — natural daylight fall and fold recovery`}
-                className="w-full h-full object-contain"
+                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
               />
               <div className="absolute bottom-3 left-3 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
                 Natural Daylight Drape • {gsm} GSM (±5%)
@@ -99,12 +99,12 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="w-full h-full relative"
+              className="relative w-fit max-w-full bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden"
             >
               <img
                 src={heroImageUrl}
                 alt={`${title} — Master Scale Flat-Lay`}
-                className="w-full h-full object-contain"
+                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
               />
             </motion.div>
           )}
@@ -116,12 +116,12 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="w-full h-full relative"
+              className="relative w-fit max-w-full bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden"
             >
               <img
                 src={lifestyleImageUrl}
                 alt={`${title} — Fabric-in-Use editorial lifestyle shot`}
-                className="w-full h-full object-contain"
+                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
               />
               <div className="absolute bottom-3 left-3 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
                 Fabric-in-Use Editorial • {gsm} GSM (±5%)
@@ -136,7 +136,7 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="w-full h-full relative bg-[#1C1A18]"
+              className="relative w-fit max-w-full bg-[#1C1A18] border border-[#CBC4B5] overflow-hidden"
             >
               <video
                 ref={videoRef}
@@ -146,7 +146,7 @@ export function PdpVisualGallery({
                 playsInline
                 loop
                 preload="none"
-                className="w-full h-full object-contain"
+                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
               />
               <div className="absolute bottom-3 left-3 bg-[#1C1A18]/90 text-[#E6E2D8] border border-[#7A7165] px-3 py-1.5 font-mono text-[11px]">
                 7s Natural-Light Drape Motion (Audio-Stripped)

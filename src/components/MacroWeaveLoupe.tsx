@@ -201,7 +201,7 @@ export function MacroWeaveLoupe({
     <>
       <div
         ref={containerRef}
-        className="relative w-full h-full overflow-hidden md:cursor-crosshair bg-[#DDD8CD] border border-[#CBC4B5]"
+        className="relative w-fit max-w-full overflow-hidden md:cursor-crosshair bg-[#DDD8CD] border border-[#CBC4B5]"
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         onPointerMove={handlePointerMove}
@@ -211,7 +211,7 @@ export function MacroWeaveLoupe({
           src={imageSrc}
           alt={altText}
           crossOrigin="anonymous"
-          className="w-full h-full object-contain select-none"
+          className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full select-none"
         />
 
         <canvas
