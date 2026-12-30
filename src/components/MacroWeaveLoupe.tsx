@@ -97,19 +97,19 @@ export function MacroWeaveLoupe({
     ctx.fillStyle = "#DDD8CD";
     ctx.fillRect(mx - lr, my - lr, lr * 2, lr * 2);
 
-    // Match CSS `object-cover` aspect-ratio crop & true 4x on-screen magnification
+    // Match CSS `object-contain` aspect-ratio letterboxing & true 4x on-screen magnification
     const natW = img.naturalWidth || img.width;
     const natH = img.naturalHeight || img.height;
-    const coverScale = Math.max(w / natW, h / natH);
-    const visibleSourceW = w / coverScale;
-    const visibleSourceH = h / coverScale;
-    const cropOffsetX = (natW - visibleSourceW) / 2;
-    const cropOffsetY = (natH - visibleSourceH) / 2;
+    const containScale = Math.min(w / natW, h / natH);
+    const drawnW = natW * containScale;
+    const drawnH = natH * containScale;
+    const padX = (w - drawnW) / 2;
+    const padY = (h - drawnH) / 2;
 
-    const sx = cropOffsetX + (mousePos.current.x / w) * visibleSourceW;
-    const sy = cropOffsetY + (mousePos.current.y / h) * visibleSourceH;
-    const sWidth = (LOUPE_RADIUS * 2) / (ZOOM * coverScale);
-    const sHeight = (LOUPE_RADIUS * 2) / (ZOOM * coverScale);
+    const sx = (mousePos.current.x - padX) / containScale;
+    const sy = (mousePos.current.y - padY) / containScale;
+    const sWidth = (LOUPE_RADIUS * 2) / (ZOOM * containScale);
+    const sHeight = (LOUPE_RADIUS * 2) / (ZOOM * containScale);
 
     ctx.drawImage(
       img,
@@ -211,7 +211,7 @@ export function MacroWeaveLoupe({
           src={imageSrc}
           alt={altText}
           crossOrigin="anonymous"
-          className="w-full h-full object-cover select-none"
+          className="w-full h-full object-contain select-none"
         />
 
         <canvas
