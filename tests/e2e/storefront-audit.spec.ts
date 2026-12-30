@@ -59,14 +59,49 @@ test.describe("Fabriclicious Storefront — Perimeter, WCAG 2.2 AA, Catalog & Ch
     });
   }
 
-  test("renders stocked fabrics catalog, ₹149/₹599 swatches, remnants, contact, checkout, and currency/unit toggles", async ({
+  test("renders all 11 fabric categories first on Home, dedicated category pages, stocked catalog, ₹149/₹599 swatches, remnants, contact & checkout", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
+
+    // Verify Home showcases all 11 dedicated fabric categories FIRST right below Hero
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", { name: "Our Range of Fabrics" })
+    ).toBeVisible();
+    for (const slug of [
+      "linen",
+      "cotton",
+      "viscose",
+      "flannel",
+      "corduroy",
+      "twill",
+      "suede",
+      "velvet",
+      "wool",
+      "fleece",
+      "tweed",
+    ]) {
+      await expect(
+        page.locator(`#fabric-categories a[href="/category/${slug}"]`).first()
+      ).toBeVisible();
+    }
+
+    // Verify dedicated category pages (including /category/linen and /category/fleece) return 200 with stocked bolts
+    const linenCatRes = await page.goto("/category/linen");
+    expect(linenCatRes?.status()).toBe(200);
+    await expect(page.locator("h1")).toContainText("Pure Flax Linen");
+
+    const fleeceCatRes = await page.goto("/category/fleece");
+    expect(fleeceCatRes?.status()).toBe(200);
+    await expect(page.locator("h1")).toContainText("Felted & Boiled Wool Knit");
+
     await page.goto("/fabrics");
     await expect(page.locator("h1")).toContainText("Continuous Bolts Catalog");
-    // Must list our seeded active bolts (12 stocked cloths)
-    await expect(page.getByText(/of 12 certified single-bolt cloths/i)).toBeVisible();
+    // Must list our 13 seeded active bolts across all 11 categories
+    await expect(
+      page.getByText(/of 13 certified single-bolt cloths/i)
+    ).toBeVisible();
 
     // Toggle currency to $ USD and length unit to yd
     await page.getByRole("button", { name: "$ USD" }).click();

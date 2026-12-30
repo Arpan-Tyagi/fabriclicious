@@ -79,8 +79,12 @@ export interface RemnantPiece {
 
 export interface ActiveCategorySummary {
   slug: string;
+  label: string;
   title: string;
   subtitle: string;
+  gsmRange: string;
+  description: string;
+  usage: string;
   heroImage: string;
   activeProductCount: number;
   activeBoltCount: number;
@@ -399,28 +403,33 @@ export async function listActiveCategoriesWithStock(): Promise<
     });
   }
 
+  const PRIMARY_SHOWCASE_ORDER = [
+    "linen",
+    "cotton",
+    "viscose",
+    "flannel",
+    "corduroy",
+    "twill",
+    "suede",
+    "velvet",
+    "wool",
+    "fleece",
+    "tweed",
+  ];
+
   const summaries: ActiveCategorySummary[] = [];
-  for (const [slug, editorial] of Object.entries(CATEGORY_EDITORIAL)) {
-    // Skip alias slugs redirected in next.config.ts
-    if (
-      [
-        "pure-linen",
-        "pure-cotton",
-        "pure-silk",
-        "silk",
-        "wool-suiting",
-      ].includes(slug)
-    ) {
-      continue;
-    }
-    const stat = counts.get(slug);
-    if (!stat || stat.products === 0) {
-      continue; // Auto-hide 0-stock categories per F-04
-    }
+  for (const slug of PRIMARY_SHOWCASE_ORDER) {
+    const editorial = CATEGORY_EDITORIAL[slug];
+    if (!editorial) continue;
+    const stat = counts.get(slug) || { products: 0, bolts: 0 };
     summaries.push({
       slug,
+      label: slug.charAt(0).toUpperCase() + slug.slice(1),
       title: editorial.title,
       subtitle: editorial.subtitle,
+      gsmRange: editorial.gsmRange,
+      description: editorial.description,
+      usage: editorial.usage,
       heroImage: editorial.heroImage,
       activeProductCount: stat.products,
       activeBoltCount: stat.bolts,

@@ -15,7 +15,7 @@ import {
 import { listPublishedJournalArticles } from "@/lib/domain/journalArchive";
 
 export default async function HomePage() {
-  const [fabrics, activeCategories, effectiveUsdRate, allArticles] =
+  const [fabrics, fabricCategories, effectiveUsdRate, allArticles] =
     await Promise.all([
       listPublishedFabrics({ sort: "featured" }),
       listActiveCategoriesWithStock(),
@@ -34,14 +34,132 @@ export default async function HomePage() {
     <div className="bg-canvas text-umber">
       <EffectiveFxHydrator rate={effectiveUsdRate} />
 
-      {/* 1. Asymmetric Atelier Loom & Limestone Split Hero */}
+      {/* 1. Asymmetric Split Hero */}
       <AtelierHeroSection
         openBoltCount={openBoltCount}
         stockedProductCount={fabrics.length}
       />
 
-      {/* 2. Stocked Continuous Bolts Gallery (3:4 Tactile Cards) */}
-      <section className="py-20 px-6 sm:px-10 lg:px-12 border-b border-[#CBC4B5]">
+      {/* 2. FIRST SHOWCASE SECTION: Our Range of Fabrics (All 11 Dedicated Category Pages) */}
+      <section
+        id="fabric-categories"
+        className="py-20 md:py-28 px-6 sm:px-10 lg:px-12 bg-canvas border-b border-[#CBC4B5]"
+      >
+        <div className="max-w-[1400px] mx-auto space-y-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div className="space-y-2.5">
+              <span className="font-mono text-eyebrow uppercase tracking-[0.22em] text-pine font-medium block">
+                The Curated Range • {fabricCategories.length} Dedicated Fabric
+                Categories
+              </span>
+              <h2 className="font-serif text-fluid-h2 text-[#1C1A18] tracking-tight">
+                Our Range of Fabrics
+              </h2>
+              <p className="font-sans text-sm md:text-base text-[#544E46] max-w-2xl leading-relaxed">
+                Select any textile discipline below to open its dedicated
+                category page with tailoring guides, calibrated GSM specs, and
+                live single-bolt yardage from 0.5m to 19.9m.
+              </p>
+            </div>
+            <Link
+              href="/fabrics"
+              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#1C1A18] hover:text-pine pb-1 border-b border-[#7A7165] w-fit transition-colors"
+            >
+              <span>View All Continuous Yardage</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          {/* Quick Category Pill Strip for Instant Direct Access */}
+          <nav
+            aria-label="Fabric categories quick jump"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {fabricCategories.map((cat) => (
+              <Link
+                key={`pill-${cat.slug}`}
+                href={`/category/${cat.slug}`}
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE6DD] border border-[#7A7165] font-mono text-xs text-[#1C1A18] hover:bg-[#1C1A18] hover:text-[#E6E2D8] transition-colors duration-150"
+              >
+                <span>{cat.label}</span>
+                <span className="text-[10px] opacity-70 tabular-nums">
+                  ({cat.activeBoltCount})
+                </span>
+              </Link>
+            ))}
+          </nav>
+
+          {/* Asymmetric Editorial Bento Grid — All 11 Dedicated Category Pages */}
+          <div className="flex overflow-x-auto snap-x snap-mandatory md:grid md:grid-cols-3 lg:grid-cols-4 gap-6 pb-4 md:pb-0 hide-scrollbar">
+            {fabricCategories.map((cat, idx) => {
+              const isHeroFeature = idx === 0 || idx === 7;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className={`snap-center shrink-0 w-[84vw] sm:w-[70vw] md:w-auto group relative overflow-hidden rounded-2xl bg-[#DDD8CD] border border-[#CBC4B5] hover:border-[#8A7968] flex flex-col justify-end hover-lift ${
+                    isHeroFeature
+                      ? "md:col-span-2 md:row-span-2 min-h-[430px] md:min-h-[620px]"
+                      : "min-h-[400px] md:min-h-[340px]"
+                  }`}
+                >
+                  {/* Category Textile Photograph */}
+                  <div className="absolute inset-0 w-full h-full overflow-hidden">
+                    <img
+                      src={cat.heroImage}
+                      alt={`${cat.title} — ${cat.label} Fabrics`}
+                      loading={idx < 4 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18]/65 via-[#1C1A18]/15 to-transparent pointer-events-none" />
+                  </div>
+
+                  {/* Top Live Bolt Badge */}
+                  <div className="absolute top-3.5 left-3.5 right-3.5 z-10 flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[10px] uppercase tracking-[0.18em] text-[#1C1A18] font-medium">
+                      {cat.label}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[10px] uppercase tracking-wider tabular-nums">
+                      {cat.gsmRange} • {cat.activeBoltCount}{" "}
+                      {cat.activeBoltCount === 1 ? "Bolt" : "Bolts"}
+                    </span>
+                  </div>
+
+                  {/* Bottom Warm Limestone Dossier Panel */}
+                  <div className="relative z-10 w-full p-5 bg-[#EAE6DD]/95 backdrop-blur-md border-t border-[#CBC4B5] space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-serif text-2xl text-[#1C1A18] leading-tight group-hover:text-pine transition-colors">
+                        {cat.title}
+                      </h3>
+                      <ArrowUpRight
+                        size={17}
+                        className="text-pine shrink-0 mt-1"
+                      />
+                    </div>
+
+                    <p className="font-sans text-xs text-[#544E46] leading-relaxed line-clamp-2">
+                      {cat.subtitle}
+                    </p>
+
+                    <div className="pt-2 border-t border-[#CBC4B5] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-pine font-medium">
+                      <span className="truncate pr-2">
+                        Best for: {cat.usage}
+                      </span>
+                      <span className="shrink-0 underline underline-offset-2">
+                        Open Page →
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Stocked Continuous Bolts Gallery (3:4 Tactile Cards) */}
+      <section className="py-20 px-6 sm:px-10 lg:px-12 border-b border-[#CBC4B5] bg-surface">
         <div className="max-w-[1400px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
@@ -49,16 +167,25 @@ export default async function HomePage() {
                 Ready on the Okhla Cutting Table • 0.5m to 19.9m
               </span>
               <h2 className="font-serif text-fluid-h2 text-[#1C1A18]">
-                Open Single-Dye-Lot Bolts
+                Featured Single-Dye-Lot Bolts
               </h2>
             </div>
-            <Link
-              href="/fabrics"
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-pine hover:text-pineHover pb-1 border-b border-pine w-fit"
-            >
-              <span>Filter All {fabrics.length} Stocked Fabrics</span>
-              <ArrowRight size={14} />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/remnants"
+                className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#544E46] hover:text-pine"
+              >
+                <span>End-of-Bolt Remnants (&lt; 0.8m)</span>
+                <ArrowUpRight size={14} />
+              </Link>
+              <Link
+                href="/fabrics"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-pine hover:text-pineHover pb-1 border-b border-pine w-fit"
+              >
+                <span>Filter All {fabrics.length} Stocked Fabrics</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -69,72 +196,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. Cutting-Table Discipline (Desktop-Gated Motion) */}
+      {/* 4. Cutting-Table Discipline (Desktop-Gated Motion) */}
       <HomeAtelierProcessSection />
-
-      {/* 4. Active Categories Showcase (Zero-Stock Categories Auto-Hidden per F-04) */}
-      <section className="py-20 px-6 sm:px-10 lg:px-12 bg-canvas border-b border-[#CBC4B5]">
-        <div className="max-w-[1400px] mx-auto space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#59534B]">
-                Browse by Weave &amp; Fiber Family
-              </span>
-              <h2 className="font-serif text-fluid-h2 text-[#1C1A18]">
-                Stocked Textile Disciplines
-              </h2>
-            </div>
-            <Link
-              href="/remnants"
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#544E46] hover:text-pine"
-            >
-              <span>View End-of-Bolt Remnants (&lt; 0.8m)</span>
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {activeCategories.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                className="group rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] overflow-hidden flex flex-col hover-lift"
-              >
-                <div className="aspect-[16/10] bg-[#DDD8CD] overflow-hidden relative border-b border-[#CBC4B5]">
-                  <img
-                    src={cat.heroImage}
-                    alt={cat.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[10px] uppercase tracking-wider text-[#1C1A18] tabular-nums">
-                    {cat.activeBoltCount}{" "}
-                    {cat.activeBoltCount === 1 ? "bolt" : "bolts"} open
-                  </span>
-                </div>
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
-                  <div className="space-y-1.5">
-                    <h3 className="font-serif text-fluid-h4 text-[#1C1A18] group-hover:text-pine transition-colors">
-                      {cat.title}
-                    </h3>
-                    <p className="font-sans text-xs text-[#544E46] leading-relaxed">
-                      {cat.subtitle}
-                    </p>
-                  </div>
-                  <div className="pt-2 border-t border-[#CBC4B5] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-pine font-medium">
-                    <span>
-                      Explore {cat.activeProductCount}{" "}
-                      {cat.activeProductCount === 1 ? "Cloth" : "Cloths"}
-                    </span>
-                    <ArrowUpRight size={14} />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 5. Daylight Swatch Discovery Box (₹149 / ₹599, 100% Credited on 2m+) */}
       <SwatchPricingBanner />
@@ -231,7 +294,6 @@ export default async function HomePage() {
       {/* 7. Cutting-Table FAQ & Tailoring Journal */}
       <section className="py-20 px-6 sm:px-10 lg:px-12 bg-surface">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left: Concise High-Trust FAQ */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-2">
               <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#59534B]">
@@ -270,7 +332,6 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Right: Latest Tailoring Journal Articles */}
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-end justify-between gap-4">
               <div className="space-y-2">

@@ -6,6 +6,7 @@ import { EffectiveFxHydrator } from "@/components/HomeMotionSection";
 import { CATEGORY_EDITORIAL_DATA } from "@/data/categoryEditorial";
 import {
   getEffectiveUsdInrRate,
+  listActiveCategoriesWithStock,
   listPublishedFabrics,
 } from "@/lib/dal/catalog";
 
@@ -31,8 +32,9 @@ export default async function FabricsPage({ searchParams }: Props) {
   const queryParam =
     typeof resolvedParams.q === "string" ? resolvedParams.q : "";
 
-  const [allFabrics, effectiveUsdRate] = await Promise.all([
+  const [allFabrics, fabricCategories, effectiveUsdRate] = await Promise.all([
     listPublishedFabrics({ inStockOnly: true }),
+    listActiveCategoriesWithStock(),
     getEffectiveUsdInrRate(),
   ]);
 
@@ -84,6 +86,24 @@ export default async function FabricsPage({ searchParams }: Props) {
                 20.0m+ Sealed Wholesale Rolls: Mithila Enterprises ↗
               </a>
             </div>
+
+            <nav
+              aria-label="Dedicated fabric category pages"
+              className="pt-2 flex flex-wrap items-center gap-2"
+            >
+              {fabricCategories.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE6DD] border border-[#7A7165] font-mono text-xs text-[#1C1A18] hover:bg-[#1C1A18] hover:text-[#E6E2D8] transition-colors duration-150"
+                >
+                  <span>{cat.label}</span>
+                  <span className="text-[10px] opacity-70 tabular-nums">
+                    ({cat.activeBoltCount})
+                  </span>
+                </Link>
+              ))}
+            </nav>
           </div>
         </section>
       )}
