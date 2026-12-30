@@ -278,8 +278,8 @@ const fetchAllActiveProductsCached = unstable_cache(
 
     return { fabrics, remnants };
   },
-  ["catalog-active-products-bolts-v2"],
-  { revalidate: 3600, tags: ["catalog-availability", "remnants"] }
+  ["catalog-active-products-bolts-v3"],
+  { revalidate: 60, tags: ["catalog-availability", "remnants"] }
 );
 
 export const getEffectiveUsdInrRate = unstable_cache(
