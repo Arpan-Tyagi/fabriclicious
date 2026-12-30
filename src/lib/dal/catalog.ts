@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import {
   B2C_MAX_CUT_DM,
@@ -213,7 +214,7 @@ function mapProductRowToCatalogFabric(row: Record<string, unknown>): CatalogFabr
   };
 }
 
-const fetchAllActiveProductsCached = unstable_cache(
+const fetchAllActiveProductsCached = cache(
   async (): Promise<{
     fabrics: CatalogFabric[];
     remnants: RemnantPiece[];
@@ -234,6 +235,7 @@ const fetchAllActiveProductsCached = unstable_cache(
       .order("created_at", { ascending: false });
 
     if (error || !data) {
+      console.error("[catalog] Supabase products query failed:", error?.message || "no data");
       return { fabrics: [], remnants: [] };
     }
 
@@ -277,9 +279,7 @@ const fetchAllActiveProductsCached = unstable_cache(
     }
 
     return { fabrics, remnants };
-  },
-  ["catalog-active-products-bolts-v3"],
-  { revalidate: 60, tags: ["catalog-availability", "remnants"] }
+  }
 );
 
 export const getEffectiveUsdInrRate = unstable_cache(
