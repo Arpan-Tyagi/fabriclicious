@@ -98,9 +98,9 @@ test.describe("Fabriclicious Storefront — Perimeter, WCAG 2.2 AA, Catalog & Ch
 
     await page.goto("/fabrics");
     await expect(page.locator("h1")).toContainText("Continuous Bolts Catalog");
-    // Must list our 13 seeded active bolts across all 11 categories
+    // Must list our 35 seeded active bolts across all 11 categories
     await expect(
-      page.getByText(/of 13 certified single-bolt cloths/i)
+      page.getByText(/of 35 certified single-bolt cloths/i)
     ).toBeVisible();
 
     // Toggle currency to $ USD and length unit to yd
