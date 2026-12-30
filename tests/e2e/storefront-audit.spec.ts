@@ -136,6 +136,8 @@ test.describe("Fabriclicious Storefront — Perimeter, WCAG 2.2 AA, Catalog & Ch
     // WCAG 2.2 AA scan across /fabrics, /swatches, /remnants, /contact, /checkout, /about, and /journal
     for (const route of [
       "/fabrics",
+      "/category/linen",
+      "/category/fleece",
       "/swatches",
       "/remnants",
       "/contact",

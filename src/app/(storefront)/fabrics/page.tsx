@@ -95,10 +95,10 @@ export default async function FabricsPage({ searchParams }: Props) {
                 <Link
                   key={cat.slug}
                   href={`/category/${cat.slug}`}
-                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EAE6DD] border border-[#7A7165] font-mono text-xs text-[#1C1A18] hover:bg-[#1C1A18] hover:text-[#E6E2D8] transition-colors duration-150"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EAE6DD] border border-[#7A7165] font-mono text-xs text-[#1C1A18] hover:bg-[#1C1A18] hover:text-[#E6E2D8] transition-colors duration-150"
                 >
                   <span>{cat.label}</span>
-                  <span className="text-[10px] opacity-70 tabular-nums">
+                  <span className="text-[11px] opacity-75 tabular-nums">
                     ({cat.activeBoltCount})
                   </span>
                 </Link>

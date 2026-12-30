@@ -6,6 +6,7 @@ import { EffectiveFxHydrator } from "@/components/HomeMotionSection";
 import { CATEGORY_EDITORIAL_DATA } from "@/data/categoryEditorial";
 import {
   getEffectiveUsdInrRate,
+  listActiveCategoriesWithStock,
   listPublishedFabrics,
 } from "@/lib/dal/catalog";
 
@@ -83,11 +84,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const formattedName =
     editorial?.title || slug.charAt(0).toUpperCase() + slug.slice(1);
 
-  const [filteredProducts, effectiveUsdRate] = await Promise.all([
+  const [filteredProducts, allCategories, effectiveUsdRate] = await Promise.all([
     listPublishedFabrics({
       categorySlug: canonicalCategorySlug,
       inStockOnly: true,
     }),
+    listActiveCategoriesWithStock(),
     getEffectiveUsdInrRate(),
   ]);
 
@@ -172,27 +174,55 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
 
-      {/* Breadcrumb Bar */}
+      {/* Breadcrumb & Sibling Category Switcher Bar */}
       <div className="px-6 sm:px-10 lg:px-12 py-3.5 border-b border-[#CBC4B5] bg-[#EAE6DD]">
-        <nav
-          aria-label="Breadcrumb"
-          className="max-w-[1400px] mx-auto flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#59534B]"
-        >
-          <Link href="/" className="hover:text-[#1C1A18] transition-colors">
-            Home
-          </Link>
-          <span>/</span>
-          <Link
-            href="/fabrics"
-            className="hover:text-[#1C1A18] transition-colors"
+        <div className="max-w-[1400px] mx-auto flex flex-col gap-3">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#59534B]"
           >
-            Fabrics
-          </Link>
-          <span>/</span>
-          <span className="text-[#1C1A18] font-medium">
-            {currentEditorial.title}
-          </span>
-        </nav>
+            <Link href="/" className="hover:text-[#1C1A18] transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <Link
+              href="/fabrics"
+              className="hover:text-[#1C1A18] transition-colors"
+            >
+              Fabrics
+            </Link>
+            <span>/</span>
+            <span className="text-[#1C1A18] font-medium">
+              {currentEditorial.title}
+            </span>
+          </nav>
+
+          <nav
+            aria-label="Switch fabric category"
+            className="flex flex-wrap items-center gap-2 pt-1"
+          >
+            {allCategories.map((cat) => {
+              const isCurrent = cat.slug === canonicalCategorySlug;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/category/${cat.slug}`}
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={`min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border font-mono text-xs transition-colors duration-150 ${
+                    isCurrent
+                      ? "bg-[#1C1A18] text-[#E6E2D8] border-[#1C1A18] font-medium"
+                      : "bg-[#E6E2D8] text-[#1C1A18] border-[#7A7165] hover:bg-[#DDD8CD]"
+                  }`}
+                >
+                  <span>{cat.label}</span>
+                  <span className="text-[11px] opacity-75 tabular-nums">
+                    ({cat.activeBoltCount})
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
       </div>
 
       {/* Category Specification Header */}
