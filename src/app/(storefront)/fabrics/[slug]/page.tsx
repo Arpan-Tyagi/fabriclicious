@@ -161,6 +161,7 @@ export default async function ProductDetailPage({
               heroImageUrl={fabric.heroImageUrl}
               macroWeaveUrl={fabric.macroWeaveUrl}
               drapeImageUrl={fabric.drapeImageUrl}
+              lifestyleImageUrl={fabric.lifestyleImageUrl}
               drapeVideoUrl={fabric.drapeVideoUrl}
               usableWidthCm={fabric.usableWidthCm}
               gsm={fabric.gsm}

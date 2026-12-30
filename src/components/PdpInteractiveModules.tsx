@@ -11,18 +11,20 @@ interface PdpGalleryProps {
   heroImageUrl: string;
   macroWeaveUrl: string;
   drapeImageUrl: string;
+  lifestyleImageUrl?: string | null;
   drapeVideoUrl: string | null;
   usableWidthCm: number;
   gsm: number;
 }
 
-type AssetTab = "scale" | "macro" | "drape" | "video";
+type AssetTab = "scale" | "macro" | "drape" | "lifestyle" | "video";
 
 export function PdpVisualGallery({
   title,
   heroImageUrl,
   macroWeaveUrl,
   drapeImageUrl,
+  lifestyleImageUrl,
   drapeVideoUrl,
   usableWidthCm,
   gsm,
@@ -128,6 +130,26 @@ export function PdpVisualGallery({
             </motion.div>
           )}
 
+          {activeTab === "lifestyle" && lifestyleImageUrl && (
+            <motion.div
+              key="lifestyle"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full h-full relative border border-[#CBC4B5]"
+            >
+              <img
+                src={lifestyleImageUrl}
+                alt={`${title} — Fabric-in-Use editorial lifestyle shot`}
+                className="w-full h-full object-cover object-top"
+              />
+              <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
+                Fabric-in-Use Editorial • {gsm} GSM (±5%)
+              </div>
+            </motion.div>
+          )}
+
           {activeTab === "video" && drapeVideoUrl && (
             <motion.div
               key="video"
@@ -190,6 +212,19 @@ export function PdpVisualGallery({
         >
           03. Soft Drape
         </button>
+        {lifestyleImageUrl && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("lifestyle")}
+            className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+              activeTab === "lifestyle"
+                ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+                : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
+            }`}
+          >
+            04. Fabric-in-Use
+          </button>
+        )}
         {drapeVideoUrl && (
           <button
             type="button"
