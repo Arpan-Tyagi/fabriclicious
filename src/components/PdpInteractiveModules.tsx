@@ -16,7 +16,7 @@ interface PdpGalleryProps {
   gsm: number;
 }
 
-type AssetTab = "macro" | "drape" | "scale" | "video";
+type AssetTab = "scale" | "macro" | "drape" | "video";
 
 export function PdpVisualGallery({
   title,
@@ -27,7 +27,7 @@ export function PdpVisualGallery({
   usableWidthCm,
   gsm,
 }: PdpGalleryProps) {
-  const [activeTab, setActiveTab] = useState<AssetTab>("macro");
+  const [activeTab, setActiveTab] = useState<AssetTab>("scale");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
@@ -64,8 +64,8 @@ export function PdpVisualGallery({
               className="w-full h-full"
             >
               <MacroWeaveLoupe
-                imageSrc={heroImageUrl}
-                altText={`${title} — 5500K daylight flat-lay & 4× weave inspection`}
+                imageSrc={macroWeaveUrl || heroImageUrl}
+                altText={`${title} — 4× Canvas Weave Loupe Macro Tile`}
               />
             </motion.div>
           )}
@@ -100,8 +100,8 @@ export function PdpVisualGallery({
               className="w-full h-full relative border border-[#CBC4B5]"
             >
               <img
-                src={macroWeaveUrl || heroImageUrl}
-                alt={`${title} — scale and usable width reference`}
+                src={heroImageUrl}
+                alt={`${title} — Master Scale Flat-Lay`}
                 className="w-full h-full object-cover"
               />
               {/* Calibrated Centimeter Scale Overlay Reference */}
@@ -159,6 +159,17 @@ export function PdpVisualGallery({
       <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 font-mono text-[11px]">
         <button
           type="button"
+          onClick={() => setActiveTab("scale")}
+          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+            activeTab === "scale"
+              ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+              : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
+          }`}
+        >
+          01. Master Scale
+        </button>
+        <button
+          type="button"
           onClick={() => setActiveTab("macro")}
           className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
             activeTab === "macro"
@@ -166,7 +177,7 @@ export function PdpVisualGallery({
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
           }`}
         >
-          01. 4× Weave
+          02. 4× Weave
         </button>
         <button
           type="button"
@@ -177,18 +188,7 @@ export function PdpVisualGallery({
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
           }`}
         >
-          02. Daylight Drape
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("scale")}
-          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
-            activeTab === "scale"
-              ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
-              : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
-          }`}
-        >
-          03. cm Scale
+          03. Soft Drape
         </button>
         {drapeVideoUrl && (
           <button
@@ -200,7 +200,7 @@ export function PdpVisualGallery({
                 : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
             }`}
           >
-            04. Drape Clip
+            04. In-Use Clip
           </button>
         )}
       </div>
