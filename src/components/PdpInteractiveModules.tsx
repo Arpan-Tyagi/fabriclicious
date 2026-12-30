@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { MacroWeaveLoupe } from "@/components/MacroWeaveLoupe";
 import { usePreferencesStore } from "@/store/preferencesStore";
 import { formatLengthFromDm } from "@/lib/domain/orderPricing";
@@ -28,6 +29,7 @@ export function PdpVisualGallery({
 }: PdpGalleryProps) {
   const [activeTab, setActiveTab] = useState<AssetTab>("macro");
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (activeTab !== "video" || !videoRef.current) return;
@@ -51,76 +53,106 @@ export function PdpVisualGallery({
   return (
     <div className="space-y-4">
       <div className="aspect-[4/5] w-full bg-[#DDD8CD] relative overflow-hidden">
-        {activeTab === "macro" && (
-          <MacroWeaveLoupe
-            imageSrc={macroWeaveUrl || heroImageUrl}
-            altText={`${title} — 5500K daylight flat-lay & 4× weave inspection`}
-          />
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          {activeTab === "macro" && (
+            <motion.div
+              key="macro"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full h-full"
+            >
+              <MacroWeaveLoupe
+                imageSrc={heroImageUrl}
+                altText={`${title} — 5500K daylight flat-lay & 4× weave inspection`}
+              />
+            </motion.div>
+          )}
 
-        {activeTab === "drape" && (
-          <div className="w-full h-full relative border border-[#CBC4B5]">
-            { }
-            <img
-              src={drapeImageUrl || heroImageUrl}
-              alt={`${title} — natural daylight fall and fold recovery`}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
-              Natural Daylight Drape • {gsm} GSM (±5%)
-            </div>
-          </div>
-        )}
-
-        {activeTab === "scale" && (
-          <div className="w-full h-full relative border border-[#CBC4B5]">
-            { }
-            <img
-              src={heroImageUrl}
-              alt={`${title} — scale and usable width reference`}
-              className="w-full h-full object-cover"
-            />
-            {/* Calibrated Centimeter Scale Overlay Reference */}
-            <div className="absolute inset-x-4 bottom-4 bg-[#EAE6DD]/95 border border-[#7A7165] p-3 font-mono text-[11px] space-y-1.5">
-              <div className="flex justify-between text-[#1C1A18] font-medium">
-                <span>0 cm</span>
-                <span>5 cm</span>
-                <span>10 cm (Swatch Scale)</span>
-                <span>15 cm</span>
+          {activeTab === "drape" && (
+            <motion.div
+              key="drape"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full h-full relative border border-[#CBC4B5]"
+            >
+              <img
+                src={drapeImageUrl || heroImageUrl}
+                alt={`${title} — natural daylight fall and fold recovery`}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
+                Natural Daylight Drape • {gsm} GSM (±5%)
               </div>
-              <div className="h-2 border-t border-x border-[#1C1A18] flex justify-between">
-                {Array.from({ length: 16 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={`w-px bg-[#1C1A18] ${i % 5 === 0 ? "h-2" : "h-1"}`}
-                  />
-                ))}
-              </div>
-              <p className="text-[10px] text-[#544E46]">
-                Usable Stitchable Width (Panna): {usableWidthCm} cm (
-                {(usableWidthCm / 2.54).toFixed(1)} in) excluding selvedge pin-holes.
-              </p>
-            </div>
-          </div>
-        )}
+            </motion.div>
+          )}
 
-        {activeTab === "video" && drapeVideoUrl && (
-          <div className="w-full h-full relative border border-[#CBC4B5] bg-[#1C1A18]">
-            <video
-              ref={videoRef}
-              src={drapeVideoUrl}
-              poster={heroImageUrl}
-              muted
-              playsInline
-              loop
-              preload="none"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute bottom-4 left-4 bg-[#1C1A18]/90 text-[#E6E2D8] border border-[#7A7165] px-3 py-1.5 font-mono text-[11px]">
-              7s Natural-Light Drape Motion (Audio-Stripped)
-            </div>
-          </div>
-        )}
+          {activeTab === "scale" && (
+            <motion.div
+              key="scale"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full h-full relative border border-[#CBC4B5]"
+            >
+              <img
+                src={macroWeaveUrl || heroImageUrl}
+                alt={`${title} — scale and usable width reference`}
+                className="w-full h-full object-cover"
+              />
+              {/* Calibrated Centimeter Scale Overlay Reference */}
+              <div className="absolute inset-x-4 bottom-4 bg-[#EAE6DD]/95 border border-[#7A7165] p-3 font-mono text-[11px] space-y-1.5">
+                <div className="flex justify-between text-[#1C1A18] font-medium">
+                  <span>0 cm</span>
+                  <span>5 cm</span>
+                  <span>10 cm (Swatch Scale)</span>
+                  <span>15 cm</span>
+                </div>
+                <div className="h-2 border-t border-x border-[#1C1A18] flex justify-between">
+                  {Array.from({ length: 16 }).map((_, i) => (
+                    <span
+                      key={i}
+                      className={`w-px bg-[#1C1A18] ${i % 5 === 0 ? "h-2" : "h-1"}`}
+                    />
+                  ))}
+                </div>
+                <p className="text-[10px] text-[#544E46]">
+                  Usable Stitchable Width (Panna): {usableWidthCm} cm (
+                  {(usableWidthCm / 2.54).toFixed(1)} in) excluding selvedge pin-holes.
+                </p>
+              </div>
+            </motion.div>
+          )}
+
+          {activeTab === "video" && drapeVideoUrl && (
+            <motion.div
+              key="video"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full h-full relative border border-[#CBC4B5] bg-[#1C1A18]"
+            >
+              <video
+                ref={videoRef}
+                src={drapeVideoUrl}
+                poster={heroImageUrl}
+                muted
+                playsInline
+                loop
+                preload="none"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute bottom-4 left-4 bg-[#1C1A18]/90 text-[#E6E2D8] border border-[#7A7165] px-3 py-1.5 font-mono text-[11px]">
+                7s Natural-Light Drape Motion (Audio-Stripped)
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* 4-Asset Selector Strip */}
@@ -128,7 +160,7 @@ export function PdpVisualGallery({
         <button
           type="button"
           onClick={() => setActiveTab("macro")}
-          className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
+          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
             activeTab === "macro"
               ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
@@ -139,7 +171,7 @@ export function PdpVisualGallery({
         <button
           type="button"
           onClick={() => setActiveTab("drape")}
-          className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
+          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
             activeTab === "drape"
               ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
@@ -150,7 +182,7 @@ export function PdpVisualGallery({
         <button
           type="button"
           onClick={() => setActiveTab("scale")}
-          className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
+          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
             activeTab === "scale"
               ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
@@ -162,7 +194,7 @@ export function PdpVisualGallery({
           <button
             type="button"
             onClick={() => setActiveTab("video")}
-            className={`min-h-[44px] px-2.5 py-2 border text-left transition-colors ${
+            className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
               activeTab === "video"
                 ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
                 : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
