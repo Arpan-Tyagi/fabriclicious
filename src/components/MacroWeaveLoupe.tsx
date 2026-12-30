@@ -93,11 +93,11 @@ export function MacroWeaveLoupe({
     ctx.arc(mx, my, lr, 0, Math.PI * 2);
     ctx.clip();
 
-    // Fill warm limestone backing inside loupe aperture for clean edge sampling
-    ctx.fillStyle = "#DDD8CD";
+    // Fill warm linen backing inside loupe aperture for clean edge sampling
+    ctx.fillStyle = "#EAE6DD";
     ctx.fillRect(mx - lr, my - lr, lr * 2, lr * 2);
 
-    // Match CSS `object-contain` aspect-ratio letterboxing & true 4x on-screen magnification
+    // Match CSS `object-contain` aspect-ratio fit & true 4x on-screen magnification
     const natW = img.naturalWidth || img.width;
     const natH = img.naturalHeight || img.height;
     const containScale = Math.min(w / natW, h / natH);
@@ -201,7 +201,7 @@ export function MacroWeaveLoupe({
     <>
       <div
         ref={containerRef}
-        className="relative w-fit max-w-full overflow-hidden md:cursor-crosshair bg-[#DDD8CD] border border-[#CBC4B5]"
+        className="relative w-full h-full overflow-hidden md:cursor-crosshair bg-[#DDD8CD] border border-[#CBC4B5]"
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         onPointerMove={handlePointerMove}
@@ -211,7 +211,7 @@ export function MacroWeaveLoupe({
           src={imageSrc}
           alt={altText}
           crossOrigin="anonymous"
-          className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full select-none"
+          className="w-full h-full object-contain bg-[#EAE6DD] select-none"
         />
 
         <canvas

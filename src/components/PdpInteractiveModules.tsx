@@ -54,7 +54,7 @@ export function PdpVisualGallery({
 
   return (
     <div className="space-y-4">
-      <div className="w-full flex justify-center">
+      <div className="w-full h-[360px] sm:h-[440px] lg:h-[min(64vh,560px)] bg-[#EAE6DD] relative overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           {activeTab === "macro" && (
             <motion.div
@@ -63,7 +63,7 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="w-fit max-w-full"
+              className="w-full h-full"
             >
               <MacroWeaveLoupe
                 imageSrc={macroWeaveUrl || heroImageUrl}
@@ -79,14 +79,14 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="relative w-fit max-w-full bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden"
+              className="w-full h-full relative border border-[#CBC4B5]"
             >
               <img
                 src={drapeImageUrl || heroImageUrl}
                 alt={`${title} — natural daylight fall and fold recovery`}
-                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
+                className="w-full h-full object-contain bg-[#EAE6DD]"
               />
-              <div className="absolute bottom-3 left-3 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
+              <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
                 Natural Daylight Drape • {gsm} GSM (±5%)
               </div>
             </motion.div>
@@ -99,13 +99,34 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="relative w-fit max-w-full bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden"
+              className="w-full h-full relative border border-[#CBC4B5]"
             >
               <img
                 src={heroImageUrl}
                 alt={`${title} — Master Scale Flat-Lay`}
-                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
+                className="w-full h-full object-contain bg-[#EAE6DD]"
               />
+              {/* Calibrated Centimeter Scale Overlay Reference */}
+              <div className="absolute inset-x-4 bottom-4 bg-[#EAE6DD]/95 border border-[#7A7165] p-3 font-mono text-[11px] space-y-1.5">
+                <div className="flex justify-between text-[#1C1A18] font-medium">
+                  <span>0 cm</span>
+                  <span>5 cm</span>
+                  <span>10 cm (Swatch Scale)</span>
+                  <span>15 cm</span>
+                </div>
+                <div className="h-2 border-t border-x border-[#1C1A18] flex justify-between">
+                  {Array.from({ length: 16 }).map((_, i) => (
+                    <span
+                      key={i}
+                      className={`w-px bg-[#1C1A18] ${i % 5 === 0 ? "h-2" : "h-1"}`}
+                    />
+                  ))}
+                </div>
+                <p className="text-[10px] text-[#544E46]">
+                  Usable Stitchable Width (Panna): {usableWidthCm} cm (
+                  {(usableWidthCm / 2.54).toFixed(1)} in) excluding selvedge pin-holes.
+                </p>
+              </div>
             </motion.div>
           )}
 
@@ -116,14 +137,14 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="relative w-fit max-w-full bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden"
+              className="w-full h-full relative border border-[#CBC4B5]"
             >
               <img
                 src={lifestyleImageUrl}
                 alt={`${title} — Fabric-in-Use editorial lifestyle shot`}
-                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
+                className="w-full h-full object-contain bg-[#EAE6DD]"
               />
-              <div className="absolute bottom-3 left-3 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
+              <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
                 Fabric-in-Use Editorial • {gsm} GSM (±5%)
               </div>
             </motion.div>
@@ -136,7 +157,7 @@ export function PdpVisualGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="relative w-fit max-w-full bg-[#1C1A18] border border-[#CBC4B5] overflow-hidden"
+              className="w-full h-full relative border border-[#CBC4B5] bg-[#1C1A18]"
             >
               <video
                 ref={videoRef}
@@ -146,9 +167,9 @@ export function PdpVisualGallery({
                 playsInline
                 loop
                 preload="none"
-                className="block max-h-[min(62dvh,560px)] w-auto h-auto max-w-full"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-3 left-3 bg-[#1C1A18]/90 text-[#E6E2D8] border border-[#7A7165] px-3 py-1.5 font-mono text-[11px]">
+              <div className="absolute bottom-4 left-4 bg-[#1C1A18]/90 text-[#E6E2D8] border border-[#7A7165] px-3 py-1.5 font-mono text-[11px]">
                 7s Natural-Light Drape Motion (Audio-Stripped)
               </div>
             </motion.div>

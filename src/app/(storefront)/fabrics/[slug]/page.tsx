@@ -155,7 +155,7 @@ export default async function ProductDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Module 1: 4-Asset Visual Gallery + Calibration Note */}
-          <div className="lg:col-span-6 lg:sticky lg:top-24">
+          <div className="lg:col-span-6 lg:sticky lg:top-[128px]">
             <PdpVisualGallery
               title={fabric.title}
               heroImageUrl={fabric.heroImageUrl}
