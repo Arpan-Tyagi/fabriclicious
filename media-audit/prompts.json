@@ -1,0 +1,172 @@
+{
+  "pipeline": "gemini-nano-banana-3",
+  "mode": "2k-batch-api",
+  "global_studio_standard": {
+    "lighting": "Calibrated 5500K neutral daylight softbox illumination, zero harsh yellow cast, zero blue-white clinical clipping, soft directional shadows",
+    "surface": "Pale natural matte light oak tabletop (#D8C7AF to #C8B59A) matching #E6E2D8 / #F7F5F0 warm linen alabaster UI canvas",
+    "color_profile": "sRGB IEC61966-2.1 embedded ICC",
+    "negative_constraints": "NO watermarks, NO Gemini sparkle icon, NO logos, NO text overlays, NO plastic/waxy sheen, NO HDR/neon oversaturation, NO mutated fingers or extra limbs, NO garbled/repeated ruler digits, NO European stone cottage clichés, NO jewelry boxes or coffee mugs"
+  },
+  "jobs": [
+    {
+      "sku_id": "FAB-TWL-185-PTW",
+      "slot_type": "scale_flat_lay",
+      "output_filename": "fab-twl-185-ptw-01-scale-flatlay.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "2048x1536",
+      "prompt": "Strictly orthogonal 90-degree overhead flat-lay studio photograph of folded 100% cotton diagonal twill fabric (185 GSM) featuring the exact patchwork motif of marigold checks, olive botanical paisleys, sky-blue geometric medallions, terracotta rust blocks, and fine blue-ivory stripes (42 cm full repeat). Centered neatly on a pale matte natural light oak tabletop with equal clean oak margins on top, left, right, and bottom, and one soft natural bottom fold edge. Place a crisp, straight, flat horizontal stainless-steel centimeter measuring tape along the lower third spanning completely from 0 cm at the left fabric selvedge to 33 cm on the right, with every integer digit 1 through 33 razor-sharp, evenly spaced, accurately legible, and uncut inside the frame. Neutral 5500K diffused daylight, authentic matte cotton twill grain, sRGB color fidelity. Zero watermarks, zero sparkles, zero text labels, zero shadows obscuring tape digits."
+    },
+    {
+      "sku_id": "FAB-TWL-185-PTW",
+      "slot_type": "macro_loupe_tile",
+      "output_filename": "fab-twl-185-ptw-02-macro-2400.webp",
+      "aspect_ratio": "1:1",
+      "resolution": "2400x2400",
+      "prompt": "Ultra-sharp top-down orthographic macro textile photograph of 100% cotton printed twill (185 GSM) showing crisp diagonal 2/1 twill weave ridges, individual twisted matte cotton warp and weft yarns, and authentic ink-soaked screen/digital print registration across the marigold check, olive floral, sky-blue medallion, and terracotta patchwork boundary. Flat edge-to-edge focus across the entire frame (f/11 focus-stacked macro), zero shallow-depth blur, neutral 5500K daylight, true matte cotton surface. Zero watermarks, zero sparkles, zero folds, zero perspective tilt."
+    },
+    {
+      "sku_id": "FAB-TWL-185-PTW",
+      "slot_type": "editorial_drape",
+      "output_filename": "fab-twl-185-ptw-03-soft-drape.webp",
+      "aspect_ratio": "4:5",
+      "resolution": "1600x2000",
+      "prompt": "Standardized editorial studio photograph of 100% cotton patchwork-print twill (185 GSM) resting in gentle, gravity-accurate natural folds on the right two-thirds of a pale matte natural light oak tabletop (#D4C3AA), leaving a clean strip of pale oak grain along the left edge. Exact print fidelity (marigold checks, olive paisley, sky-blue medallions, terracotta rust, fine stripes). Soft diffused 5500K window daylight from the left, crisp natural matte weave texture, zero plastic sheen, zero honey-orange color cast, zero watermarks."
+    },
+    {
+      "sku_id": "FAB-TWL-185-PTW",
+      "slot_type": "fabric_in_use_lifestyle",
+      "output_filename": "fab-twl-185-ptw-04-in-use.webp",
+      "aspect_ratio": "4:5",
+      "resolution": "1600x2000",
+      "prompt": "Natural daylight editorial lookbook photograph inside a serene, modern New Delhi lime-plaster studio with warm limestone flooring, subtle brass accents, and potted indoor ficus (zero European stone archways). An Indian female model in her late 20s wearing a relaxed tailored chore jacket sewn from 185 GSM patchwork-print cotton twill (marigold checks, olive paisley, sky-blue medallions, terracotta rust, fine stripes), styled over ecru linen trousers. Natural relaxed posture with anatomically accurate hands resting loosely at her side or pocket edge. Authentic soft matte cotton folds, 5500K natural window light, sRGB color fidelity, zero AI sheen, zero watermarks."
+    },
+    {
+      "sku_id": "FAB-FLN-175-OBR",
+      "slot_type": "scale_flat_lay",
+      "output_filename": "fab-fln-175-obr-01-scale-flatlay.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "2048x1536",
+      "prompt": "Strictly orthogonal 90-degree overhead flat-lay studio photograph of folded 100% brushed cotton flannel (175 GSM) printed with cornflower blue blossoms, rose-pink flower clusters, and olive green stems on a deep obsidian matte ground (24 cm repeat). Centered neatly on a pale matte natural light oak tabletop with equal clean oak margins on top, left, right, and bottom, and one soft natural bottom fold edge. Place a crisp, straight, flat horizontal stainless-steel centimeter measuring tape along the lower third spanning completely from 0 cm at the left fabric selvedge to 33 cm on the right, every integer digit 1 through 33 razor-sharp, evenly spaced, accurately legible, and uncut inside the frame. Neutral 5500K daylight revealing subtle brushed cotton nap. Zero watermarks, zero sparkles, zero text overlays."
+    },
+    {
+      "sku_id": "FAB-FLN-175-OBR",
+      "slot_type": "macro_loupe_tile",
+      "output_filename": "fab-fln-175-obr-02-macro-2400.webp",
+      "aspect_ratio": "1:1",
+      "resolution": "2400x2400",
+      "prompt": "Ultra-sharp top-down orthographic macro textile photograph of 100% brushed cotton flannel (175 GSM) printed with cornflower blue, rose-pink, and olive botanical motifs on deep obsidian matte cotton. Clearly show fine softly-napped cotton fibers raised over the plain weave grid, ink absorbed into the matte fuzzy surface, zero sheen. Edge-to-edge tack-sharp focus across the entire frame (f/11 focus-stacked), neutral 5500K diffused daylight, zero watermarks, zero sparkles."
+    },
+    {
+      "sku_id": "FAB-FLN-175-OBR",
+      "slot_type": "editorial_drape",
+      "output_filename": "fab-fln-175-obr-03-soft-drape.webp",
+      "aspect_ratio": "4:5",
+      "resolution": "1600x2000",
+      "prompt": "Standardized editorial studio photograph of 100% brushed cotton flannel (175 GSM) with obsidian floral print (cornflower blue, rose-pink, olive stems) arranged in soft natural gravity-accurate folds across the right two-thirds of a pale matte natural light oak tabletop (#D4C3AA), clean strip of pale oak visible on left margin. Neutral 5500K daylight showing soft matte brushed finish, zero glossy highlights, zero honey-yellow color drift, zero watermarks."
+    },
+    {
+      "sku_id": "FAB-FLN-175-OBR",
+      "slot_type": "fabric_in_use_lifestyle",
+      "output_filename": "fab-fln-175-obr-04-in-use.webp",
+      "aspect_ratio": "4:5",
+      "resolution": "1600x2000",
+      "prompt": "Natural daylight editorial lookbook photograph in a calm, contemporary New Delhi warm-limestone courtyard studio with soft plastered walls and subtle terracotta planter (no European stone village backdrop). An Indian female model in her late 20s wearing a square-neck puff-sleeve midi dress tailored from 175 GSM brushed cotton flannel in the obsidian ground floral print (cornflower blue, rose-pink, olive stems). Carrying a simple woven cane tote, natural relaxed hands with accurate five-finger anatomy. Authentic matte brushed cotton drape, 5500K daylight, zero watermarks, zero HDR oversaturation."
+    },
+    {
+      "sku_id": "CAT-LINEN",
+      "slot_type": "category_tile",
+      "output_filename": "cat_linen.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: soft natural drape folds of undyed oatmeal 100% pure flax linen (185 GSM) resting on pale matte light oak wood, crisp visible slub plain-weave texture and subtle flax flecks, diffused 5500K neutral daylight, zero props, zero text, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-COTTON",
+      "slot_type": "category_tile",
+      "output_filename": "cat_cotton.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: soft natural drape folds of raw ivory 100% combed long-staple cotton poplin (145 GSM) resting on pale matte light oak wood, ultra-crisp fine balanced plain weave, diffused 5500K neutral daylight, zero cardboard labels, zero brick loft clutter, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-VISCOSE",
+      "slot_type": "category_tile",
+      "output_filename": "cat_viscose.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: fluid cascading folds of warm champagne-olive regenerated wood-pulp viscose twill (155 GSM) resting on pale matte light oak wood, soft satin-matte liquid drape, diffused 5500K neutral daylight, NO human model, zero props, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-FLANNEL",
+      "slot_type": "category_tile",
+      "output_filename": "cat_flannel.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: soft layered folds of warm sandstone-heather double-brushed 100% cotton flannel (210 GSM) resting on pale matte light oak wood, visible velvety matte brushed nap, diffused 5500K neutral daylight, zero props, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-CORDUROY",
+      "slot_type": "category_tile",
+      "output_filename": "cat_corduroy.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: softly folded 8-wale pure cotton corduroy (310 GSM) in muted raw umber taupe resting on pale matte light oak wood, crisp uniform vertical cut-pile wales, neutral 5500K daylight without yellow sepia cast, zero props, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-TWILL",
+      "slot_type": "category_tile",
+      "output_filename": "cat_twill.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: structured soft fold of warm limestone-khaki 3/1 combed cotton chino twill (275 GSM) resting on pale matte light oak wood, crisp 45-degree diagonal twill ridges, neutral 5500K diffused daylight, zero props, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-SUEDE",
+      "slot_type": "category_tile",
+      "output_filename": "cat_suede.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: draped sheet of stone-taupe matte microfiber apparel suede (320 GSM) resting in gentle plush folds on pale matte light oak wood, showing soft brushed nap finger-mark shading, NO jewelry box, NO brass clasp, NO props, neutral 5500K daylight, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-VELVET",
+      "slot_type": "category_tile",
+      "output_filename": "cat_velvet.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: soft sculpted folds of deep botanical pine-green pure cotton pile velvet (350 GSM) resting on pale matte light oak wood, rich luminous highlights retaining clear mid-tone pile texture (never crushed pitch black), neutral 5500K daylight, zero props, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-WOOL",
+      "slot_type": "category_tile",
+      "output_filename": "cat_wool.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: neatly folded woven worsted merino wool suiting (280 GSM) in soft slate-charcoal heather resting on pale matte light oak wood, crisp flat smooth 2/2 twill suiting weave (NOT chunky cable knit yarn, NOT rope), neutral 5500K daylight, zero props, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-FLEECE",
+      "slot_type": "category_tile",
+      "output_filename": "cat_fleece.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: softly folded boiled pure merino wool fleece (390 GSM) in warm oat-heather resting on pale matte light oak wood, dense non-fraying felted surface with clean straight-cut edge visible, NO chair, NO coffee mug, NO Alpine cabin backdrop, neutral 5500K daylight, zero watermarks."
+    },
+    {
+      "sku_id": "CAT-TWEED",
+      "slot_type": "category_tile",
+      "output_filename": "cat_tweed.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Unified studio category tile: softly folded heavyweight pure virgin wool herringbone tweed (450 GSM) in warm peat brown, oat, and charcoal flecks resting on pale matte light oak wood, evenly lit crisp textured weave without dark crushed shadows, neutral 5500K daylight, zero props, zero watermarks."
+    },
+    {
+      "sku_id": "BRAND-ABOUT-STUDIO",
+      "slot_type": "editorial_studio_banner",
+      "output_filename": "about-okhla-cutting-table.webp",
+      "aspect_ratio": "4:3",
+      "resolution": "1600x1200",
+      "prompt": "Warm sunlit documentary editorial photograph of a modern textile cutting studio in Okhla, New Delhi: long pale light-oak cutting table with unrolled bolts of natural oatmeal linen, indigo cotton twill, and stacked dye-lot fabric swatches alongside forged steel tailor shears and a straight brass yardstick. Soft neutral 5500K window light streaming through simple industrial steel-framed windows, warm plaster walls, calm authentic craft atmosphere (zero black-and-white European cottage looms, zero people, zero text, zero watermarks)."
+    }
+  ]
+}

@@ -48,6 +48,9 @@ export default function AboutStudioPage() {
             <img
               src="/vintage_loom.jpg"
               alt="Woven natural cloth inspection on the cutting table"
+              width={1024}
+              height={1024}
+              fetchPriority="high"
               className="w-full h-full object-cover"
             />
           </div>

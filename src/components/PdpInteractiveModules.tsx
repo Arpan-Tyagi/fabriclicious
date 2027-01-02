@@ -52,9 +52,18 @@ export function PdpVisualGallery({
     return () => io.disconnect();
   }, [activeTab]);
 
+  const aspectClass =
+    activeTab === "scale"
+      ? "aspect-[4/3] max-h-[68vh]"
+      : activeTab === "macro"
+        ? "aspect-square max-h-[68vh]"
+        : "aspect-[4/5] max-h-[70vh]";
+
   return (
     <div className="space-y-4">
-      <div className="w-full h-[360px] sm:h-[440px] lg:h-[min(64vh,560px)] bg-[#EAE6DD] relative overflow-hidden">
+      <div
+        className={`w-full ${aspectClass} bg-[#EAE6DD] relative overflow-hidden transition-[aspect-ratio] duration-200`}
+      >
         <AnimatePresence mode="wait" initial={false}>
           {activeTab === "macro" && (
             <motion.div
@@ -156,8 +165,8 @@ export function PdpVisualGallery({
         </AnimatePresence>
       </div>
 
-      {/* 4-Asset Selector Strip */}
-      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 font-mono text-[11px]">
+      {/* 4-Asset Selector Strip (balanced 2x2 on mobile, 4-across on desktop) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px]">
         <button
           type="button"
           onClick={() => setActiveTab("scale")}

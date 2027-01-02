@@ -63,6 +63,9 @@ export function CategoryEditorial({ data }: CategoryEditorialProps) {
                 <img
                   src={data.heroImage}
                   alt={`${data.title} — Single-Bolt Weave Inspection`}
+                  width={1200}
+                  height={896}
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[10px] uppercase tracking-wider flex items-center justify-between">

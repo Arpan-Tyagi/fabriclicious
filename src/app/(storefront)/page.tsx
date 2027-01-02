@@ -89,6 +89,8 @@ export default async function HomePage() {
                       <img
                         src={cat.heroImage}
                         alt={`${cat.title} — ${cat.label} Fabrics`}
+                        width={1200}
+                        height={896}
                         loading="eager"
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
@@ -149,6 +151,8 @@ export default async function HomePage() {
                       <img
                         src={cat.heroImage}
                         alt={`${cat.title} — ${cat.label} Fabrics`}
+                        width={1200}
+                        height={896}
                         loading={idx < 4 ? "eager" : "lazy"}
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"

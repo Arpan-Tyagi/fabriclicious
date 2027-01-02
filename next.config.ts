@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/archive",
+        destination: "/fabrics",
+        permanent: true,
+      },
+      {
+        source: "/products/:slug",
+        destination: "/fabrics/:slug",
+        permanent: true,
+      },
+      {
         source: "/category/pure-linen",
         destination: "/category/linen",
         permanent: true,

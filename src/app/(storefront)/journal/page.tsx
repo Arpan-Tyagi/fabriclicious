@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JournalCover } from "@/components/JournalCover";
 import { listPublishedJournalArticles } from "@/lib/domain/journalArchive";
 
 export const metadata: Metadata = {
@@ -58,10 +59,20 @@ export default async function StorefrontJournalPage({
         {featured && (
           <Link
             href={`/journal/${featured.slug}`}
-            className="block bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors p-6 md:p-10"
+            className="block bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors p-6 md:p-8 rounded-2xl"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8 space-y-3">
+              <div className="lg:col-span-6">
+                <JournalCover
+                  slug={featured.slug}
+                  title={featured.title}
+                  category={featured.category}
+                  readTime={featured.readTime}
+                  variant="featured"
+                />
+              </div>
+
+              <div className="lg:col-span-6 space-y-3">
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#59534B] tabular-nums">
                   <span>{featured.publishDate}</span>
                   <span>•</span>
@@ -75,20 +86,9 @@ export default async function StorefrontJournalPage({
                 <p className="text-sm text-[#544E46] leading-relaxed max-w-2xl">
                   {featured.excerpt}
                 </p>
-                <span className="inline-block pt-2 font-mono text-xs uppercase tracking-wider text-[#5C4D3E]">
+                <span className="inline-block pt-2 font-mono text-xs uppercase tracking-wider text-[#5C4D3E] font-medium">
                   Read Full Guide &rarr;
                 </span>
-              </div>
-
-              <div className="lg:col-span-4 bg-[#DDD8CD] border border-[#CBC4B5] p-6 space-y-2">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#59534B]">
-                  Cutting Table Note
-                </p>
-                <p className="font-serif italic text-xl text-[#1C1A18]">
-                  &ldquo;Measure usable width inside the selvedges, pre-wash for
-                  relaxation shrinkage, and match needle point to weave
-                  density.&rdquo;
-                </p>
               </div>
             </div>
           </Link>
@@ -130,20 +130,24 @@ export default async function StorefrontJournalPage({
               <Link
                 key={article.slug}
                 href={`/journal/${article.slug}`}
-                className="bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors p-6 flex flex-col justify-between space-y-4"
+                className="group bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors p-4 rounded-2xl flex flex-col justify-between space-y-4"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-3">
+                  <JournalCover
+                    slug={article.slug}
+                    title={article.title}
+                    category={article.category}
+                    readTime={article.readTime}
+                    variant="card"
+                  />
                   <div className="flex items-center justify-between font-mono text-[11px] text-[#59534B] tabular-nums">
                     <span>{article.publishDate}</span>
                     <span>{article.readTime}</span>
                   </div>
-                  <span className="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#DDD8CD] text-[#544E46] border border-[#CBC4B5]">
-                    {article.category}
-                  </span>
-                  <h3 className="font-serif text-xl text-[#1C1A18] leading-snug">
+                  <h3 className="font-serif text-xl text-[#1C1A18] group-hover:text-pine transition-colors leading-snug">
                     {article.title}
                   </h3>
-                  <p className="text-xs text-[#544E46] leading-relaxed line-clamp-3">
+                  <p className="text-xs text-[#544E46] leading-relaxed line-clamp-2">
                     {article.excerpt}
                   </p>
                 </div>

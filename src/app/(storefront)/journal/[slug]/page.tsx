@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JournalCover } from "@/components/JournalCover";
 import {
   getPublishedJournalArticleBySlug,
   listPublishedJournalArticles,
@@ -185,6 +186,14 @@ export default async function JournalDetailPage({
           <p className="font-serif italic text-lg sm:text-xl text-[#544E46] leading-relaxed bg-[#DDD8CD] border border-[#CBC4B5] p-5">
             {article.excerpt}
           </p>
+
+          <JournalCover
+            slug={article.slug}
+            title={article.title}
+            category={article.category}
+            readTime={article.readTime}
+            variant="hero"
+          />
         </header>
 
         <div className="space-y-5 text-base text-[#1C1A18] leading-relaxed">
