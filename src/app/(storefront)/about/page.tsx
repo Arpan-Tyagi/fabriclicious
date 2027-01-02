@@ -47,9 +47,9 @@ export default function AboutStudioPage() {
             { }
             <img
               src="/vintage_loom.webp"
-              alt="Woven natural cloth inspection on the cutting table"
-              width={1024}
-              height={768}
+              alt="Sunlit Okhla, New Delhi cutting table with unrolled linen and indigo cotton twill bolts, forged steel shears, and stacked dye-lot swatches"
+              width={1200}
+              height={900}
               fetchPriority="high"
               className="w-full h-full object-cover"
             />
