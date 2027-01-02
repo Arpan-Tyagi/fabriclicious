@@ -7,6 +7,7 @@ import {
   StockedBoltCard,
   SwatchPricingBanner,
 } from "@/components/HomeMotionSection";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import {
   getEffectiveUsdInrRate,
   listActiveCategoriesWithStock,
@@ -47,7 +48,7 @@ export default async function HomePage() {
       >
         <div className="max-w-[1400px] mx-auto space-y-10">
           {/* Section Header — Exact Typography & Link Grammar Used Across Storefront */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium block">
                 Browse by Weave &amp; Fiber Family • {fabricCategories.length}{" "}
@@ -70,10 +71,15 @@ export default async function HomePage() {
               <span>Filter All {fabrics.length} Stocked Cloths</span>
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
-          </div>
+          </ScrollReveal>
 
           {/* 12-Cell Balanced Grid: Card 01 spans 2 columns (2 + 10 = 12 cells -> 6x2 on sm, 4x3 on md, 3x4 on lg with zero orphan gaps) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <ScrollReveal
+            staggerSelector="a"
+            stagger={0.04}
+            yOffset={16}
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+          >
             {fabricCategories.map((cat, idx) => {
               const indexTag = String(idx + 1).padStart(2, "0");
               const isLeadCard = idx === 0;
@@ -191,14 +197,14 @@ export default async function HomePage() {
                 </Link>
               );
             })}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* 3. Stocked Continuous Bolts Gallery (bg-canvas #E6E2D8) */}
       <section className="py-20 px-6 sm:px-10 lg:px-12 border-b border-[#CBC4B5] bg-canvas">
         <div className="max-w-[1400px] mx-auto space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium">
                 Ready on the Okhla Cutting Table • 0.5m to 19.9m
@@ -223,13 +229,17 @@ export default async function HomePage() {
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ScrollReveal
+            staggerSelector=".bolt-card"
+            stagger={0.06}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {featuredBolts.map((fabric) => (
               <StockedBoltCard key={fabric.id} fabric={fabric} />
             ))}
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -237,12 +247,14 @@ export default async function HomePage() {
       <HomeAtelierProcessSection />
 
       {/* 5. Daylight Swatch Discovery Box (Dark Umber #1C1A18) */}
-      <SwatchPricingBanner />
+      <ScrollReveal yOffset={16}>
+        <SwatchPricingBanner />
+      </ScrollReveal>
 
       {/* 6. Retail (0.5m–19.9m) vs. Mithila Enterprises Wholesale (20m+) (bg-canvas #E6E2D8) */}
       <section className="py-20 px-6 sm:px-10 lg:px-12 bg-canvas border-b border-[#CBC4B5]">
         <div className="max-w-[1400px] mx-auto space-y-10">
-          <div className="max-w-2xl space-y-2.5">
+          <ScrollReveal className="max-w-2xl space-y-2.5">
             <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium">
               Fabriclicious × Mithila Enterprises (Est. 1984)
             </span>
@@ -255,9 +267,13 @@ export default async function HomePage() {
               directly into factory-sealed wholesale rolls when scaling
               production.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ScrollReveal
+            staggerSelector="> div"
+            stagger={0.07}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
             <div className="rounded-2xl bg-[#EAE6DD] border border-[#CBC4B5] p-7 flex flex-col justify-between space-y-6">
               <div className="space-y-3">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[#59534B]">
@@ -324,13 +340,17 @@ export default async function HomePage() {
                 Visit mithilaenterprises.co.in ↗
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* 7. Cutting-Table FAQ & Tailoring Journal (bg-surface #DDD8CD) */}
       <section className="py-20 px-6 sm:px-10 lg:px-12 bg-surface">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <ScrollReveal
+          staggerSelector="> div"
+          stagger={0.09}
+          className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12"
+        >
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-2">
               <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#59534B]">
@@ -408,7 +428,7 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

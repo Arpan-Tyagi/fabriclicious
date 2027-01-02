@@ -7,6 +7,7 @@ interface BrandLogoProps {
   imgClassName?: string;
   variant?: "full" | "horizontal" | "rosette-only" | "stacked";
   theme?: "light" | "dark";
+  showTagline?: boolean;
 }
 
 export function BrandLogo({
@@ -14,58 +15,94 @@ export function BrandLogo({
   imgClassName = "",
   variant = "horizontal",
   theme = "light",
+  showTagline = false,
 }: BrandLogoProps) {
+  const isDark = theme === "dark";
+  const rosetteSrc = isDark
+    ? "/images/logo-rosette-light.svg"
+    : "/images/logo-rosette.svg";
+  const wordmarkColor = isDark ? "text-[#EAE6DD]" : "text-[#1C1A18]";
+  const taglineColor = isDark ? "text-[#CBC4B5]" : "text-[#59534B]";
+
   if (variant === "rosette-only") {
     return (
-      <div className={`inline-flex items-center ${className}`}>
-        <div className="brand-logo-motion relative shrink-0 flex items-center justify-center cursor-pointer transition-transform duration-200 ease-atelier-out hover:rotate-12">
+      <span className={`inline-flex items-center ${className}`}>
+        <span className="brand-logo-motion relative shrink-0 inline-flex items-center justify-center transition-transform duration-200 ease-atelier-out hover:rotate-12 motion-reduce:transition-none motion-reduce:hover:rotate-0">
           <img
-            src="/images/logo-rosette.svg"
-            alt="Fabriclicious Rosette Emblem"
-            className={imgClassName || "w-8 h-8 sm:w-9 sm:h-9 object-contain"}
+            src={rosetteSrc}
+            alt="Fabriclicious"
+            width={40}
+            height={40}
+            className={imgClassName || "w-9 h-9 object-contain"}
           />
-        </div>
-      </div>
+        </span>
+      </span>
     );
   }
 
   if (variant === "stacked") {
     return (
-      <div className={`inline-flex items-center justify-center ${className}`}>
-        <div className="brand-logo-motion relative shrink-0 flex items-center justify-center cursor-pointer transition-transform duration-200 ease-atelier-out hover:scale-[1.02]">
-          <img
-            src="/images/logo_logo.svg"
-            alt="Fabriclicious"
-            className={imgClassName || "w-24 h-24 sm:w-32 sm:h-32 object-contain"}
-          />
-        </div>
-      </div>
+      <span
+        className={`group inline-flex flex-col items-center justify-center gap-3 ${className}`}
+      >
+        <img
+          src={rosetteSrc}
+          alt=""
+          aria-hidden="true"
+          width={96}
+          height={96}
+          className={
+            imgClassName ||
+            "w-20 h-20 sm:w-24 sm:h-24 object-contain transition-transform duration-200 ease-atelier-out group-hover:rotate-6 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+          }
+        />
+        <span className="flex flex-col items-center leading-none gap-1.5">
+          <span
+            className={`font-serif text-3xl sm:text-4xl tracking-[-0.02em] font-normal ${wordmarkColor}`}
+          >
+            Fabriclicious
+          </span>
+          <span
+            className={`font-mono text-[10px] uppercase tracking-[0.22em] ${taglineColor}`}
+          >
+            Natural Fabrics · Est. 1984
+          </span>
+        </span>
+      </span>
     );
   }
 
-  const logoFile =
-    theme === "dark"
-      ? "/images/logo-horizontal-light.svg"
-      : "/images/logo-horizontal.svg";
-
-  const themeClasses =
-    theme === "dark"
-      ? "opacity-90"
-      : "drop-shadow-sm mix-blend-multiply opacity-90";
-
   return (
-    <div className={`inline-flex items-center ${className}`}>
-      <div className="brand-logo-motion relative shrink-0 flex items-center justify-center cursor-pointer transition-transform duration-200 ease-atelier-out hover:scale-[1.02]">
-        <img
-          src={logoFile}
-          alt="Fabriclicious - Premium Fabric Store"
-          className={
-            imgClassName ||
-            `h-10 sm:h-12 md:h-14 w-auto max-w-[260px] sm:max-w-[320px] object-contain ${themeClasses}`
-          }
-        />
-      </div>
-    </div>
+    <span className={`group inline-flex items-center gap-2.5 sm:gap-3 ${className}`}>
+      <img
+        src={rosetteSrc}
+        alt=""
+        aria-hidden="true"
+        width={44}
+        height={44}
+        className={
+          imgClassName ||
+          "h-9 w-9 md:h-10 md:w-10 shrink-0 object-contain transition-transform duration-200 ease-atelier-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
+        }
+      />
+      <span className="flex flex-col justify-center leading-none">
+        <span
+          className={`font-serif tracking-[-0.02em] font-normal whitespace-nowrap ${
+            showTagline
+              ? "text-[1.45rem] sm:text-[1.6rem]"
+              : "text-[1.35rem] sm:text-[1.5rem]"
+          } ${wordmarkColor}`}
+        >
+          Fabriclicious
+        </span>
+        {showTagline && (
+          <span
+            className={`font-mono text-[9.5px] uppercase tracking-[0.2em] mt-1 whitespace-nowrap ${taglineColor}`}
+          >
+            Natural Fabrics · Est. 1984
+          </span>
+        )}
+      </span>
+    </span>
   );
 }
-

@@ -6,6 +6,8 @@ import { Newsreader, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { FloatingChatWrapper } from "@/components/FloatingChatWrapper";
+import { PagePreloader } from "@/components/PagePreloader";
+import { ScrollProgressRule } from "@/components/motion/ScrollReveal";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -173,6 +175,8 @@ export default function RootLayout({
           <NonceAnalyticsAndSchema />
         </Suspense>
         <SmoothScrollProvider>
+          <PagePreloader />
+          <ScrollProgressRule />
           {children}
           <FloatingChatWrapper />
         </SmoothScrollProvider>

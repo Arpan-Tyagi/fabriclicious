@@ -176,12 +176,12 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
               <BrandLogo
                 variant="horizontal"
                 className="hidden sm:inline-flex"
-                imgClassName="h-9 md:h-11 w-auto object-contain"
+                imgClassName="h-9 w-9 md:h-10 md:w-10 shrink-0 object-contain transition-transform duration-200 ease-atelier-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
               />
               <BrandLogo
-                variant="rosette-only"
+                variant="horizontal"
                 className="sm:hidden"
-                imgClassName="w-9 h-9 object-contain"
+                imgClassName="h-8 w-8 shrink-0 object-contain"
               />
             </Link>
 
@@ -439,7 +439,8 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
                 <BrandLogo
                   variant="horizontal"
                   theme="dark"
-                  imgClassName="h-11 sm:h-12 w-auto object-contain"
+                  showTagline
+                  imgClassName="h-11 w-11 sm:h-12 sm:w-12 shrink-0 object-contain transition-transform duration-200 ease-atelier-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
                 />
               </Link>
               <p className="font-sans text-sm text-[#CBC4B5] leading-relaxed max-w-md">
