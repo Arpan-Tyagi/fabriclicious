@@ -40,7 +40,7 @@ export function JournalCover({
 
         <figcaption className="border-t border-[#CBC4B5] bg-[#EAE6DD] px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
           <div className="space-y-1 min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#59534B]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#59534B]">
               <span className="font-medium text-[#1C1A18]">{theme.badgeText}</span>
               <span aria-hidden="true" className="text-[#ACA392]">/</span>
               <span className="tabular-nums text-[#5C4D3E] font-medium">{theme.metricValue}</span>
@@ -55,7 +55,7 @@ export function JournalCover({
               {theme.takeawayLine}
             </p>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#59534B] shrink-0 sm:border-l sm:border-[#CBC4B5] sm:pl-4">
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#59534B] shrink-0 sm:border-l sm:border-[#CBC4B5] sm:pl-4">
             Okhla Studio
           </span>
         </figcaption>
@@ -79,7 +79,7 @@ export function JournalCover({
           />
         </div>
 
-        <figcaption className="border-t border-[#CBC4B5] bg-[#E6E2D8] px-4 py-2.5 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
+        <figcaption className="border-t border-[#CBC4B5] bg-[#E6E2D8] px-4 py-2.5 flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
           <span className="text-[#1C1A18] font-medium truncate">
             {theme.badgeText}
             <span aria-hidden="true" className="mx-2 text-[#ACA392]">/</span>
@@ -107,7 +107,7 @@ export function JournalCover({
         />
       </div>
 
-      <div className="border-t border-[#CBC4B5] bg-[#E6E2D8] px-3 py-2 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.1em]">
+      <div className="border-t border-[#CBC4B5] bg-[#E6E2D8] px-3 py-2 flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.08em]">
         <span className="text-[#1C1A18] font-medium truncate">
           {theme.badgeText}
         </span>

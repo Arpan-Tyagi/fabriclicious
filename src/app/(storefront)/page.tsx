@@ -50,7 +50,7 @@ export default async function HomePage() {
           {/* Section Header — Exact Typography & Link Grammar Used Across Storefront */}
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium block">
+              <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-pine font-medium block">
                 Browse by Weave &amp; Fiber Family • {fabricCategories.length}{" "}
                 Dedicated Category Pages
               </span>
@@ -101,10 +101,10 @@ export default async function HomePage() {
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
                       />
-                      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[10px] uppercase tracking-wider text-[#1C1A18] tabular-nums">
+                      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[11px] uppercase tracking-[0.06em] text-[#1C1A18] tabular-nums">
                         {indexTag} • {cat.gsmRange}
                       </div>
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[10px] flex items-center justify-between tabular-nums">
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[11px] flex items-center justify-between tabular-nums">
                         <span>Flagship Warm-Climate Weave</span>
                         <span>
                           {cat.activeBoltCount}{" "}
@@ -163,10 +163,10 @@ export default async function HomePage() {
                         decoding="async"
                         className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
                       />
-                      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[10px] uppercase tracking-wider text-[#1C1A18] tabular-nums">
+                      <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[11px] uppercase tracking-[0.06em] text-[#1C1A18] tabular-nums">
                         {indexTag} • {cat.gsmRange}
                       </div>
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[10px] flex items-center justify-between tabular-nums">
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[11px] flex items-center justify-between tabular-nums">
                         <span>{cat.label}</span>
                         <span>
                           {cat.activeBoltCount}{" "}
@@ -206,7 +206,7 @@ export default async function HomePage() {
         <div className="max-w-[1400px] mx-auto space-y-10">
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium">
+              <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-pine font-medium">
                 Ready on the Okhla Cutting Table • 0.5m to 19.9m
               </span>
               <h2 className="font-serif text-fluid-h2 text-[#1C1A18]">
@@ -353,7 +353,7 @@ export default async function HomePage() {
         >
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-2">
-              <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#59534B]">
+              <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-[#59534B]">
                 Direct Answers
               </span>
               <h2 className="font-serif text-fluid-h3 text-[#1C1A18]">
@@ -392,7 +392,7 @@ export default async function HomePage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-end justify-between gap-4">
               <div className="space-y-2">
-                <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine">
+                <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-pine">
                   Technical Tailoring Archive
                 </span>
                 <h2 className="font-serif text-fluid-h3 text-[#1C1A18]">

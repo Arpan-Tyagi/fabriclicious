@@ -52,11 +52,11 @@ export function StockedBoltCard({ fabric }: { fabric: CatalogFabric }) {
           decoding="async"
           className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
         />
-        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[10px] uppercase tracking-wider text-[#1C1A18] tabular-nums">
+        <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[11px] uppercase tracking-[0.06em] text-[#1C1A18] tabular-nums">
           {fabric.gsm} GSM • {fabric.usableWidthCm} cm usable
         </div>
         {fabric.primaryBolt && (
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[10px] flex items-center justify-between tabular-nums">
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[11px] flex items-center justify-between tabular-nums">
             <span>{fabric.primaryBolt.dyeLot}</span>
             <span>
               Max cut:{" "}
@@ -114,7 +114,7 @@ export function SwatchPricingBanner() {
     <section className="py-20 px-6 sm:px-10 lg:px-12 bg-[#1C1A18] text-[#E6E2D8] border-y border-[#282522]">
       <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-7 space-y-4">
-          <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-[#C8BCA9]">
+          <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-[#C8BCA9]">
             Daylight Swatch Ledger • Zero Guesswork
           </span>
           <h2 className="font-serif text-fluid-h2 leading-tight text-[#E6E2D8]">
@@ -138,7 +138,7 @@ export function SwatchPricingBanner() {
         <div className="lg:col-span-5 bg-[#282522] border border-[#7A7165]/40 rounded-2xl p-6 space-y-5">
           <div className="grid grid-cols-2 gap-4 font-mono tabular-nums">
             <div className="p-3.5 rounded-xl bg-[#1C1A18] border border-[#7A7165]/30">
-              <p className="text-[10px] uppercase tracking-wider text-[#CBC4B5]">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-[#CBC4B5]">
                 Single Specimen
               </p>
               <p className="text-xl text-[#E6E2D8] font-medium mt-1">
@@ -149,7 +149,7 @@ export function SwatchPricingBanner() {
               </p>
             </div>
             <div className="p-3.5 rounded-xl bg-[#1C1A18] border border-[#C8BCA9]/40">
-              <p className="text-[10px] uppercase tracking-wider text-[#C8BCA9]">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-[#C8BCA9]">
                 5-Swatch Box
               </p>
               <p className="text-xl text-[#E6E2D8] font-medium mt-1">
@@ -210,7 +210,7 @@ export function HomeAtelierProcessSection() {
     >
       <div className="max-w-[1400px] mx-auto space-y-12">
         <div className="max-w-3xl space-y-3">
-          <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine font-medium">
+          <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-pine font-medium">
             Cutting-Table Discipline • Why Tailors Trust Our Bolts
           </span>
           <h2 className="font-serif text-fluid-h2 text-[#1C1A18] leading-tight">

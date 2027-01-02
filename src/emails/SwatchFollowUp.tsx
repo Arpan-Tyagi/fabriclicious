@@ -29,7 +29,7 @@ export const SwatchFollowUpEmail = ({
               <table role="presentation" border={0} cellPadding="0" cellSpacing="0" width="100%" style={{ maxWidth: "600px", backgroundColor: container, border: `1px solid ${border}`, borderRadius: "24px" }}>
                 <tr>
                   <td style={{ padding: "40px" }}>
-                    <h1 style={{ fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: "36px", textAlign: "center", color: ink, margin: "0 0 32px 0", fontWeight: "normal" }}>
+                    <h1 style={{ fontFamily: '"Newsreader", Georgia, serif', fontSize: "36px", textAlign: "center", color: ink, margin: "0 0 32px 0", fontWeight: "normal" }}>
                       Fabriclicious
                     </h1>
                     <p style={{ fontSize: "18px", color: ink, margin: "0 0 24px 0" }}>

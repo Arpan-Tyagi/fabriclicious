@@ -68,7 +68,7 @@ export function CategoryEditorial({ data }: CategoryEditorialProps) {
                   fetchPriority="high"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[10px] uppercase tracking-wider flex items-center justify-between">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 px-3 py-1.5 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[11px] uppercase tracking-[0.06em] flex items-center justify-between">
                   <span>Single Dye-Lot Continuity</span>
                   <span>0.5m–19.9m Cuts</span>
                 </div>

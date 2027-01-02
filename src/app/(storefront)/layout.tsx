@@ -188,7 +188,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
             {/* Primary Desktop Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden xl:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.14em] text-[#1C1A18]"
+              className="hidden xl:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.12em] text-[#1C1A18]"
             >
               <Link
                 href="/fabrics"
@@ -264,7 +264,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
               >
                 <span className="sr-only">Open cutting bag, items: </span>
                 <ShoppingBag size={18} strokeWidth={1.6} aria-hidden="true" />
-                <span className="absolute top-1.5 right-1 bg-pine text-[#EAE6DD] text-[10px] font-mono tabular-nums min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center font-medium">
+                <span className="absolute top-1.5 right-1 bg-pine text-[#EAE6DD] text-[11px] font-mono tabular-nums min-w-[19px] h-[19px] px-1 rounded-full flex items-center justify-center font-medium">
                   {itemsCount}
                 </span>
               </button>
@@ -473,7 +473,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
             {/* Column 2: Shop & Studio */}
             <div className="lg:col-span-5 grid grid-cols-2 gap-8">
               <div className="space-y-3">
-                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#CBC4B5]">
+                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-[#CBC4B5]">
                   Cutting Table
                 </h3>
                 <ul className="space-y-2.5 font-sans text-sm text-[#CBC4B5]">
@@ -516,7 +516,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
               </div>
 
               <div className="space-y-3">
-                <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#CBC4B5]">
+                <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-[#CBC4B5]">
                   Policies &amp; Support
                 </h3>
                 <ul className="space-y-2.5 font-sans text-sm text-[#CBC4B5]">
@@ -556,7 +556,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
 
             {/* Column 3: Live Bolt Release Newsletter */}
             <div className="lg:col-span-3 space-y-4">
-              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#CBC4B5]">
+              <h3 className="font-mono text-xs uppercase tracking-[0.14em] text-[#CBC4B5]">
                 Bolt Release Ledger
               </h3>
               <p className="font-sans text-xs text-[#CBC4B5] leading-relaxed">

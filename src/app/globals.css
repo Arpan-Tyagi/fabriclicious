@@ -64,6 +64,7 @@
     background-color: var(--background);
     color: var(--ink);
     text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
     scroll-padding-top: 116px;
   }
 
@@ -71,8 +72,29 @@
     background-color: var(--background);
     color: var(--ink);
     font-size: var(--text-body);
-    line-height: 1.6;
+    line-height: 1.62;
+    font-optical-sizing: auto;
     @apply font-sans antialiased selection:bg-loam selection:text-linen;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .font-serif {
+    font-optical-sizing: auto;
   }
 
   .font-mono,

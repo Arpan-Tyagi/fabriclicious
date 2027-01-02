@@ -63,7 +63,7 @@ export function BrandLogo({
             Fabriclicious
           </span>
           <span
-            className={`font-mono text-[10px] uppercase tracking-[0.22em] ${taglineColor}`}
+            className={`font-mono text-[11px] uppercase tracking-[0.16em] ${taglineColor}`}
           >
             Natural Fabrics · Est. 1984
           </span>
@@ -97,7 +97,7 @@ export function BrandLogo({
         </span>
         {showTagline && (
           <span
-            className={`font-mono text-[9.5px] uppercase tracking-[0.2em] mt-1 whitespace-nowrap ${taglineColor}`}
+            className={`font-mono text-[10px] uppercase tracking-[0.14em] mt-1 whitespace-nowrap ${taglineColor}`}
           >
             Natural Fabrics · Est. 1984
           </span>

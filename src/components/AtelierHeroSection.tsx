@@ -148,16 +148,16 @@ export function AtelierHeroSection({
                 aria-hidden="true"
                 className="w-2 h-2 rounded-full bg-[#767E6B] shrink-0"
               />
-              <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E6E2D8] font-medium">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#E6E2D8] font-medium">
                 New Delhi Cutting Studio // Mithila Enterprises (Est. 1984)
               </span>
-              <span className="hidden sm:inline font-mono text-[10px] text-[#CBC4B5] tabular-nums">
+              <span className="hidden sm:inline font-mono text-[11px] text-[#CBC4B5] tabular-nums">
                 • {openBoltCount} Active Bolts / {stockedProductCount} Cloths
               </span>
             </div>
 
             {/* Main Headline with Optical Kerning */}
-            <h1 className="hero-stagger font-serif text-[clamp(2.65rem,5.5vw,5.4rem)] font-light leading-[0.94] tracking-[-0.035em] text-[#E6E2D8] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+            <h1 className="hero-stagger font-serif text-[clamp(2.65rem,5.5vw,5.4rem)] font-normal leading-[1.02] tracking-[-0.025em] text-[#E6E2D8] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
               The Architecture <br />
               <span className="italic font-normal text-[#E6E2D8] drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
                 of Drape.
@@ -165,7 +165,7 @@ export function AtelierHeroSection({
             </h1>
 
             {/* Editorial Sub-headline */}
-            <p className="hero-stagger font-serif text-[clamp(1.12rem,1.85vw,1.65rem)] font-light text-[#E6E2D8]/90 leading-snug tracking-tight max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+            <p className="hero-stagger font-serif text-[clamp(1.12rem,1.8vw,1.55rem)] font-normal text-[#E6E2D8]/92 leading-[1.35] tracking-[-0.01em] max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
               Woven for the discerning hand. Single-bolt continuous textiles
               curated from certified European and Indian heritage looms.
             </p>
@@ -177,10 +177,10 @@ export function AtelierHeroSection({
               <div className="p-5 sm:p-6 rounded-[calc(1.75rem-0.375rem)] bg-[#1C1A18]/90 border border-[#CBC4B5]/20 space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#CBC4B5]/20">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBC4B5]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#CBC4B5]">
                       Cutting Standard
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E6E2D8] tabular-nums">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#E6E2D8] tabular-nums">
                       0.5m–19.9m • 15% Off 10m+
                     </span>
                   </div>
@@ -238,7 +238,7 @@ export function AtelierHeroSection({
 
                 {/* Subtext Credibility Tag */}
                 <div className="pt-1 text-center">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#CBC4B5] flex items-center justify-center gap-1.5">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#CBC4B5] flex items-center justify-center gap-1.5">
                     <Sparkles
                       aria-hidden="true"
                       className="w-3 h-3 text-[#CBC4B5] shrink-0"
@@ -310,7 +310,7 @@ export function AtelierHeroSection({
               type="button"
               onClick={() => setIsUserPaused((prev) => !prev)}
               aria-pressed={isUserPaused}
-              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#1C1A18]/85 border border-[#CBC4B5]/35 text-[#CBC4B5] hover:text-[#E6E2D8] hover:border-[#E6E2D8] inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] w-fit shrink-0 transition-colors duration-150"
+              className="min-h-[44px] px-3.5 py-2 rounded-full bg-[#1C1A18]/85 border border-[#CBC4B5]/35 text-[#CBC4B5] hover:text-[#E6E2D8] hover:border-[#E6E2D8] inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] w-fit shrink-0 transition-colors duration-150"
             >
               {isUserPaused ? (
                 <>

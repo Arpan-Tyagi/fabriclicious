@@ -69,7 +69,7 @@ export function PagePreloader() {
           <p className="font-serif text-3xl sm:text-4xl tracking-[-0.02em] text-[#1C1A18] leading-none">
             Fabriclicious
           </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#59534B]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#59534B]">
             Natural Fabrics · Est. 1984
           </p>
         </div>

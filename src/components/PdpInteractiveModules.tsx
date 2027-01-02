@@ -285,7 +285,7 @@ export function GarmentYardageEstimator({
           <div>
             <label
               htmlFor="est-garment"
-              className="block font-mono uppercase text-[10px] text-[#59534B] mb-1"
+              className="block font-mono uppercase text-[11px] text-[#59534B] mb-1"
             >
               Garment Silhouette
             </label>
@@ -306,7 +306,7 @@ export function GarmentYardageEstimator({
           <div>
             <label
               htmlFor="est-size"
-              className="block font-mono uppercase text-[10px] text-[#59534B] mb-1"
+              className="block font-mono uppercase text-[11px] text-[#59534B] mb-1"
             >
               Chest / Hip Marker Size
             </label>

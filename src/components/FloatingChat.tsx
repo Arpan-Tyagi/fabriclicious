@@ -123,7 +123,7 @@ export function FloatingChat() {
                   <h2 className="font-serif text-lg leading-tight">
                     Cutting-Desk Assistant
                   </h2>
-                  <p className="font-mono text-[10px] text-[#CBC4B5] uppercase tracking-wider">
+                  <p className="font-mono text-[11px] text-[#CBC4B5] uppercase tracking-[0.08em]">
                     GSM • Yardage • Swatch Guidance
                   </p>
                 </div>

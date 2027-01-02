@@ -276,7 +276,7 @@ export function FabricCutSelector({
             {formatLengthFromDm(lengthDm, lengthUnit)}
           </span>
           {lengthUnit === "yd" && (
-            <span className="font-mono text-[10px] text-[#59534B] tabular-nums">
+            <span className="font-mono text-[11px] text-[#59534B] tabular-nums">
               ({decimetersToMeters(lengthDm).toFixed(1)} m canonical cut)
             </span>
           )}
