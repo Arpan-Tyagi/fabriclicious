@@ -67,6 +67,7 @@ export default async function ProductDetailPage({
     fabric.drapeImageUrl,
     fabric.lifestyleImageUrl,
     fabric.secondaryLifestyleImageUrl,
+    fabric.tertiaryLifestyleImageUrl,
   ]
     .filter((u): u is string => Boolean(u))
     .filter((u, idx, arr) => arr.indexOf(u) === idx)
@@ -173,6 +174,7 @@ export default async function ProductDetailPage({
               drapeImageUrl={fabric.drapeImageUrl}
               lifestyleImageUrl={fabric.lifestyleImageUrl}
               secondaryLifestyleImageUrl={fabric.secondaryLifestyleImageUrl}
+              tertiaryLifestyleImageUrl={fabric.tertiaryLifestyleImageUrl}
               drapeVideoUrl={fabric.drapeVideoUrl}
               usableWidthCm={fabric.usableWidthCm}
               gsm={fabric.gsm}
