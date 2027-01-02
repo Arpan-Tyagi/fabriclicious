@@ -33,6 +33,7 @@ function inferUseCaseLabel(url: string, fallback: string): string {
   if (/bed|sheet|quilt|pillow/i.test(file)) return "Bedding";
   if (/decor|cushion|home|sofa/i.test(file)) return "Home";
   if (/dress|skirt|kurta|gown/i.test(file)) return "Dress";
+  if (/suit|blazer|coord/i.test(file)) return "Suit";
   if (/shirt|resort|collar|men/i.test(file)) return "Shirt";
   if (/apparel|garment|lookbook/i.test(file)) return "Apparel";
   return fallback;
@@ -45,9 +46,11 @@ function inferUseCaseCaption(label: string, gsm: number): string {
     case "Home":
       return `Home Use • Soft Furnishings (${gsm} GSM)`;
     case "Dress":
-      return `Apparel Use • Shirt Dress Drape (${gsm} GSM)`;
+      return `Apparel Use • Dress / Skirt (${gsm} GSM)`;
+    case "Suit":
+      return `Tailoring Use • Suit / Co-ord (${gsm} GSM)`;
     case "Shirt":
-      return `Menswear Use • Camp-Collar Shirt (${gsm} GSM)`;
+      return `Menswear Use • Shirt / Overshirt (${gsm} GSM)`;
     case "Apparel":
       return `Apparel Use • Garment Drape (${gsm} GSM)`;
     default:
@@ -68,6 +71,7 @@ export function PdpVisualGallery({
   gsm,
 }: PdpGalleryProps) {
   const [activeTab, setActiveTab] = useState<AssetTab>("scale");
+  const [landscapeUrls, setLandscapeUrls] = useState<Record<string, boolean>>({});
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const hasMultipleLifestyle = Boolean(
@@ -97,6 +101,11 @@ export function PdpVisualGallery({
     unique.forEach((url) => {
       const img = new window.Image();
       img.decoding = "async";
+      img.onload = () => {
+        if (img.naturalWidth > img.naturalHeight * 1.1) {
+          setLandscapeUrls((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
+        }
+      };
       img.src = url;
     });
   }, [
@@ -140,8 +149,18 @@ export function PdpVisualGallery({
     return () => io.disconnect();
   }, [activeTab]);
 
+  const activeUrl =
+    activeTab === "lifestyle"
+      ? lifestyleImageUrl
+      : activeTab === "lifestyle2"
+        ? secondaryLifestyleImageUrl
+        : activeTab === "lifestyle3"
+          ? tertiaryLifestyleImageUrl
+          : activeTab === "drape"
+            ? drapeImageUrl
+            : null;
   const aspectClass =
-    activeTab === "scale"
+    activeTab === "scale" || (activeUrl && landscapeUrls[activeUrl])
       ? "aspect-[4/3] max-h-[68vh]"
       : activeTab === "macro"
         ? "aspect-square max-h-[68vh]"
