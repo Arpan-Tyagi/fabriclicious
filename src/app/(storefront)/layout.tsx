@@ -175,13 +175,7 @@ export default function StorefrontLayout({ children }: { children: ReactNode }) 
             >
               <BrandLogo
                 variant="horizontal"
-                className="hidden sm:inline-flex"
-                imgClassName="h-9 w-9 md:h-10 md:w-10 shrink-0 object-contain transition-transform duration-200 ease-atelier-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
-              />
-              <BrandLogo
-                variant="horizontal"
-                className="sm:hidden"
-                imgClassName="h-8 w-8 shrink-0 object-contain"
+                imgClassName="h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 shrink-0 object-contain transition-transform duration-200 ease-atelier-out group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:rotate-0"
               />
             </Link>
 

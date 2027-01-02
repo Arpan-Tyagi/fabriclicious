@@ -90,14 +90,14 @@ export function BrandLogo({
           className={`font-serif tracking-[-0.02em] font-normal whitespace-nowrap ${
             showTagline
               ? "text-[1.45rem] sm:text-[1.6rem]"
-              : "text-[1.35rem] sm:text-[1.5rem]"
+              : "text-[1.35rem] sm:text-[1.5rem] translate-y-[1px]"
           } ${wordmarkColor}`}
         >
           Fabriclicious
         </span>
         {showTagline && (
           <span
-            className={`font-mono text-[10px] uppercase tracking-[0.14em] mt-1 whitespace-nowrap ${taglineColor}`}
+            className={`font-mono text-[11px] uppercase tracking-[0.12em] mt-1 whitespace-nowrap ${taglineColor}`}
           >
             Natural Fabrics · Est. 1984
           </span>
