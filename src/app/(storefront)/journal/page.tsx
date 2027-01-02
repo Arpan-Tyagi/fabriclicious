@@ -38,17 +38,17 @@ export default async function StorefrontJournalPage({
   const gridArticles = featured ? filtered.slice(1) : filtered;
 
   return (
-    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-14 md:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-[1280px] mx-auto space-y-12">
+    <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-8 md:py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1280px] mx-auto space-y-6 md:space-y-8">
         {/* Header — Clean Brand Isolation */}
-        <header className="border-b border-[#CBC4B5] pb-8 space-y-3 max-w-3xl">
+        <header className="border-b border-[#CBC4B5] pb-5 space-y-2 max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
             Fabriclicious Journal • Practical Tailoring &amp; Cloth Guides
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.06]">
             Plain-English Fabric &amp; Sewing Guides
           </h1>
-          <p className="text-base text-[#544E46] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#544E46] leading-relaxed">
             Clear charts on GSM, usable panna width, needle sizes, bias drape,
             and pre-wash shrinkage so you choose the right bolt on the first
             try.
@@ -59,7 +59,7 @@ export default async function StorefrontJournalPage({
         {featured && (
           <Link
             href={`/journal/${featured.slug}`}
-            className="group block bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors duration-200 ease-atelier-out p-6 md:p-8 rounded-2xl"
+            className="group block bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors duration-200 ease-atelier-out p-4 sm:p-5 md:p-6 rounded-2xl"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6">

@@ -185,13 +185,13 @@ export default async function JournalDetailPage({
   };
 
   return (
-    <article className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-12 md:py-16 px-4 sm:px-6 lg:px-8">
+    <article className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-8 md:py-10 px-4 sm:px-6 lg:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <div className="max-w-3xl mx-auto space-y-10">
+      <div className="max-w-3xl mx-auto space-y-7">
         <nav
           aria-label="Breadcrumb"
           className="font-mono text-xs text-[#59534B] flex flex-wrap items-center gap-2"
@@ -209,7 +209,7 @@ export default async function JournalDetailPage({
           </span>
         </nav>
 
-        <header className="space-y-5 border-b border-[#CBC4B5] pb-8">
+        <header className="space-y-4 border-b border-[#CBC4B5] pb-6">
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#59534B] tabular-nums">
             <span>{article.publishDate}</span>
             <span>•</span>
