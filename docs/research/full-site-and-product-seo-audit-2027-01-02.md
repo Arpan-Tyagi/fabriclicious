@@ -2,7 +2,7 @@
 
 - **Date:** 2027-01-02
 - **Site:** `https://www.fabriclicious.com`
-- **Deployed Cloudflare Worker Version:** `d23444a0-858e-4bdb-b007-0af16c30bfe1`
+- **Deployed Cloudflare Worker Version:** `73dd88c8-52d7-4c42-b565-73e3043f783a`
 - **Method:** Live HTTP crawl (`seo-full-audit.js`) of `/robots.txt`, `/sitemap.xml`, all **18 active product PDPs**, and all **16 core & category routes** — both before and after deploying targeted code fixes.
 
 ---
@@ -78,7 +78,7 @@
 | `/remnants` | 200 | 48 | 143 | Yes | 1 | Yes | `Organization`, `WebSite` |
 | `/journal` | 200 | 59 | 157 | Yes | 1 | Yes | `Organization`, `WebSite` |
 | `/about` | 200 | 46 | 139 | Yes | 1 | Yes | `Organization`, `WebSite` |
-| `/contact` | 200 | 44 | 143 | Yes | 1 | No (P2) | `Organization`, `WebSite` |
+| `/contact` | 200 | 44 | 143 | Yes | 1 | **Yes** | `Organization`, `WebSite` |
 | `/shipping` | 200 | 45 | 135 | Yes | 1 | Yes | `Organization`, `WebSite` |
 | `/returns` | 200 | 42 | 120 | Yes | 1 | Yes | `Organization`, `WebSite` |
 | `/privacy` | 200 | 58 | 119 | Yes | 1 | Yes | `Organization`, `WebSite` |
@@ -94,7 +94,7 @@
 ## 5. Open Non-Code Action Items & Minor Follow-Ups
 
 1. **Cloudflare AI Crawl Control (`robots.txt`) — User Decision:** Cloudflare currently prepends a managed `robots.txt` block with `Content-Signal: search=yes,ai-train=no,use=reference` that allows traditional search crawlers (`Googlebot`, `Bingbot`) but blocks AI retrieval bots (`ChatGPT-User`, `Perplexity-User`, `Claude-User`, `Google-Agent`). If you want products surfaced in live AI shopping/search citations, toggle AI retrieval bots in **Cloudflare Dashboard → AI Crawl Control** (keep training bots blocked if desired).
-2. **P2 — `/contact` OpenGraph Image:** Next.js replaces `openGraph.images` when a child layout defines `openGraph`. Add `images: ["/images/og-default.jpg"]` to `src/app/(storefront)/contact/layout.tsx` in the next batch deploy.
+2. **P2 — `/contact` OpenGraph Image (Resolved):** Added explicit `images: ["/images/og-default.jpg"]` (`1200×630`) to `src/app/(storefront)/contact/layout.tsx` and deployed live in `73dd88c8-52d7-4c42-b565-73e3043f783a`.
 3. **P2 — Image Quality Flags (Unchanged from Earlier Media Audit):**
    - `diamond-patchwork-viscose-rayon-multicolor/scale-ruler.webp`: tape skips `22, 23, 24` (`20 → 21 → 25`).
    - `marigold-daisy-cotton-twill-cerulean-blue/use-bedding.webp`: tiny garbled book-spine text in bottom-left basket.

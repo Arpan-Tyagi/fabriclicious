@@ -12,6 +12,15 @@ export const metadata: Metadata = {
     description:
       "Reach our New Delhi cutting desk for live daylight bolt videos, dye-lot verification, and order support.",
     url: "https://www.fabriclicious.com/contact",
+    images: [
+      {
+        url: "/images/og-default.jpg",
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Fabriclicious — Okhla Cutting Studio, New Delhi",
+      },
+    ],
   },
 };
 
