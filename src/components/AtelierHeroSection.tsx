@@ -124,7 +124,7 @@ export function AtelierHeroSection({
           muted
           loop
           playsInline
-          poster="/images/hero-poster.jpg"
+          poster="/images/hero-poster.webp"
           preload="metadata"
           aria-label="Macro view of natural woven fabric drape in daylight"
           className="w-full h-full object-cover"

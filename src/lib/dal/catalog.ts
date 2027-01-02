@@ -164,7 +164,7 @@ function mapProductRowToCatalogFabric(row: Record<string, unknown>): CatalogFabr
     ? (firstVar.images as string[])
     : [];
   const heroImageUrl = String(
-    row.hero_image_url || varImages[0] || "/placeholder-fabric.jpg"
+    row.hero_image_url || varImages[0] || "/placeholder-fabric.webp"
   );
   const macroWeaveUrl = String(row.macro_weave_url || heroImageUrl);
   const drapeImageUrl = String(

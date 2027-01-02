@@ -60,7 +60,7 @@ export async function generateMetadata({
       type: "website",
       images: [
         {
-          url: editorial?.heroImage || `/cat_${lowerCat}.jpg`,
+          url: editorial?.heroImage || `/cat_${lowerCat}.webp`,
           width: 1200,
           height: 630,
           alt: `${editorial?.title || formattedName} — Fabriclicious`,
@@ -71,7 +71,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${title} | Fabriclicious`,
       description,
-      images: [editorial?.heroImage || `/cat_${lowerCat}.jpg`],
+      images: [editorial?.heroImage || `/cat_${lowerCat}.webp`],
     },
   };
 }
@@ -97,7 +97,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     slug: canonicalCategorySlug,
     title: formattedName,
     subtitle: `Continuous single-bolt ${lowerCat} yardage`,
-    heroImage: `/cat_${lowerCat}.jpg`,
+    heroImage: `/cat_${lowerCat}.webp`,
     metaTitle: `Buy ${formattedName} Fabric Online by the Meter`,
     metaDescription: `Continuous single-bolt cuts of ${formattedName} from 0.5m to 19.9m.`,
     targetKeyword: `buy ${lowerCat} fabric online`,

@@ -46,10 +46,10 @@ export default function AboutStudioPage() {
           <div className="lg:col-span-5 aspect-[4/3] bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden">
             { }
             <img
-              src="/vintage_loom.jpg"
+              src="/vintage_loom.webp"
               alt="Woven natural cloth inspection on the cutting table"
               width={1024}
-              height={1024}
+              height={768}
               fetchPriority="high"
               className="w-full h-full object-cover"
             />

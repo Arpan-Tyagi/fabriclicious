@@ -20,7 +20,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "linen",
     title: "Pure Flax Linen",
     subtitle: "Breathable wet-spun flax for warm-weather shirts, trousers, and unlined jackets",
-    heroImage: "/cat_linen.jpg",
+    heroImage: "/cat_linen.webp",
     metaTitle: "Buy Pure Linen Fabric Online by the Meter (15% Off 10m+)",
     metaDescription:
       "Buy 100% pure flax linen fabric online by the meter (0.5m–19.9m) from our Delhi cutting studio. Automatic 15% off on 10m+ orders and 100% credited swatches.",
@@ -40,7 +40,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "cotton",
     title: "Combed Long-Staple Cotton",
     subtitle: "Compact poplin, shirting, and breathable plain weaves for crisp daily wear",
-    heroImage: "/cat_cotton.jpg",
+    heroImage: "/cat_cotton.webp",
     metaTitle: "Buy Pure Long-Staple Cotton Fabric Online by the Meter",
     metaDescription:
       "Shop combed long-staple cotton poplin, cambric, and shirting fabrics online by the meter (0.5m–19.9m). Single-dye-lot cuts with 15% off on 10m+.",
@@ -60,7 +60,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "viscose",
     title: "Viscose & Cellulosic Drape",
     subtitle: "Wood-pulp cellulosic twills and crepes with cool, static-free liquid fall",
-    heroImage: "/cat_viscose.jpg",
+    heroImage: "/cat_viscose.webp",
     metaTitle: "Buy Fluid Viscose Twill Fabric Online by the Meter",
     metaDescription:
       "Shop breathable cellulosic viscose twill and crepe fabrics online by the meter (0.5m–19.9m). Fluid drape for dresses, kurtas, and bias silhouettes.",
@@ -80,7 +80,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "flannel",
     title: "Brushed Cotton Flannel",
     subtitle: "Double-brushed yarn-dyed and solid cotton flannels for soft cold-weather warmth",
-    heroImage: "/cat_flannel.jpg",
+    heroImage: "/cat_flannel.webp",
     metaTitle: "Buy Brushed Cotton Flannel Fabric Online by the Meter",
     metaDescription:
       "Buy double-brushed pure cotton flannel fabric online by the meter (0.5m–19.9m). Soft raised nap for overshirts, winter loungewear, and relaxed layering.",
@@ -100,7 +100,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "corduroy",
     title: "Woven Cotton Corduroy",
     subtitle: "Durable cut-pile needlecord and mid-wale cotton corduroy with directional nap",
-    heroImage: "/cat_corduroy.jpg",
+    heroImage: "/cat_corduroy.webp",
     metaTitle: "Buy Pure Cotton Corduroy Fabric Online by the Meter",
     metaDescription:
       "Shop pure cotton needlecord and 8-wale corduroy fabric online by the meter (0.5m–19.9m). Single-bolt dye-lot cuts for trousers, overshirts, and jackets.",
@@ -120,7 +120,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "twill",
     title: "Structured Cotton & Worsted Twill",
     subtitle: "Diagonal-rib cavalry and chino twills built for clean trouser creases and outerwear",
-    heroImage: "/cat_twill.jpg",
+    heroImage: "/cat_twill.webp",
     metaTitle: "Buy Heavyweight Cotton & Suiting Twill Fabric Online",
     metaDescription:
       "Buy structured diagonal cotton and suiting twill fabric online by the meter (0.5m–19.9m). High-density weave for chinos, trench coats, and tailored trousers.",
@@ -140,7 +140,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "suede",
     title: "Brushed Micro-Suede",
     subtitle: "Cruelty-free velvety micro-suede with supple drape for overshirts and jackets",
-    heroImage: "/cat_suede.jpg",
+    heroImage: "/cat_suede.webp",
     metaTitle: "Buy Brushed Micro-Suede Apparel Fabric Online by the Meter",
     metaDescription:
       "Shop soft cruelty-free micro-suede apparel fabric online by the meter (0.5m–19.9m). Supple matte nap for bomber jackets, overshirts, and structured skirts.",
@@ -160,7 +160,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "velvet",
     title: "Woven Pile Velvet",
     subtitle: "Dense upright cotton and viscose-blend pile velvet for evening & festive tailoring",
-    heroImage: "/cat_velvet.jpg",
+    heroImage: "/cat_velvet.webp",
     metaTitle: "Buy Woven Cotton & Viscose Velvet Fabric Online by the Meter",
     metaDescription:
       "Buy deep-pile woven cotton and cellulosic velvet fabric online by the meter (0.5m–19.9m). Shipped rolled to prevent pile crush for dinner jackets and festive wear.",
@@ -180,7 +180,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "wool",
     title: "Merino Suiting Wool",
     subtitle: "Combed worsted merino wool suiting for four-season jackets and formal trousers",
-    heroImage: "/cat_wool.jpg",
+    heroImage: "/cat_wool.webp",
     metaTitle: "Buy Worsted Merino Wool Suiting Fabric Online by the Meter",
     metaDescription:
       "Buy combed worsted merino wool suiting fabric online by the meter (0.5m–19.9m). Natural crease recovery for bespoke suits, blazers, and trousers.",
@@ -200,7 +200,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "fleece",
     title: "Felted & Boiled Wool Knit",
     subtitle: "Dense non-fraying boiled wool and heavyweight cotton fleece for unlined coats",
-    heroImage: "/cat_fleece.jpg",
+    heroImage: "/cat_fleece.webp",
     metaTitle: "Buy Boiled Wool & Heavy Cotton Fleece Fabric Online",
     metaDescription:
       "Shop dense boiled wool knit and heavyweight cotton fleece fabric online by the meter (0.5m–19.9m). Warm, stable cloth for cocoon coats and winter pullovers.",
@@ -220,7 +220,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "tweed",
     title: "Flecked Woolen Coating Tweed",
     subtitle: "Textured multi-yarn woolen herringbone and flecked tweeds for structured outerwear",
-    heroImage: "/cat_tweed.jpg",
+    heroImage: "/cat_tweed.webp",
     metaTitle: "Buy Flecked Woolen Tweed Coating Fabric Online by the Meter",
     metaDescription:
       "Buy textured flecked woolen tweed and herringbone coating fabric online by the meter (0.5m–19.9m). Heavyweight body for blazers, overcoats, and winter skirts.",
@@ -242,7 +242,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "linen",
     title: "Pure Flax Linen",
     subtitle: "Breathable wet-spun flax for warm-weather shirts and trousers",
-    heroImage: "/cat_linen.jpg",
+    heroImage: "/cat_linen.webp",
     metaTitle: "Buy Pure Linen Fabric Online by the Meter",
     metaDescription:
       "Buy 100% pure flax linen fabric online by the meter (0.5m–19.9m) with automatic 15% off on 10m+ orders.",
@@ -260,7 +260,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "cotton",
     title: "Combed Long-Staple Cotton",
     subtitle: "Compact poplin and breathable plain weaves",
-    heroImage: "/cat_cotton.jpg",
+    heroImage: "/cat_cotton.webp",
     metaTitle: "Buy Pure Long-Staple Cotton Fabric Online by the Meter",
     metaDescription:
       "Buy combed long-staple cotton poplin and shirting online by the meter from 0.5m.",
@@ -278,7 +278,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "viscose",
     title: "Viscose & Cellulosic Drape",
     subtitle: "Fluid wood-pulp cellulosic twills and crepes",
-    heroImage: "/cat_viscose.jpg",
+    heroImage: "/cat_viscose.webp",
     metaTitle: "Buy Fluid Viscose & Drape Fabrics Online by the Meter",
     metaDescription:
       "Buy fluid viscose twill and crepe fabrics online by the meter from 0.5m.",
@@ -296,7 +296,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "viscose",
     title: "Viscose & Cellulosic Drape",
     subtitle: "Fluid wood-pulp cellulosic twills and crepes",
-    heroImage: "/cat_viscose.jpg",
+    heroImage: "/cat_viscose.webp",
     metaTitle: "Buy Fluid Viscose & Drape Fabrics Online by the Meter",
     metaDescription:
       "Buy fluid viscose twill and crepe fabrics online by the meter from 0.5m.",
@@ -314,7 +314,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     slug: "wool",
     title: "Merino Suiting Wool",
     subtitle: "Combed worsted merino suiting for four-season tailoring",
-    heroImage: "/cat_wool.jpg",
+    heroImage: "/cat_wool.webp",
     metaTitle: "Buy Worsted Merino Wool Suiting Fabric Online by the Meter",
     metaDescription:
       "Buy combed worsted merino suiting wool online by the meter from 0.5m.",

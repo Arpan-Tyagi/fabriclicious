@@ -248,7 +248,7 @@ export function CartDrawer({
                       <li key={item.id} className="py-5 first:pt-0 flex gap-4">
                         <div className="w-20 h-28 rounded-lg bg-[#DDD8CD] border border-[#CBC4B5] overflow-hidden shrink-0">
                           <img
-                            src={item.imageUrl || "/placeholder-fabric.jpg"}
+                            src={item.imageUrl || "/placeholder-fabric.webp"}
                             alt={item.title}
                             className="w-full h-full object-cover"
                           />
