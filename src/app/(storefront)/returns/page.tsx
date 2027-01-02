@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditorialFaq } from "@/components/EditorialFaq";
 
 export const metadata: Metadata = {
   title: "Cut-Goods Cancellation & 14-Day Defect Return Policy",
@@ -100,6 +101,60 @@ export default function ReturnsPolicyPage() {
             statutory Section 34 GST Credit Note within 5 business days.
           </p>
         </section>
+
+        <EditorialFaq
+          eyebrow="Returns & Refunds"
+          heading="Cancellation & Defect FAQs"
+          items={[
+            {
+              question: "Can I cancel my order after placing it?",
+              defaultOpen: true,
+              answer: (
+                <p>
+                  Yes — you can cancel for a <strong>100% full refund</strong>{" "}
+                  with zero fee any time before your order moves to{" "}
+                  <strong>Cut in Progress</strong> on our Okhla cutting table.
+                </p>
+              ),
+            },
+            {
+              question: "Why can't I return custom-cut fabric for change of mind?",
+              answer: (
+                <p>
+                  Fractional lengths (like 1.7m or 3.4m) are physically cut from
+                  a continuous master bolt specifically for your order and
+                  cannot be rejoined. Order a{" "}
+                  <Link href="/swatches" className="underline text-[#1C1A18] hover:text-pine">
+                    100% credited 10×10 cm swatch
+                  </Link>{" "}
+                  first whenever shade or hand-feel is critical.
+                </p>
+              ),
+            },
+            {
+              question: "How long does a verified defect refund take?",
+              answer: (
+                <p>
+                  Once inspected photos confirm a mill defect, wrong dye lot, or
+                  GSM/width variance beyond ±5%, we arrange free reverse pickup
+                  and issue your replacement or statutory{" "}
+                  <strong>Section 34 GST Credit Note refund</strong> within 5
+                  business days.
+                </p>
+              ),
+            },
+            {
+              question: "Are my swatch credits restored if I cancel pre-cut?",
+              answer: (
+                <p>
+                  Yes. Any redeemed Swatch Wallet credit is automatically
+                  restored to your account balance alongside your original
+                  payment refund when a pre-cut order is cancelled.
+                </p>
+              ),
+            },
+          ]}
+        />
       </div>
     </div>
   );

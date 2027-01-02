@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditorialFaq } from "@/components/EditorialFaq";
 
 export const metadata: Metadata = {
   title: "Shipping Rates, 85 cm Boxed-Core Packaging & 2026 Customs",
@@ -198,6 +199,58 @@ export default function ShippingPolicyPage() {
             Mithila Enterprises Trade Desk &rarr;
           </a>
         </div>
+
+        <EditorialFaq
+          eyebrow="Shipping & Customs"
+          heading="Packaging & Delivery FAQs"
+          items={[
+            {
+              question: "When does my fabric order leave the Okhla warehouse?",
+              defaultOpen: true,
+              answer: (
+                <p>
+                  Swatches-only orders ship within <strong>24 business hours</strong>{" "}
+                  (flat ₹49). Continuous single-bolt yardage orders are
+                  inspected, sheared, and dispatched within{" "}
+                  <strong>24–48 business hours</strong>.
+                </p>
+              ),
+            },
+            {
+              question: "How do I qualify for free insured shipping?",
+              answer: (
+                <p>
+                  Domestic India orders of <strong>₹1,999 or more</strong> ship
+                  free. International DHL Express orders of{" "}
+                  <strong>$250 USD or more</strong> ship free worldwide.
+                </p>
+              ),
+            },
+            {
+              question: "Will double-folding over 3.0m crease my fabric?",
+              answer: (
+                <p>
+                  No. Cuts above 3.0m are softly book-folded once along the
+                  center grain onto an <strong>84–85 cm kraft core</strong>{" "}
+                  inside a square carton (&le; 100 cm) to prevent hard creases
+                  and avoid DHL Express oversize fees. Delicate silks/velvets
+                  can upgrade to an open-width boxed tube (+₹2,500) at checkout.
+                </p>
+              ),
+            },
+            {
+              question: "Are international customs duties included at checkout?",
+              answer: (
+                <p>
+                  Exports ship at <strong>0% Indian IGST under Form RFD-11 LUT</strong>{" "}
+                  with 8-digit ITC-HS codes. Destination import VAT or customs
+                  duties (under 2026 US, EU, UK, and UAE rules) are collected by
+                  DHL Express on arrival.
+                </p>
+              ),
+            },
+          ]}
+        />
 
         <p className="text-xs text-[#59534B]">
           Questions before ordering?{" "}

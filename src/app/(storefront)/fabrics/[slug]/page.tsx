@@ -7,6 +7,7 @@ import {
   getFabricBySlug,
 } from "@/lib/dal/catalog";
 import { FabricCutSelector } from "@/components/FabricCutSelector";
+import { EditorialFaq } from "@/components/EditorialFaq";
 import {
   GarmentYardageEstimator,
   PdpVisualGallery,
@@ -282,72 +283,68 @@ export default async function ProductDetailPage({
             {/* Module 4: Inline Garment Yardage Calculator */}
             <GarmentYardageEstimator usableWidthCm={fabric.usableWidthCm} />
 
-            {/* Module 5: Expandable Shipping, 2026 Customs & Cut-Goods Return Guarantee */}
-            <details className="bg-[#EAE6DD] border border-[#CBC4B5] group">
-              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1C1A18]">
-                <span className="inline-flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-[#5C4D3E]" />
-                  Archival Packaging, Shipping Rates &amp; 2026 Customs
-                </span>
-                <span className="font-mono text-xs text-[#59534B] group-open:rotate-45 transition-transform duration-150">
-                  +
-                </span>
-              </summary>
-              <div className="px-5 pb-5 pt-3 border-t border-[#CBC4B5] space-y-2.5 text-xs text-[#544E46] leading-relaxed">
-                <p>
-                  <strong>Domestic India:</strong> Free insured delivery on
-                  orders &ge; ₹1,999 (₹149 below ₹1,999; ₹49 swatches-only).
-                  Dispatched from Okhla, New Delhi in 24–48 business hours
-                  (transit: 2–4 business days).
-                </p>
-                <p>
-                  <strong>84–85 cm Double-Fold Boxed Core (&gt; 3.0m):</strong>{" "}
-                  Cuts above 3.0 meters are book-folded once along the center
-                  grain onto an 84–85 cm kraft core inside a square outer carton
-                  (&le; 100 cm), preventing hard creases while eliminating DHL
-                  Express &gt; 100 cm Oversize fees.
-                </p>
-                <p>
-                  <strong>International Export (0% Indian IGST under LUT):</strong>{" "}
-                  $28 flat DHL Express (Free &ge; $250). Destination import
-                  VAT/customs duties apply under 2026 US, EU (€3/item duty
-                  &le; €150), UK (&gt; £135), and UAE rules.{" "}
-                  <Link href="/shipping" className="underline text-[#1C1A18]">
-                    View full shipping &amp; customs table &rarr;
-                  </Link>
-                </p>
-              </div>
-            </details>
-
-            <details className="bg-[#EAE6DD] border border-[#CBC4B5] group">
-              <summary className="min-h-[52px] px-5 py-3.5 cursor-pointer flex items-center justify-between font-serif text-lg text-[#1C1A18]">
-                <span className="inline-flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#5C4D3E]" />
-                  Cut-Goods Cancellation &amp; 14-Day Defect Guarantee
-                </span>
-                <span className="font-mono text-xs text-[#59534B] group-open:rotate-45 transition-transform duration-150">
-                  +
-                </span>
-              </summary>
-              <div className="px-5 pb-5 pt-3 border-t border-[#CBC4B5] space-y-2 text-xs text-[#544E46] leading-relaxed">
-                <p>
-                  <strong>Before Cutting (Before Cutting):</strong> Full 100%
-                  cancellation and refund with zero restocking fee before shears
-                  touch your reserved bolt.
-                </p>
-                <p>
-                  <strong>After Delivery (14-Day Inspection Window):</strong>{" "}
-                  Because custom meterage is cut specifically to your pattern
-                  length, post-cut returns apply to verified weave flaws,
-                  stains, GSM/width variance beyond ±5%, or wrong dye-lot
-                  dispatch—resolved with free pickup and a 100% replacement or
-                  Section 34 GST refund.{" "}
-                  <Link href="/returns" className="underline text-[#1C1A18]">
-                    Read full return policy &rarr;
-                  </Link>
-                </p>
-              </div>
-            </details>
+            {/* Module 5: Refined Shipping, 2026 Customs & Cut-Goods Return Accordion */}
+            <EditorialFaq
+              hideNumbers
+              items={[
+                {
+                  id: "shipping-customs",
+                  icon: <Truck className="w-4 h-4" />,
+                  question: "Archival Packaging, Shipping Rates & 2026 Customs",
+                  answer: (
+                    <>
+                      <p>
+                        <strong>Domestic India:</strong> Free insured delivery on
+                        orders &ge; ₹1,999 (₹149 below ₹1,999; ₹49 swatches-only).
+                        Dispatched from Okhla, New Delhi in 24–48 business hours
+                        (transit: 2–4 business days).
+                      </p>
+                      <p>
+                        <strong>84–85 cm Double-Fold Boxed Core (&gt; 3.0m):</strong>{" "}
+                        Cuts above 3.0 meters are book-folded once along the center
+                        grain onto an 84–85 cm kraft core inside a square outer carton
+                        (&le; 100 cm), preventing hard creases while eliminating DHL
+                        Express &gt; 100 cm Oversize fees.
+                      </p>
+                      <p>
+                        <strong>International Export (0% Indian IGST under LUT):</strong>{" "}
+                        $28 flat DHL Express (Free &ge; $250). Destination import
+                        VAT/customs duties apply under 2026 US, EU (€3/item duty
+                        &le; €150), UK (&gt; £135), and UAE rules.{" "}
+                        <Link href="/shipping" className="underline text-[#1C1A18] hover:text-pine">
+                          View full shipping &amp; customs table &rarr;
+                        </Link>
+                      </p>
+                    </>
+                  ),
+                },
+                {
+                  id: "returns-guarantee",
+                  icon: <ShieldCheck className="w-4 h-4" />,
+                  question: "Cut-Goods Cancellation & 14-Day Defect Guarantee",
+                  answer: (
+                    <>
+                      <p>
+                        <strong>Before Cutting:</strong> Full 100% cancellation
+                        and refund with zero restocking fee before shears touch
+                        your reserved bolt.
+                      </p>
+                      <p>
+                        <strong>After Delivery (14-Day Inspection Window):</strong>{" "}
+                        Because custom meterage is cut specifically to your pattern
+                        length, post-cut returns apply to verified weave flaws,
+                        stains, GSM/width variance beyond ±5%, or wrong dye-lot
+                        dispatch — resolved with free pickup and a 100% replacement
+                        or Section 34 GST refund.{" "}
+                        <Link href="/returns" className="underline text-[#1C1A18] hover:text-pine">
+                          Read full return policy &rarr;
+                        </Link>
+                      </p>
+                    </>
+                  ),
+                },
+              ]}
+            />
           </div>
         </div>
       </div>

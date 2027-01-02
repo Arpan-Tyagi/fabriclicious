@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EditorialFaq } from "@/components/EditorialFaq";
 import { MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -104,9 +105,9 @@ export default function AboutStudioPage() {
                 Never two spliced offcuts in one garment.
               </h3>
               <p className="text-sm text-[#544E46] leading-relaxed">
-                Our database locks an exact physical bolt (`roll_code` and
-                `dye_lot`) for 15 minutes during checkout before payment capture.
-                When a bolt drops under 0.8m, it moves automatically to{" "}
+                Our database locks one exact physical bolt and dye lot for 15
+                minutes during checkout before payment capture. When a bolt
+                drops under 0.8m, it moves automatically to{" "}
                 <Link href="/remnants" className="underline text-[#1C1A18]">
                   /remnants
                 </Link>{" "}
@@ -176,6 +177,66 @@ export default function AboutStudioPage() {
             </Link>
           </div>
         </section>
+
+        <EditorialFaq
+          eyebrow="About Our Studio"
+          heading="Lineage & Ordering FAQs"
+          items={[
+            {
+              question: "How are Fabriclicious and Mithila Enterprises related?",
+              defaultOpen: true,
+              answer: (
+                <p>
+                  Fabriclicious is the retail cutting studio of{" "}
+                  <strong>Mithila Enterprises (Est. 1984, New Delhi)</strong>.
+                  Buy 0.5m–19.9m single-bolt cuts here (with automatic{" "}
+                  <strong>15% off on 10.0m+</strong>), or visit{" "}
+                  <a
+                    href="https://mithilaenterprises.co.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline text-[#1C1A18] hover:text-pine"
+                  >
+                    mithilaenterprises.co.in
+                  </a>{" "}
+                  for 20m+ fresh sealed rolls and export surplus wholesale lots.
+                </p>
+              ),
+            },
+            {
+              question: "Can I see a bolt in daylight before ordering meters?",
+              answer: (
+                <p>
+                  Yes. Request a free 15-second natural daylight video on{" "}
+                  <a
+                    href="https://wa.me/919818555220"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline text-[#1C1A18] hover:text-pine"
+                  >
+                    WhatsApp (+91 98185 55220)
+                  </a>
+                  , or order a{" "}
+                  <Link href="/swatches" className="underline text-[#1C1A18] hover:text-pine">
+                    10×10 cm daylight swatch
+                  </Link>{" "}
+                  (100% credited on orders of 2.0m+).
+                </p>
+              ),
+            },
+            {
+              question: "Do you provide proper GST invoices for boutiques?",
+              answer: (
+                <p>
+                  Yes — every domestic order generates a sequential CGST Rule 46
+                  tax invoice (flat 5% GST on unstitched Chapters 50–60 fabrics)
+                  supporting full boutique input-tax credit, downloadable right
+                  from your account.
+                </p>
+              ),
+            },
+          ]}
+        />
       </div>
     </div>
   );

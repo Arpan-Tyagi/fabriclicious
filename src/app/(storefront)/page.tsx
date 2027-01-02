@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { AtelierHeroSection } from "@/components/AtelierHeroSection";
+import { EditorialFaq } from "@/components/EditorialFaq";
 import {
   EffectiveFxHydrator,
   HomeAtelierProcessSection,
@@ -351,42 +352,84 @@ export default async function HomePage() {
           stagger={0.09}
           className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12"
         >
-          <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-2">
-              <span className="font-mono text-eyebrow uppercase tracking-[0.14em] text-[#59534B]">
-                Direct Answers
-              </span>
-              <h2 className="font-serif text-fluid-h3 text-[#1C1A18]">
-                Cutting &amp; Dispatch Standards
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {[
+          <div className="lg:col-span-6">
+            <EditorialFaq
+              eyebrow="Direct Answers"
+              heading="Cutting & Dispatch Standards"
+              compact
+              items={[
                 {
-                  q: "How do you guarantee continuous yardage without roll breaks?",
-                  a: "Every cut order reserves integer decimeters against one specific B2C open bolt in our Okhla warehouse using row-level database locking. We never splice two shorter pieces together.",
+                  question:
+                    "How do you guarantee continuous yardage without roll breaks?",
+                  defaultOpen: true,
+                  answer: (
+                    <p>
+                      Every cut order reserves integer decimeters against one
+                      specific open bolt in our Okhla warehouse using row-level
+                      database locking. We never splice two shorter pieces
+                      together without your written approval.
+                    </p>
+                  ),
                 },
                 {
-                  q: "How does the ₹149 / ₹599 swatch credit work?",
-                  a: "Order single 10×10 cm swatches for ₹149 or a 5-Swatch Discovery Box for ₹599. Once delivered, 100% of your swatch spend automatically credits against your next continuous fabric order of 2.0 meters or more.",
+                  question: "How does the ₹149 / ₹599 swatch credit work?",
+                  answer: (
+                    <p>
+                      Order single 10×10 cm daylight swatches for ₹149 or a
+                      5-Swatch Discovery Box for ₹599. Once delivered, 100% of
+                      your swatch spend credits back post-tax on your next
+                      continuous fabric order of 2.0 meters or more.
+                    </p>
+                  ),
                 },
                 {
-                  q: "Can I cancel or modify a custom-cut fabric order?",
-                  a: "Yes — any time before our master cutter transitions your order to Cut In Progress on the table. Once custom length is physically sheared from the bolt, returns apply strictly to verified weave defects or transit damage.",
+                  question:
+                    "When do I get 15% off vs. 20m+ wholesale roll pricing?",
+                  answer: (
+                    <p>
+                      Orders of 10.0m–19.9m across regular continuous cuts
+                      unlock <strong>15% off automatically</strong> at checkout.
+                      For 20.0m+ fresh factory-sealed rolls or export surplus
+                      lots, visit our parent company{" "}
+                      <a
+                        href="https://mithilaenterprises.co.in"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2 text-[#1C1A18] hover:text-pine"
+                      >
+                        mithilaenterprises.co.in
+                      </a>
+                      .
+                    </p>
+                  ),
                 },
-              ].map((item) => (
-                <div
-                  key={item.q}
-                  className="rounded-xl bg-[#EAE6DD] border border-[#CBC4B5] p-5 space-y-2"
-                >
-                  <h3 className="font-serif text-lg text-[#1C1A18]">{item.q}</h3>
-                  <p className="font-sans text-sm text-[#544E46] leading-relaxed">
-                    {item.a}
-                  </p>
-                </div>
-              ))}
-            </div>
+                {
+                  question:
+                    "Can I cancel or modify a custom-cut fabric order?",
+                  answer: (
+                    <p>
+                      Yes — any time before our master cutter transitions your
+                      order to <strong>Cut in Progress</strong> on the table.
+                      Once physically sheared from the bolt, returns apply to
+                      verified mill defects, length/GSM variance beyond ±5%, or
+                      wrong dye-lot dispatch within 14 days.
+                    </p>
+                  ),
+                },
+                {
+                  question: "How are GST and international exports billed?",
+                  answer: (
+                    <p>
+                      Unstitched fabrics (Chapters 50–60) carry flat{" "}
+                      <strong>5% GST</strong> with CGST Rule 46 invoices for
+                      input-tax credit. International orders bill at{" "}
+                      <strong>0% IGST under Form RFD-11 LUT</strong> via DHL
+                      Express.
+                    </p>
+                  ),
+                },
+              ]}
+            />
           </div>
 
           <div className="lg:col-span-6 space-y-6">
