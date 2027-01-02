@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JournalCover } from "@/components/JournalCover";
+import { resolveJournalCoverTheme } from "@/lib/domain/journalCover";
 import {
   getPublishedJournalArticleBySlug,
   listPublishedJournalArticles,
@@ -27,6 +28,15 @@ export async function generateMetadata({
     };
   }
 
+  const coverTheme = resolveJournalCoverTheme(
+    article.title,
+    article.category,
+    slug
+  );
+  const coverAbsoluteUrl = article.coverImageUrl
+    ? article.coverImageUrl
+    : `https://www.fabriclicious.com${coverTheme.coverImage}`;
+
   return {
     title: article.title, // Root layout template appends " | Fabriclicious" cleanly once!
     description: article.excerpt,
@@ -36,6 +46,20 @@ export async function generateMetadata({
       description: article.excerpt,
       url: `https://www.fabriclicious.com/journal/${slug}`,
       type: "article",
+      images: [
+        {
+          url: coverAbsoluteUrl,
+          width: 1200,
+          height: 675,
+          alt: `${article.title} — ${coverTheme.altSubject}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${article.title} | Fabriclicious`,
+      description: article.excerpt,
+      images: [coverAbsoluteUrl],
     },
   };
 }
@@ -119,12 +143,21 @@ export default async function JournalDetailPage({
     .slice(0, 3);
 
   const publishTimestamp = `${article.publishDate}T09:00:00+05:30`;
+  const coverTheme = resolveJournalCoverTheme(
+    article.title,
+    article.category,
+    slug
+  );
+  const coverAbsoluteUrl = article.coverImageUrl
+    ? article.coverImageUrl
+    : `https://www.fabriclicious.com${coverTheme.coverImage}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.title,
     description: article.excerpt,
+    image: coverAbsoluteUrl,
     url: `https://www.fabriclicious.com/journal/${slug}`,
     datePublished: publishTimestamp,
     dateModified: publishTimestamp,
@@ -192,6 +225,7 @@ export default async function JournalDetailPage({
             title={article.title}
             category={article.category}
             readTime={article.readTime}
+            coverImageUrl={article.coverImageUrl}
             variant="hero"
           />
         </header>

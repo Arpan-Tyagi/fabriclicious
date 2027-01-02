@@ -43,7 +43,7 @@ export default async function StorefrontJournalPage({
         {/* Header — Clean Brand Isolation */}
         <header className="border-b border-[#CBC4B5] pb-8 space-y-3 max-w-3xl">
           <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
-            Fabriclicious Atelier Journal • Practical Tailoring &amp; Cloth Guides
+            Fabriclicious Journal • Practical Tailoring &amp; Cloth Guides
           </p>
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.06]">
             Plain-English Fabric &amp; Sewing Guides
@@ -59,7 +59,7 @@ export default async function StorefrontJournalPage({
         {featured && (
           <Link
             href={`/journal/${featured.slug}`}
-            className="block bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors p-6 md:p-8 rounded-2xl"
+            className="group block bg-[#EAE6DD] border border-[#CBC4B5] hover:border-[#7A7165] transition-colors duration-200 ease-atelier-out p-6 md:p-8 rounded-2xl"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6">
@@ -68,6 +68,7 @@ export default async function StorefrontJournalPage({
                   title={featured.title}
                   category={featured.category}
                   readTime={featured.readTime}
+                  coverImageUrl={featured.coverImageUrl}
                   variant="featured"
                 />
               </div>
@@ -138,6 +139,7 @@ export default async function StorefrontJournalPage({
                     title={article.title}
                     category={article.category}
                     readTime={article.readTime}
+                    coverImageUrl={article.coverImageUrl}
                     variant="card"
                   />
                   <div className="flex items-center justify-between font-mono text-[11px] text-[#59534B] tabular-nums">
