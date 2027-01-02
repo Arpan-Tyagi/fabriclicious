@@ -180,6 +180,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|images/|videos/|api/webhooks/|robots\\.txt|sitemap\\.xml).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|favicon-32x32\\.png|apple-touch-icon\\.png|icon-512\\.png|images/|videos/|api/webhooks/|robots\\.txt|sitemap\\.xml).*)",
   ],
 };

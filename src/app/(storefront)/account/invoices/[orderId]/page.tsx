@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { BrandLogo } from "@/components/BrandLogo";
 import { requireCustomer } from "@/lib/dal/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
@@ -50,8 +51,13 @@ export default async function TaxInvoiceDetailPage({
     <div className="min-h-screen bg-[#E6E2D8] text-[#1C1A18] py-12 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto bg-white border border-[#7A7165] p-8 md:p-12 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#CBC4B5] pb-6">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[#59534B]">
+          <div className="space-y-2">
+            <BrandLogo
+              variant="horizontal"
+              showTagline
+              imgClassName="h-9 w-9 shrink-0 object-contain"
+            />
+            <p className="font-mono text-xs uppercase tracking-widest text-[#59534B] pt-1">
               {isExport
                 ? "Commercial Export Invoice (Form GST RFD-11 LUT)"
                 : "Tax Invoice (CGST Rule 46 — GST 2.0)"}

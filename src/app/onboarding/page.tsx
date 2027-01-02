@@ -1,7 +1,9 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import Link from "next/link";
 import PhoneInput from "react-phone-number-input/input";
+import { BrandLogo } from "@/components/BrandLogo";
 import { completeOnboarding } from "./actions";
 
 export default function OnboardingPage() {
@@ -14,6 +16,15 @@ export default function OnboardingPage() {
   return (
     <main className="flex-1 flex min-h-[100dvh] items-center justify-center p-6 bg-canvas text-umber">
       <div className="w-full max-w-lg rounded-2xl bg-chalk border border-hemp p-8 sm:p-10 space-y-8">
+        <div className="pb-4 border-b border-hemp">
+          <Link href="/" className="inline-flex">
+            <BrandLogo
+              variant="horizontal"
+              showTagline
+              imgClassName="h-9 w-9 shrink-0 object-contain"
+            />
+          </Link>
+        </div>
         <div className="space-y-3">
           <span className="font-mono text-eyebrow uppercase tracking-[0.2em] text-pine block">
             Client Profile • Okhla Cutting Ledger

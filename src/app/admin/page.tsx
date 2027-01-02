@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { createClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/dal/auth";
 import { redirect } from "next/navigation";
@@ -38,7 +39,14 @@ export default async function AdminDashboardPage() {
     <div className="p-8 max-w-7xl mx-auto space-y-10">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-hemp pb-6">
-        <div>
+        <div className="space-y-2">
+          <Link href="/" className="inline-flex">
+            <BrandLogo
+              variant="horizontal"
+              showTagline
+              imgClassName="h-9 w-9 shrink-0 object-contain"
+            />
+          </Link>
           <h1 className="font-serif text-4xl text-umber tracking-tight">Admin Command Center</h1>
           <p className="font-mono text-xs uppercase tracking-widest text-umber/60 mt-1">
             Real-time Metrics & Inventory Roll Intelligence

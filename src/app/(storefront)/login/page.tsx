@@ -3,6 +3,7 @@
 import { Suspense, useActionState, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { BrandLogo } from "@/components/BrandLogo";
 import { authFormAction } from "./actions";
 
 type AuthMode = "signin" | "signup" | "magic" | "reset";
@@ -18,6 +19,15 @@ function LoginFormInner() {
 
   return (
     <div className="w-full max-w-md mx-auto bg-[#EAE6DD] border border-[#CBC4B5] p-8 md:p-10 space-y-6">
+      <div className="pb-4 border-b border-[#CBC4B5]">
+        <Link href="/" className="inline-flex">
+          <BrandLogo
+            variant="horizontal"
+            showTagline
+            imgClassName="h-9 w-9 shrink-0 object-contain"
+          />
+        </Link>
+      </div>
       <div className="space-y-1.5">
         <p className="font-mono text-[11px] uppercase tracking-widest text-[#59534B]">
           Fabriclicious Client Access
