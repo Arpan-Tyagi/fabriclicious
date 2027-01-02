@@ -451,7 +451,7 @@ export function CatalogClient({
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {filteredProducts.map((product) => {
+              {filteredProducts.map((product, index) => {
                 const unitPaise = convertRatePerMeterToUnitPaise(
                   product.pricePerMeterPaise,
                   lengthUnit
@@ -467,7 +467,7 @@ export function CatalogClient({
                         <img
                           src={product.heroImageUrl}
                           alt={`${product.title} — ${product.compositionSummary}`}
-                          loading="lazy"
+                          loading={index < 3 ? "eager" : "lazy"}
                           decoding="async"
                           className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
                         />

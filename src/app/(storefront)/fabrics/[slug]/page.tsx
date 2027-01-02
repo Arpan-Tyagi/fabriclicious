@@ -59,9 +59,18 @@ export default async function ProductDetailPage({
     notFound();
   }
 
-  const absoluteImageUrl = fabric.heroImageUrl.startsWith("http")
-    ? fabric.heroImageUrl
-    : `https://www.fabriclicious.com${fabric.heroImageUrl}`;
+  const toAbsoluteUrl = (u: string) =>
+    u.startsWith("http") ? u : `https://www.fabriclicious.com${u}`;
+  const productImages = [
+    fabric.heroImageUrl,
+    fabric.macroWeaveUrl,
+    fabric.drapeImageUrl,
+    fabric.lifestyleImageUrl,
+    fabric.secondaryLifestyleImageUrl,
+  ]
+    .filter((u): u is string => Boolean(u))
+    .filter((u, idx, arr) => arr.indexOf(u) === idx)
+    .map(toAbsoluteUrl);
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -69,7 +78,7 @@ export default async function ProductDetailPage({
     name: fabric.title,
     sku: fabric.sku,
     description: fabric.description,
-    image: absoluteImageUrl,
+    image: productImages,
     brand: {
       "@type": "Brand",
       name: "Fabriclicious",
@@ -155,7 +164,7 @@ export default async function ProductDetailPage({
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Module 1: 4-Asset Visual Gallery + Calibration Note */}
+          {/* Module 1: Visual Gallery + Calibration Note */}
           <div className="lg:col-span-6 lg:sticky lg:top-[128px]">
             <PdpVisualGallery
               title={fabric.title}
@@ -163,6 +172,7 @@ export default async function ProductDetailPage({
               macroWeaveUrl={fabric.macroWeaveUrl}
               drapeImageUrl={fabric.drapeImageUrl}
               lifestyleImageUrl={fabric.lifestyleImageUrl}
+              secondaryLifestyleImageUrl={fabric.secondaryLifestyleImageUrl}
               drapeVideoUrl={fabric.drapeVideoUrl}
               usableWidthCm={fabric.usableWidthCm}
               gsm={fabric.gsm}

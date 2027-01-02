@@ -12,12 +12,13 @@ interface PdpGalleryProps {
   macroWeaveUrl: string;
   drapeImageUrl: string;
   lifestyleImageUrl?: string | null;
+  secondaryLifestyleImageUrl?: string | null;
   drapeVideoUrl: string | null;
   usableWidthCm: number;
   gsm: number;
 }
 
-type AssetTab = "scale" | "macro" | "drape" | "lifestyle" | "video";
+type AssetTab = "scale" | "macro" | "drape" | "lifestyle" | "lifestyle2" | "video";
 
 export function PdpVisualGallery({
   title,
@@ -25,6 +26,7 @@ export function PdpVisualGallery({
   macroWeaveUrl,
   drapeImageUrl,
   lifestyleImageUrl,
+  secondaryLifestyleImageUrl,
   drapeVideoUrl,
   usableWidthCm,
   gsm,
@@ -32,6 +34,42 @@ export function PdpVisualGallery({
   const [activeTab, setActiveTab] = useState<AssetTab>("scale");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const hasTwoLifestyle = Boolean(lifestyleImageUrl && secondaryLifestyleImageUrl);
+
+  // Preload alternate gallery frames in the background so tab switches are instant.
+  useEffect(() => {
+    const urls = [
+      heroImageUrl,
+      macroWeaveUrl,
+      drapeImageUrl,
+      lifestyleImageUrl,
+      secondaryLifestyleImageUrl,
+    ].filter((u): u is string => Boolean(u));
+    const unique = Array.from(new Set(urls));
+    unique.forEach((url) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = url;
+    });
+  }, [
+    heroImageUrl,
+    macroWeaveUrl,
+    drapeImageUrl,
+    lifestyleImageUrl,
+    secondaryLifestyleImageUrl,
+  ]);
+  const totalTabs =
+    3 +
+    (lifestyleImageUrl ? 1 : 0) +
+    (secondaryLifestyleImageUrl ? 1 : 0) +
+    (drapeVideoUrl ? 1 : 0);
+  const gridColsClass =
+    totalTabs >= 6
+      ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-6"
+      : totalTabs === 5
+        ? "grid-cols-2 sm:grid-cols-5"
+        : "grid-cols-2 sm:grid-cols-4";
+  const videoTabNum = hasTwoLifestyle ? "06" : lifestyleImageUrl ? "05" : "04";
 
   useEffect(() => {
     if (activeTab !== "video" || !videoRef.current) return;
@@ -129,11 +167,37 @@ export function PdpVisualGallery({
             >
               <img
                 src={lifestyleImageUrl}
-                alt={`${title} — Fabric-in-Use editorial lifestyle shot`}
+                alt={
+                  hasTwoLifestyle
+                    ? `${title} — apparel use-case editorial shot`
+                    : `${title} — Fabric-in-Use editorial lifestyle shot`
+                }
                 className="w-full h-full object-contain bg-[#EAE6DD]"
               />
               <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
-                Fabric-in-Use Editorial • {gsm} GSM (±5%)
+                {hasTwoLifestyle
+                  ? `Apparel Use • Garment Drape (${gsm} GSM)`
+                  : `Fabric-in-Use Editorial • ${gsm} GSM (±5%)`}
+              </div>
+            </motion.div>
+          )}
+
+          {activeTab === "lifestyle2" && secondaryLifestyleImageUrl && (
+            <motion.div
+              key="lifestyle2"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+              className="w-full h-full relative border border-[#CBC4B5]"
+            >
+              <img
+                src={secondaryLifestyleImageUrl}
+                alt={`${title} — home decor soft furnishings use-case shot`}
+                className="w-full h-full object-contain bg-[#EAE6DD]"
+              />
+              <div className="absolute bottom-4 left-4 bg-[#EAE6DD]/95 border border-[#CBC4B5] px-3 py-1.5 font-mono text-[11px]">
+                Home Use • Soft Furnishings ({gsm} GSM)
               </div>
             </motion.div>
           )}
@@ -165,23 +229,23 @@ export function PdpVisualGallery({
         </AnimatePresence>
       </div>
 
-      {/* 4-Asset Selector Strip (balanced 2x2 on mobile, 4-across on desktop) */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px]">
+      {/* Asset Selector Strip (balanced grid on mobile & desktop) */}
+      <div className={`grid ${gridColsClass} gap-2 font-mono text-[11px]`}>
         <button
           type="button"
           onClick={() => setActiveTab("scale")}
-          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+          className={`min-h-[44px] px-2.5 py-2 border text-left whitespace-nowrap active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
             activeTab === "scale"
               ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
           }`}
         >
-          01. Master Scale
+          {hasTwoLifestyle ? "01. Scale" : "01. Master Scale"}
         </button>
         <button
           type="button"
           onClick={() => setActiveTab("macro")}
-          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+          className={`min-h-[44px] px-2.5 py-2 border text-left whitespace-nowrap active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
             activeTab === "macro"
               ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
@@ -192,38 +256,53 @@ export function PdpVisualGallery({
         <button
           type="button"
           onClick={() => setActiveTab("drape")}
-          className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+          className={`min-h-[44px] px-2.5 py-2 border text-left whitespace-nowrap active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
             activeTab === "drape"
               ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
               : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
           }`}
         >
-          03. Soft Drape
+          {hasTwoLifestyle ? "03. Drape" : "03. Soft Drape"}
         </button>
         {lifestyleImageUrl && (
           <button
             type="button"
             onClick={() => setActiveTab("lifestyle")}
-            className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+            className={`min-h-[44px] px-2.5 py-2 border text-left whitespace-nowrap active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
               activeTab === "lifestyle"
                 ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
                 : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
             }`}
           >
-            04. Fabric-in-Use
+            {hasTwoLifestyle ? "04. Apparel" : "04. Fabric-in-Use"}
+          </button>
+        )}
+        {secondaryLifestyleImageUrl && (
+          <button
+            type="button"
+            onClick={() => setActiveTab("lifestyle2")}
+            className={`min-h-[44px] px-2.5 py-2 border text-left whitespace-nowrap active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+              !drapeVideoUrl ? "col-span-2 sm:col-span-1" : ""
+            } ${
+              activeTab === "lifestyle2"
+                ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
+                : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
+            }`}
+          >
+            05. Home
           </button>
         )}
         {drapeVideoUrl && (
           <button
             type="button"
             onClick={() => setActiveTab("video")}
-            className={`min-h-[44px] px-2.5 py-2 border text-left active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
+            className={`min-h-[44px] px-2.5 py-2 border text-left whitespace-nowrap active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150 ${
               activeTab === "video"
                 ? "bg-[#5C4D3E] text-[#E6E2D8] border-[#5C4D3E]"
                 : "bg-[#EAE6DD] text-[#1C1A18] border-[#CBC4B5] hover:border-[#7A7165]"
             }`}
           >
-            04. In-Use Clip
+            {videoTabNum}. In-Use Clip
           </button>
         )}
       </div>

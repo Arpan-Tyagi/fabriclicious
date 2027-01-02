@@ -56,6 +56,7 @@ export interface CatalogFabric {
   macroWeaveUrl: string;
   drapeImageUrl: string;
   lifestyleImageUrl: string | null;
+  secondaryLifestyleImageUrl: string | null;
   drapeVideoUrl: string | null;
   bestSuitedFor: string[];
   isFeatured: boolean;
@@ -172,6 +173,8 @@ function mapProductRowToCatalogFabric(row: Record<string, unknown>): CatalogFabr
   );
   const lifestyleImageUrl =
     varImages.length >= 4 && varImages[3] ? String(varImages[3]) : null;
+  const secondaryLifestyleImageUrl =
+    varImages.length >= 5 && varImages[4] ? String(varImages[4]) : null;
 
   return {
     id: String(row.id),
@@ -204,6 +207,7 @@ function mapProductRowToCatalogFabric(row: Record<string, unknown>): CatalogFabr
     macroWeaveUrl,
     drapeImageUrl,
     lifestyleImageUrl,
+    secondaryLifestyleImageUrl,
     drapeVideoUrl: row.drape_video_url ? String(row.drape_video_url) : null,
     bestSuitedFor: Array.isArray(row.best_suited_for)
       ? (row.best_suited_for as string[])
