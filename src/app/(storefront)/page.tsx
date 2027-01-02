@@ -104,9 +104,9 @@ export default async function HomePage() {
                       <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-[#EAE6DD]/95 border border-[#CBC4B5] font-mono text-[11px] uppercase tracking-[0.06em] text-[#1C1A18] tabular-nums">
                         {indexTag} • {cat.gsmRange}
                       </div>
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[11px] flex items-center justify-between tabular-nums">
-                        <span>Flagship Warm-Climate Weave</span>
-                        <span>
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[#1C1A18]/85 text-[#E6E2D8] font-mono text-[11px] flex items-center justify-between gap-2 tabular-nums">
+                        <span className="truncate">Flagship Weave</span>
+                        <span className="shrink-0">
                           {cat.activeBoltCount}{" "}
                           {cat.activeBoltCount === 1 ? "Bolt" : "Bolts"} Open
                         </span>
