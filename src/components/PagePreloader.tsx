@@ -59,7 +59,7 @@ export function PagePreloader() {
     >
       <div className="flex flex-col items-center gap-4">
         <img
-          src="/images/logo-rosette.svg"
+          src="/images/logo-rosette.svg?v=2"
           alt=""
           width={64}
           height={64}

@@ -19,8 +19,8 @@ export function BrandLogo({
 }: BrandLogoProps) {
   const isDark = theme === "dark";
   const rosetteSrc = isDark
-    ? "/images/logo-rosette-light.svg"
-    : "/images/logo-rosette.svg";
+    ? "/images/logo-rosette-light.svg?v=2"
+    : "/images/logo-rosette.svg?v=2";
   const wordmarkColor = isDark ? "text-[#EAE6DD]" : "text-[#1C1A18]";
   const taglineColor = isDark ? "text-[#CBC4B5]" : "text-[#59534B]";
 

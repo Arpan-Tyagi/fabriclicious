@@ -178,7 +178,7 @@ export default async function JournalDetailPage({
       name: "Fabriclicious",
       logo: {
         "@type": "ImageObject",
-        url: "https://www.fabriclicious.com/images/logo-horizontal.png",
+        url: "https://www.fabriclicious.com/images/logo-horizontal.png?v=2",
       },
     },
     articleSection: article.category,

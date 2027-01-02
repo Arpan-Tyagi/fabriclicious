@@ -82,13 +82,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "32x32" },
-      { url: "/images/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "32x32" },
+      { url: "/images/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/icon-512.png?v=2", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-touch-icon.png?v=2",
   },
 };
 
@@ -100,7 +100,7 @@ const organizationSchema = {
       "@id": "https://www.fabriclicious.com/#organization",
       name: "Fabriclicious",
       url: "https://www.fabriclicious.com",
-      logo: "https://www.fabriclicious.com/images/logo-horizontal.png",
+      logo: "https://www.fabriclicious.com/images/logo-horizontal.png?v=2",
       email: "mithlaenterprises11@gmail.com",
       telephone: "+91-9818555220",
       taxID: "07AGUPM2548P1ZH",
