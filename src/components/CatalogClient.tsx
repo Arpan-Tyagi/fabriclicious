@@ -467,7 +467,7 @@ export function CatalogClient({
                         <img
                           src={product.heroImageUrl}
                           alt={`${product.title} — ${product.compositionSummary}`}
-                          loading={index < 3 ? "eager" : "lazy"}
+                          loading={index < 6 ? "eager" : "lazy"}
                           decoding="async"
                           className="w-full h-full object-cover transition-transform duration-200 ease-atelier-out group-hover:scale-[1.03]"
                         />
