@@ -129,7 +129,7 @@ export function AtelierHeroSection({
           aria-label="Macro view of natural woven fabric drape in daylight"
           className="w-full h-full object-cover"
         >
-          <source src="/videos/herobng.webm" type="video/webm" />
+          <source src="/videos/Silk_cascading_i.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18] via-[#1C1A18]/55 to-[#1C1A18]/25 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1C1A18]/80 via-[#1C1A18]/35 to-[#1C1A18]/60 pointer-events-none" />
