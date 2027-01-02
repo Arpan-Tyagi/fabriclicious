@@ -4,6 +4,7 @@ import {
   listPublishedFabrics,
 } from "@/lib/dal/catalog";
 import { listPublishedJournalArticles } from "@/lib/domain/journalArchive";
+import { resolveJournalCoverTheme } from "@/lib/domain/journalCover";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.fabriclicious.com";
@@ -36,19 +37,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  const productRoutes: MetadataRoute.Sitemap = fabrics.map((fabric) => ({
-    url: `${baseUrl}/fabrics/${fabric.slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
+  const productRoutes: MetadataRoute.Sitemap = fabrics.map((fabric) => {
+    const heroImg = fabric.heroImageUrl
+      ? fabric.heroImageUrl.startsWith("http")
+        ? fabric.heroImageUrl
+        : `${baseUrl}${fabric.heroImageUrl}`
+      : null;
+    return {
+      url: `${baseUrl}/fabrics/${fabric.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.85,
+      ...(heroImg ? { images: [heroImg] } : {}),
+    };
+  });
 
-  const journalRoutes: MetadataRoute.Sitemap = articles.map((article) => ({
-    url: `${baseUrl}/journal/${article.slug}`,
-    lastModified: new Date(`${article.publishDate}T09:00:00+05:30`),
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
+  const journalRoutes: MetadataRoute.Sitemap = articles.map((article) => {
+    const theme = resolveJournalCoverTheme(
+      article.title,
+      article.category,
+      article.slug
+    );
+    const sceneUrl = `${baseUrl}${theme.coverImage}`;
+    const ogCardUrl = article.coverImageUrl
+      ? article.coverImageUrl
+      : `${baseUrl}/images/journal/og/${article.slug}.jpg`;
+    return {
+      url: `${baseUrl}/journal/${article.slug}`,
+      lastModified: new Date(`${article.publishDate}T09:00:00+05:30`),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      images: [sceneUrl, ogCardUrl],
+    };
+  });
 
   return [
     ...staticRoutes,

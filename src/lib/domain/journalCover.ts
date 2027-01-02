@@ -6,191 +6,609 @@ export interface JournalCoverTheme {
   metricValue: string;
   subtitleTag: string;
   takeawayLine: string;
+  ogTitle?: string;
 }
+
+const SLUG_COVERS: Record<string, JournalCoverTheme> = {
+  "anatomy-of-drape-silk-satin": {
+    coverImage: "/images/journal/textile-physics.webp",
+    altSubject: "Fluid champagne silk-satin draped over white pattern tissue paper beside a stainless rotary cutter",
+    badgeText: "TEXTILE PHYSICS",
+    metricLabel: "NEEDLE SPEC",
+    metricValue: "MICRO-TEX 60/8",
+    subtitleTag: "Tissue Paper · Rotary Blade · Clean Seam",
+    takeawayLine: "Stop silk satin from sliding, snagging, or puckering.",
+    ogTitle: "Cut & Sew Silk Satin Without Slipping",
+  },
+  "mastering-true-bias": {
+    coverImage: "/images/journal/craftsmanship.webp",
+    altSubject: "Oatmeal linen marked with a 45-degree chalk bias cut line beside matte black tailor shears and brass pins",
+    badgeText: "CUTTING GUIDE",
+    metricLabel: "GRAIN ANGLE",
+    metricValue: "45° TRUE BIAS",
+    subtitleTag: "Warp · Weft · +25% Yardage Allowance",
+    takeawayLine: "Cut 45-degree bias dresses with clean hanging hems.",
+    ogTitle: "How to Cut Fabric on the 45° True Bias",
+  },
+  "belgian-flax-linen-tailoring-guide": {
+    coverImage: "/cat_linen.webp",
+    altSubject: "Natural pure flax linen fabric folded on pale oak showing organic slubs and crisp matte weave",
+    badgeText: "LINEN GUIDE",
+    metricLabel: "FIBER SPEC",
+    metricValue: "100% FLAX",
+    subtitleTag: "Pre-Wash · Cutting · Crisp Pressing",
+    takeawayLine: "Choose, wash, cut, and tailor pure flax linen properly.",
+    ogTitle: "Pure Flax Linen Tailoring & Care Guide",
+  },
+  "fabric-gsm-weight-selection-guide": {
+    coverImage: "/images/journal/buying-guides.webp",
+    altSubject: "Folded natural fabrics stacked from lightweight ivory voile to heavy boiled wool beside a brass ruler",
+    badgeText: "WEIGHT GUIDE",
+    metricLabel: "CALIBRATED RANGE",
+    metricValue: "80–500 GSM",
+    subtitleTag: "Grams per m² · Opacity · Structure",
+    takeawayLine: "Match fabric weight to shirts, dresses, trousers & coats.",
+    ogTitle: "Fabric GSM Chart & Weight Guide",
+  },
+  "herringbone-tweed-pattern-matching": {
+    coverImage: "/cat_tweed.webp",
+    altSubject: "Structured wool tweed fabric swatch displaying crisp woven chevron herringbone pattern",
+    badgeText: "TAILORING",
+    metricLabel: "PATTERN MATCH",
+    metricValue: "CHEVRON & PLAID",
+    subtitleTag: "Lapels · Pockets · Center Back Seams",
+    takeawayLine: "Line up herringbone and plaid cleanly across jacket seams.",
+    ogTitle: "Match Herringbone & Plaid on Jackets",
+  },
+  "single-dye-lot-integrity-continuous-cuts": {
+    coverImage: "/images/journal/b2b-sourcing.webp",
+    altSubject: "Sunlit New Delhi warehouse shelves stocked with full matched dye-lot fabric rolls",
+    badgeText: "TEXTILE SCIENCE",
+    metricLabel: "SHADE CONTROL",
+    metricValue: "1 DYE LOT",
+    subtitleTag: "Continuous Cut · Zero Shade Shift",
+    takeawayLine: "Prevent mismatched fabric colors under natural daylight.",
+    ogTitle: "Single Dye Lots & Continuous Cuts",
+  },
+  "normandy-flax-vs-commercial-linen": {
+    coverImage: "/images/journal/heritage-provenance.webp",
+    altSubject: "Raw combed pale-gold flax fibers compared beside finely woven wet-spun oatmeal linen cloth",
+    badgeText: "FIBER TEST",
+    metricLabel: "QUALITY CHECK",
+    metricValue: "LONG-STAPLE",
+    subtitleTag: "Wet-Spun Flax vs Short-Fiber Tow",
+    takeawayLine: "Tell true wet-spun flax apart from rough store linen.",
+    ogTitle: "Wet-Spun Flax vs Commercial Linen",
+  },
+  "tailoring-without-puckering-wool-twill": {
+    coverImage: "/cat_twill.webp",
+    altSubject: "Structured diagonal cotton twill fabric weave photographed flat in neutral daylight",
+    badgeText: "TAILORING",
+    metricLabel: "SEAM FIXES",
+    metricValue: "5 EASY STEPS",
+    subtitleTag: "Tension · Stitch Length · Steam Press",
+    takeawayLine: "Stop wavy, wrinkled seams on dense wool and twill.",
+    ogTitle: "Stop Seam Puckering on Wool & Twill",
+  },
+  "giza-cotton-poplin-shirting-masterclass": {
+    coverImage: "/cat_cotton.webp",
+    altSubject: "Crisp smooth woven cotton shirting fabric folded neatly on pale oak tabletop",
+    badgeText: "SHIRTING",
+    metricLabel: "FIBER GRADE",
+    metricValue: "LONG-STAPLE",
+    subtitleTag: "Collars · French Seams · Clean Pressing",
+    takeawayLine: "Sew crisp, breathable cotton poplin shirts at home.",
+    ogTitle: "Sew Crisp Cotton Poplin Shirts at Home",
+  },
+  "the-swatch-sampling-protocol": {
+    coverImage: "/images/journal/sourcing-quality.webp",
+    altSubject: "Six pinking-sheared 10x10 cm fabric swatches arranged beside blank cream cards on pale oak",
+    badgeText: "QUALITY CHECK",
+    metricLabel: "SWATCH SIZE",
+    metricValue: "10×10 CM",
+    subtitleTag: "5500K Daylight · 100% Credit on 2m+",
+    takeawayLine: "Test wash shrink, opacity, and feel before buying meters.",
+    ogTitle: "How to Test Fabric Swatches at Home",
+  },
+  "architectural-velvet-pile-direction": {
+    coverImage: "/cat_velvet.webp",
+    altSubject: "Rich velvet fabric showing luminous soft pile sheen and deep matte shadow folds",
+    badgeText: "VELVET GUIDE",
+    metricLabel: "PILE LAYOUT",
+    metricValue: "NAP UP / DOWN",
+    subtitleTag: "Zero Color Shift · Uncrushed Pressing",
+    takeawayLine: "Lay out, cut, and press velvet with zero shade shift.",
+    ogTitle: "Cut & Sew Velvet: Nap Up vs Nap Down",
+  },
+  "como-silk-finishing-hems-seams": {
+    coverImage: "/images/journal/textile-physics.webp",
+    altSubject: "Champagne silk-satin fabric draped over white tissue paper with rotary cutter and glass pins",
+    badgeText: "TAILORING",
+    metricLabel: "EDGE FINISH",
+    metricValue: "3MM BABY HEM",
+    subtitleTag: "French Seams · Zero Wavy Edges",
+    takeawayLine: "Sew delicate 3mm baby hems and French seams on silk.",
+    ogTitle: "Baby Hems & French Seams on Silk",
+  },
+  "sustainable-textile-provenance-natural-fibers": {
+    coverImage: "/images/journal/heritage-provenance.webp",
+    altSubject: "Raw natural flax fibers placed next to woven unbleached oatmeal linen cloth",
+    badgeText: "TEXTILE SCIENCE",
+    metricLabel: "FIBER TRUTH",
+    metricValue: "100% NATURAL",
+    subtitleTag: "Cotton · Linen · Wool · Silk",
+    takeawayLine: "Why natural cloth breathes better and outlives polyester.",
+    ogTitle: "Why Natural Fabrics Outlive Synthetics",
+  },
+  "the-bespoke-wardrobe-fabric-guide": {
+    coverImage: "/vintage_loom.webp",
+    altSubject: "Sunlit Okhla New Delhi cutting studio table prepared with natural bolts and tailoring shears",
+    badgeText: "WARDROBE GUIDE",
+    metricLabel: "FOUNDATIONS",
+    metricValue: "5 ESSENTIALS",
+    subtitleTag: "Suits · Shirts · Dresses · Exact Meters",
+    takeawayLine: "5 lasting fabrics and exact meterage for every wardrobe.",
+    ogTitle: "5 Essential Fabrics & Meterage Guide",
+  },
+  "buy-linen-fabric-online-meter-guide": {
+    coverImage: "/cat_linen.webp",
+    altSubject: "Pure flax linen cloth laid flat showing breathable natural weave on pale oak",
+    badgeText: "BUYING GUIDE",
+    metricLabel: "INDIA CHECKLIST",
+    metricValue: "GSM & METERS",
+    subtitleTag: "Flax Purity · Shrink Buffer · Opacity",
+    takeawayLine: "5-step checklist before buying pure linen by the meter.",
+    ogTitle: "Linen Fabric Buying Guide for India",
+  },
+  "wholesale-fabric-low-moq-sourcing-guide": {
+    coverImage: "/images/journal/b2b-sourcing.webp",
+    altSubject: "Organized shelves of fresh and surplus fabric rolls in a sunlit New Delhi warehouse",
+    badgeText: "B2B SOURCING",
+    metricLabel: "ROLL MINIMUM",
+    metricValue: "LOW MOQ 20M+",
+    subtitleTag: "Retail 0.5–19.9m · Sealed Rolls 20m+",
+    takeawayLine: "Source wholesale fabric rolls with low minimums honestly.",
+    ogTitle: "Low-MOQ Wholesale Fabric Playbook",
+  },
+  "retail-vs-wholesale-fabric-buying-guide-india": {
+    coverImage: "/images/journal/b2b-sourcing.webp",
+    altSubject: "Wholesale textile shelving filled with rolled bolts of natural linen, cotton, and wool",
+    badgeText: "SOURCING MATH",
+    metricLabel: "TIER PRICING",
+    metricValue: "10M vs 20M+",
+    subtitleTag: "Auto 15% Off 10m+ · 20m+ Mithila Rolls",
+    takeawayLine: "Know when retail cuts beat full wholesale fabric rolls.",
+    ogTitle: "Retail vs Wholesale: 10m+ vs 20m+ Rolls",
+  },
+  "fabric-meterage-chart-shirt-kurta-dress": {
+    coverImage: "/images/journal/buying-guides.webp",
+    altSubject: "Stacked natural fabrics in graduated weights beside a brass tailor ruler on pale oak",
+    badgeText: "METER CHART",
+    metricLabel: "PANNA WIDTH",
+    metricValue: '44" vs 58"',
+    subtitleTag: "Shirts · Kurtas · Trousers · Dresses",
+    takeawayLine: "Stop guessing fabric lengths with this clear meter chart.",
+    ogTitle: "How Many Meters of Fabric Do You Need?",
+  },
+  "linen-shirts-vs-cotton-shirts-india-summer": {
+    coverImage: "/cat_linen.webp",
+    altSubject: "Natural flax linen weave photographed in daylight highlighting airy summer texture",
+    badgeText: "COMPARISON",
+    metricLabel: "SUMMER HEAT",
+    metricValue: "LINEN vs COTTON",
+    subtitleTag: "Breathability · Wrinkles · GSM · Care",
+    takeawayLine: "Compare linen and cotton shirts for hot Indian summers.",
+    ogTitle: "Linen vs Cotton Shirts for Indian Heat",
+  },
+  "best-fabrics-for-indian-mens-kurtas-guide": {
+    coverImage: "/cat_cotton.webp",
+    altSubject: "Crisp breathable cotton shirting cloth folded cleanly on pale oak tabletop",
+    badgeText: "KURTA GUIDE",
+    metricLabel: "ALL SEASONS",
+    metricValue: "SUMMER–WINTER",
+    subtitleTag: "Cotton · Linen · Viscose · Velvet",
+    takeawayLine: "Pick the best kurta fabric for summer, festive & winter.",
+    ogTitle: "Best Fabrics for Indian Men's Kurtas",
+  },
+  "corduroy-fabric-buying-guide-wales-gsm": {
+    coverImage: "/cat_corduroy.webp",
+    altSubject: "Raised vertical velvet ribs of woven corduroy cloth photographed in soft daylight",
+    badgeText: "BUYING GUIDE",
+    metricLabel: "RIB SPACING",
+    metricValue: "WALE & GSM",
+    subtitleTag: "Pinwale · 8-Wale · Wide-Wale Tips",
+    takeawayLine: "Choose the right corduroy wale size and sew clean ribs.",
+    ogTitle: "Corduroy Guide: Wale Sizes & GSM",
+  },
+  "how-to-prevent-fabric-pilling-natural-fibers": {
+    coverImage: "/images/journal/textile-science.webp",
+    altSubject: "Glass water basin beside unwashed and washed natural linen swatches on pale oak",
+    badgeText: "TEXTILE SCIENCE",
+    metricLabel: "DURABILITY",
+    metricValue: "ANTI-PILL",
+    subtitleTag: "Long-Staple Yarn · Wash Care Tips",
+    takeawayLine: "Why cheap blends fuzz quickly and how to avoid pilling.",
+    ogTitle: "Why Fabrics Pill & How to Stop It",
+  },
+  "best-fabric-for-womens-palazzo-wide-leg-pants": {
+    coverImage: "/cat_viscose.webp",
+    altSubject: "Fluid woven viscose fabric draped smoothly showing graceful movement on pale oak",
+    badgeText: "DRAPE GUIDE",
+    metricLabel: "SILHOUETTE",
+    metricValue: "FLUID DRAPE",
+    subtitleTag: "Viscose Twill · Linen · Cotton Twill",
+    takeawayLine: "Pick drape, weight, and meterage for wide-leg palazzos.",
+    ogTitle: "Best Fabrics for Palazzo & Wide Pants",
+  },
+  "flannel-fabric-guide-cotton-vs-wool": {
+    coverImage: "/cat_flannel.webp",
+    altSubject: "Softly brushed cotton flannel cloth photographed flat showing warm matte nap",
+    badgeText: "WINTER GUIDE",
+    metricLabel: "BRUSHED NAP",
+    metricValue: "COTTON vs WOOL",
+    subtitleTag: "Warmth · GSM · Wash Care · Uses",
+    takeawayLine: "Compare brushed cotton flannel against warm wool flannel.",
+    ogTitle: "Brushed Cotton vs Wool Flannel Guide",
+  },
+  "how-to-choose-blazer-lining-fabric-guide": {
+    coverImage: "/cat_viscose.webp",
+    altSubject: "Smooth breathable viscose cloth folded softly catching gentle neutral daylight",
+    badgeText: "TAILORING",
+    metricLabel: "BREATHABLE",
+    metricValue: "VISCOSE vs SILK",
+    subtitleTag: "No Sweaty Polyester · Exact Meterage",
+    takeawayLine: "Match wool and linen blazers with breathable linings.",
+    ogTitle: "Best Blazer Lining: Viscose vs Silk",
+  },
+  "how-to-store-natural-fabrics-indian-climate": {
+    coverImage: "/vintage_loom.webp",
+    altSubject: "Sunlit New Delhi fabric studio showing organized shelves and clean cutting table",
+    badgeText: "CARE GUIDE",
+    metricLabel: "CLIMATE SAFE",
+    metricValue: "HUMIDITY & MOTH",
+    subtitleTag: "Muslin Wraps · Airflow · Cedar Care",
+    takeawayLine: "Protect linen, wool, silk & velvet during Indian monsoon.",
+    ogTitle: "Store Natural Fabrics in Indian Monsoon",
+  },
+  "boiled-wool-fleece-fabric-winter-guide": {
+    coverImage: "/cat_fleece.webp",
+    altSubject: "Thick warm felted fleece and boiled wool fabric showing soft dense matte texture",
+    badgeText: "WINTER GUIDE",
+    metricLabel: "RAW EDGE",
+    metricValue: "ZERO FRAY",
+    subtitleTag: "Warm Coats · Unhemmed Finish · Care",
+    takeawayLine: "Why boiled wool fleece is warm and easy to sew cleanly.",
+    ogTitle: "Boiled Wool & Fleece Winter Coat Guide",
+  },
+  "winter-blazer-fabrics-tweed-flannel-velvet": {
+    coverImage: "/cat_wool.webp",
+    altSubject: "Structured wool suiting and blazer cloth photographed flat on pale oak",
+    badgeText: "WINTER GUIDE",
+    metricLabel: "3-WAY COMPARE",
+    metricValue: "TWEED/FLNL/VLVT",
+    subtitleTag: "Warmth · Occasion · GSM · Meterage",
+    takeawayLine: "Compare tweed, wool flannel, and velvet winter blazers.",
+    ogTitle: "Winter Blazers: Tweed, Flannel & Velvet",
+  },
+  "how-to-choose-fabric-for-home-sewn-shirts": {
+    coverImage: "/cat_cotton.webp",
+    altSubject: "Crisp button-down shirting cotton folded neatly in neutral 5500K studio light",
+    badgeText: "SHIRTING",
+    metricLabel: "SKILL LEVEL",
+    metricValue: "HOME SEWN",
+    subtitleTag: "Poplin · Linen · Flannel · Corduroy",
+    takeawayLine: "Pick the easiest crisp fabric for button-down shirts.",
+    ogTitle: "Best Fabrics for Button-Down Shirts",
+  },
+  "suede-fabric-buying-guide-real-vs-microsuede": {
+    coverImage: "/cat_suede.webp",
+    altSubject: "Soft matte suede cloth showing smooth velvety brushed surface on pale oak",
+    badgeText: "BUYING GUIDE",
+    metricLabel: "SURFACE TEST",
+    metricValue: "REAL vs MICRO",
+    subtitleTag: "Durability · Needles · Stain Care",
+    takeawayLine: "Real suede vs microsuede for jackets, bags, and decor.",
+    ogTitle: "Real Suede vs Microsuede Buying Guide",
+  },
+  "how-to-tell-real-linen-from-fake-linen": {
+    coverImage: "/images/journal/textile-science.webp",
+    altSubject: "Clear glass water basin beside unwashed and laundered linen swatches for absorbency testing",
+    badgeText: "FIBER TEST",
+    metricLabel: "AUTHENTICITY",
+    metricValue: "5 QUICK TESTS",
+    subtitleTag: "Wrinkle · Water Drop · Weave · Touch",
+    takeawayLine: "Spot fake polyester linen with 5 simple checks at home.",
+    ogTitle: "Spot Real Linen vs Fake Polyester",
+  },
+  "monsoon-breathable-fabrics-guide-india": {
+    coverImage: "/cat_linen.webp",
+    altSubject: "Breathable quick-drying natural flax linen cloth laid flat in daylight",
+    badgeText: "SEASONAL",
+    metricLabel: "HUMIDITY GUIDE",
+    metricValue: "QUICK-DRY",
+    subtitleTag: "Linen · Light Cotton · Fluid Viscose",
+    takeawayLine: "Choose breathable fabrics that dry fast in sticky rain.",
+    ogTitle: "Best Breathable Fabrics for Monsoon",
+  },
+  "cotton-twill-fabric-guide-chinos-trousers": {
+    coverImage: "/cat_twill.webp",
+    altSubject: "Diagonal cotton twill weave showing tight durable ridges for chinos and trousers",
+    badgeText: "BUYING GUIDE",
+    metricLabel: "WEIGHT CHART",
+    metricValue: "CHINO & WORK",
+    subtitleTag: "Diagonal Weave · GSM · Flat Seams",
+    takeawayLine: "Why diagonal twill lasts longer for trousers & jackets.",
+    ogTitle: "Cotton Twill Guide: Chinos & Trousers",
+  },
+  "best-fabrics-for-handmade-tote-bags-pouches": {
+    coverImage: "/cat_twill.webp",
+    altSubject: "Heavyweight diagonal cotton twill suitable for durable handmade tote bags",
+    badgeText: "BAG CRAFT",
+    metricLabel: "HEAVY DUTY",
+    metricValue: "TWILL & SUEDE",
+    subtitleTag: "Totes · Laptop Sleeves · Zip Pouches",
+    takeawayLine: "Sew strong totes and pouches with twill, corduroy & suede.",
+    ogTitle: "Best Fabrics for Tote Bags & Pouches",
+  },
+  "why-natural-fabrics-outlast-fast-fashion": {
+    coverImage: "/images/journal/heritage-provenance.webp",
+    altSubject: "Raw combed pale-gold flax fibers compared with finely woven lasting linen cloth",
+    badgeText: "COST MATH",
+    metricLabel: "LONGEVITY",
+    metricValue: "COST PER WEAR",
+    subtitleTag: "5-Year Durability vs Fast Fashion",
+    takeawayLine: "Why pure linen and wool cost less per wear over 5 years.",
+    ogTitle: "Cost Per Wear: Natural vs Fast Fashion",
+  },
+  "viscose-vs-silk-vs-rayon-drape-guide": {
+    coverImage: "/cat_viscose.webp",
+    altSubject: "Smooth fluid viscose cloth arranged in soft folds revealing light liquid drape",
+    badgeText: "DRAPE GUIDE",
+    metricLabel: "3-WAY COMPARE",
+    metricValue: "SILK/VISC/RAY",
+    subtitleTag: "Drape · Shrinkage · Price · Comfort",
+    takeawayLine: "Compare real silk, viscose twill, and rayon in plain words.",
+    ogTitle: "Viscose vs Silk vs Rayon Drape Guide",
+  },
+  "how-to-match-fabrics-and-colors-co-ord-sets": {
+    coverImage: "/images/journal/sourcing-quality.webp",
+    altSubject: "Grid of six pinked fabric swatches arranged to inspect color matching and weight",
+    badgeText: "STYLING GUIDE",
+    metricLabel: "EXACT MATCH",
+    metricValue: "CO-ORD SETS",
+    subtitleTag: "Weight · Drape · Single Dye-Lot",
+    takeawayLine: "Pair matching top-and-bottom fabrics with zero shade mismatch.",
+    ogTitle: "Match Fabrics & Colors for Co-Ord Sets",
+  },
+  "how-to-pick-wedding-guest-outfit-fabrics": {
+    coverImage: "/cat_velvet.webp",
+    altSubject: "Festive deep-toned velvet fabric showing rich evening sheen and drape",
+    badgeText: "FESTIVE GUIDE",
+    metricLabel: "INDIAN EVENTS",
+    metricValue: "DAY vs NIGHT",
+    subtitleTag: "Haldi · Mehendi · Sangeet · Reception",
+    takeawayLine: "Pick breathable day cloth and rich evening festive weaves.",
+    ogTitle: "Wedding Guest Fabrics: Day vs Night",
+  },
+  "velvet-fabric-guide-winter-weddings-blazers": {
+    coverImage: "/cat_velvet.webp",
+    altSubject: "Plush winter velvet fabric displaying deep color saturation and soft light reflection",
+    badgeText: "VELVET GUIDE",
+    metricLabel: "WINTER EVENTS",
+    metricValue: "LEHENGA/BLZR",
+    subtitleTag: "Pile Weight · Exact Meterage · Care",
+    takeawayLine: "Pick the right velvet weight for weddings and blazers.",
+    ogTitle: "Velvet Guide for Weddings & Blazers",
+  },
+  "cotton-vs-viscose-for-everyday-kurtis": {
+    coverImage: "/cat_cotton.webp",
+    altSubject: "Everyday crisp woven cotton fabric laid flat on warm pale oak surface",
+    badgeText: "COMPARISON",
+    metricLabel: "DAILY WEAR",
+    metricValue: "COTTON vs VISC",
+    subtitleTag: "Comfort · Shrinkage · Office Kurtis",
+    takeawayLine: "Choose between crisp cotton and cool flowing viscose.",
+    ogTitle: "Cotton vs Viscose for Everyday Kurtis",
+  },
+  "what-is-a-fabric-swatch-size-gsm-guide": {
+    coverImage: "/images/journal/sourcing-quality.webp",
+    altSubject: "Six 10x10 cm pinked swatches arranged cleanly beside specification cards",
+    badgeText: "SWATCH GUIDE",
+    metricLabel: "STANDARD SIZE",
+    metricValue: "10×10 CM",
+    subtitleTag: "5500K Check · 100% Credit on 2m+",
+    takeawayLine: "Why ordering a 10x10 cm swatch saves costly buying errors.",
+    ogTitle: "What Is a Fabric Swatch? Size & Tests",
+  },
+  "needle-size-chart-fabric-gsm-sewing-guide": {
+    coverImage: "/images/journal/craftsmanship.webp",
+    altSubject: "Tailoring table flat-lay with linen cloth, chalk mark, pins, and matte black shears",
+    badgeText: "SEWING CHART",
+    metricLabel: "BY FABRIC GSM",
+    metricValue: "NEEDLE SIZES",
+    subtitleTag: "80 GSM Silk to 500 GSM Tweed",
+    takeawayLine: "Match needle sizes to fabric GSM and stop broken stitches.",
+    ogTitle: "Sewing Needle Size Chart by GSM",
+  },
+  "super-100s-vs-120s-wool-suiting-guide": {
+    coverImage: "/cat_wool.webp",
+    altSubject: "Fine worsted wool suiting fabric folded smoothly on warm pale oak",
+    badgeText: "WOOL SUITING",
+    metricLabel: "YARN FINENESS",
+    metricValue: "100s vs 120s",
+    subtitleTag: "Durability · Drape · Daily Office Wear",
+    takeawayLine: "Stop overpaying for fragile high Super wool numbers.",
+    ogTitle: "Super 100s vs 120s Wool Suiting Guide",
+  },
+  "how-to-calculate-boutique-fabric-budget-low-moq": {
+    coverImage: "/images/journal/b2b-sourcing.webp",
+    altSubject: "Sunlit New Delhi textile warehouse shelves organized with low-MOQ fabric rolls",
+    badgeText: "B2B BUDGET",
+    metricLabel: "CASH FLOW",
+    metricValue: "15% @ 10M+",
+    subtitleTag: "Swatches · 10m+ Tier · 20m+ Rolls",
+    takeawayLine: "Split sample cuts, 10m+ retail & 20m+ wholesale wisely.",
+    ogTitle: "Small Brand Fabric Budget Playbook",
+  },
+  "how-to-avoid-shrinkage-ruining-tailored-clothes": {
+    coverImage: "/images/journal/textile-science.webp",
+    altSubject: "Water basin beside unwashed and pre-washed natural swatches with metal cm ruler",
+    badgeText: "SHRINK CHART",
+    metricLabel: "ALLOWANCE",
+    metricValue: "1.5%–5.0%",
+    subtitleTag: "Cotton · Linen · Viscose · Wool",
+    takeawayLine: "Exact first-wash shrinkage rates before you cut a pattern.",
+    ogTitle: "Fabric Shrinkage Chart by Fiber Type",
+  },
+  "how-to-cut-satin-silk-without-slipping": {
+    coverImage: "/images/journal/textile-physics.webp",
+    altSubject: "Champagne silk-satin stabilized on pattern tissue beside stainless rotary cutter",
+    badgeText: "TAILORING",
+    metricLabel: "CUTTING TIP",
+    metricValue: "ROTARY & WEIGHTS",
+    subtitleTag: "Tissue Underlay · Sharp Blade · Pins",
+    takeawayLine: "Stop slippery satin from shifting off the grainline.",
+    ogTitle: "Cut Satin & Silk Without Shifting",
+  },
+  "gift-guide-for-tailors-home-sewers-india": {
+    coverImage: "/images/journal/sourcing-quality.webp",
+    altSubject: "Neat presentation grid of natural fabric swatches and blank cards on pale oak",
+    badgeText: "GIFT GUIDE",
+    metricLabel: "FOR MAKERS",
+    metricValue: "SWATCH & CUTS",
+    subtitleTag: "Credited Boxes · Pure Natural Bolts",
+    takeawayLine: "Practical gifts every tailor and home sewer actually uses.",
+    ogTitle: "Gift Guide for Tailors & Home Sewers",
+  },
+  "year-end-fabric-wardrobe-audit-2027-plan": {
+    coverImage: "/vintage_loom.webp",
+    altSubject: "Organized New Delhi fabric cutting table ready for 2027 sewing plans",
+    badgeText: "2027 PLAN",
+    metricLabel: "SAVE 15%",
+    metricValue: "STASH AUDIT",
+    subtitleTag: "5 Timeless Pieces · Smart Meterage",
+    takeawayLine: "Sort leftover cuts and plan your 2027 sewing wardrobe.",
+    ogTitle: "Year-End Stash Audit & 2027 Plan",
+  },
+  "linen-pre-washing-shrinkage-care-guide": {
+    coverImage: "/images/journal/textile-science.webp",
+    altSubject: "Pre-washed and unwashed oatmeal linen swatches beside water basin and cm ruler",
+    badgeText: "LINEN CARE",
+    metricLabel: "FIRST WASH",
+    metricValue: "PRE-WASH TIPS",
+    subtitleTag: "Cold Soak · Line Dry · Natural Softness",
+    takeawayLine: "How much pure linen shrinks and how to soften it naturally.",
+    ogTitle: "Linen Pre-Wash & Shrinkage Guide",
+  },
+  "cotton-poplin-vs-cambric-shirts-kurtas-2027": {
+    coverImage: "/cat_cotton.webp",
+    altSubject: "Fine woven cotton shirting swatch showing smooth crisp surface texture",
+    badgeText: "COMPARISON",
+    metricLabel: "2027 SUMMER",
+    metricValue: "POPLIN/CAMBRIC",
+    subtitleTag: "GSM · Opacity · Crispness · Meterage",
+    takeawayLine: "Compare cotton poplin and airy cambric for summer wear.",
+    ogTitle: "Cotton Poplin vs Cambric for Summer",
+  },
+  "gst-2-unstitched-fabric-invoice-guide-india": {
+    coverImage: "/images/journal/b2b-sourcing.webp",
+    altSubject: "Wholesale textile warehouse shelves stocking unstitched fabric rolls in New Delhi",
+    badgeText: "TAX GUIDE",
+    metricLabel: "GST 2.0",
+    metricValue: "5% CH. 50–60",
+    subtitleTag: "HSN Codes · Rule 46 Invoice · ITC",
+    takeawayLine: "India's 5% GST rate on unstitched fabrics explained clearly.",
+    ogTitle: "GST 2.0 on Unstitched Fabrics (5%)",
+  },
+  "spring-summer-2027-fabric-trends-low-moq": {
+    coverImage: "/cat_linen.webp",
+    altSubject: "Breathable natural flax linen swatch styled for spring-summer collections",
+    badgeText: "SS 2027",
+    metricLabel: "BOUTIQUE PLAN",
+    metricValue: "LOW MOQ ROLLS",
+    subtitleTag: "Linen · Cotton Poplin · Fluid Viscose",
+    takeawayLine: "Plan Q1 2027 collections starting from low 1-roll minimums.",
+    ogTitle: "SS27 Fabric Trends & Low-MOQ Rolls",
+  },
+  "dye-lot-matching-explained-continuous-cuts": {
+    coverImage: "/images/journal/b2b-sourcing.webp",
+    altSubject: "Matched dye-lot fabric rolls shelved together in natural daylight warehouse",
+    badgeText: "QUALITY CHECK",
+    metricLabel: "COLOR TRUTH",
+    metricValue: "SHADE MATCH",
+    subtitleTag: "Single Roll · Zero Shade Variance",
+    takeawayLine: "Why two rolls of the same color can differ under sunlight.",
+    ogTitle: "Single Dye-Lot Matching Explained",
+  },
+  "fabric-width-44-vs-58-inches-chart": {
+    coverImage: "/images/journal/buying-guides.webp",
+    altSubject: "Folded natural fabrics stacked beside a brass tailor ruler on pale oak",
+    badgeText: "WIDTH CHART",
+    metricLabel: "USABLE PANNA",
+    metricValue: '44" vs 58"',
+    subtitleTag: "Selvedge Excluded · Save Up to 30%",
+    takeawayLine: "Compare 44-inch vs 58-inch rolls and stop over-ordering.",
+    ogTitle: 'Fabric Width Chart: 44" vs 58"',
+  },
+  "herringbone-vs-houndstooth-tweed-blazers": {
+    coverImage: "/cat_tweed.webp",
+    altSubject: "Heavy woven wool tweed cloth showing distinctive crisp blazer pattern weave",
+    badgeText: "TWEED GUIDE",
+    metricLabel: "WINTER BLAZER",
+    metricValue: "PATTERN MATCH",
+    subtitleTag: "Herringbone · Houndstooth · Meterage",
+    takeawayLine: "Compare warmth, pattern matching & meterage for winter coats.",
+    ogTitle: "Herringbone vs Houndstooth Tweed",
+  },
+  "how-to-order-fabric-samples-by-gsm-weave": {
+    coverImage: "/images/journal/sourcing-quality.webp",
+    altSubject: "Overhead grid of six pinked 10x10 cm fabric samples beside specification cards",
+    badgeText: "SWATCH GUIDE",
+    metricLabel: "4-STEP CHECK",
+    metricValue: "BY GSM & WEAVE",
+    subtitleTag: "100% Credit on 2.0m+ Bolt Orders",
+    takeawayLine: "Order targeted fabric swatches matched to your exact project.",
+    ogTitle: "Order Fabric Swatches by GSM & Weave",
+  },
+};
 
 export function resolveJournalCoverTheme(
   title: string,
   category: string,
   slug: string
 ): JournalCoverTheme {
+  const exact = SLUG_COVERS[slug];
+  if (exact) return exact;
+
   const hay = `${title} ${slug} ${category}`.toLowerCase();
-
-  if (
-    hay.includes("gsm") ||
-    hay.includes("weight") ||
-    hay.includes("heavy") ||
-    hay.includes("lightweight")
-  ) {
-    return {
-      coverImage: "/images/journal/buying-guides.webp",
-      altSubject:
-        "Folded natural fabrics stacked from lightweight ivory voile to heavy boiled wool beside a brass ruler on pale oak",
-      badgeText: "WEIGHT GUIDE",
-      metricLabel: "CALIBRATED RANGE",
-      metricValue: "80–500 GSM",
-      subtitleTag: "Grams per m² · Opacity · Structure",
-      takeawayLine: "Match fabric weight to shirts, dresses, trousers, and outerwear.",
-    };
-  }
-
-  if (hay.includes("bias")) {
-    return {
-      coverImage: "/images/journal/craftsmanship.webp",
-      altSubject:
-        "Oatmeal linen marked with a 45-degree chalk bias cut line beside matte black tailor shears and brass pins on pale oak",
-      badgeText: "CUTTING GEOMETRY",
-      metricLabel: "GRAIN ANGLE",
-      metricValue: "45° TRUE BIAS",
-      subtitleTag: "Warp · Weft · Diagonal Drape",
-      takeawayLine: "Plan diagonal grain stretch, extra yardage, and clean hanging hems.",
-    };
-  }
-
-  if (
-    hay.includes("shrink") ||
-    hay.includes("pre-wash") ||
-    hay.includes("wash") ||
-    hay.includes("care") ||
-    hay.includes("launder") ||
-    hay.includes("iron") ||
-    hay.includes("steam")
-  ) {
-    return {
-      coverImage: "/images/journal/textile-science.webp",
-      altSubject:
-        "Clear glass water basin beside unwashed and laundered linen swatches with a metal centimeter ruler on pale oak",
-      badgeText: "CARE & SHRINKAGE",
-      metricLabel: "ALLOWANCE BUFFER",
-      metricValue: "1.5%–5.0%",
-      subtitleTag: "Pre-Wash · Steam Relax · Cold Dry",
-      takeawayLine: "Prevent post-wash length loss with calibrated pre-shrink routines.",
-    };
-  }
-
-  if (
-    hay.includes("swatch") ||
-    hay.includes("test") ||
-    hay.includes("sample") ||
-    hay.includes("daylight")
-  ) {
-    return {
-      coverImage: "/images/journal/sourcing-quality.webp",
-      altSubject:
-        "Six pinking-sheared 10x10 cm fabric swatches arranged in a neat grid beside blank cream cardstock on pale oak",
-      badgeText: "TESTING PROTOCOL",
-      metricLabel: "SPECIMEN SIZE",
-      metricValue: "10×10 CM",
-      subtitleTag: "5500K Daylight · 100% Credit on 2m+",
-      takeawayLine: "Check opacity, hand-feel, color match, and shrink before buying a bolt.",
-    };
-  }
-
-  if (
-    hay.includes("budget") ||
-    hay.includes("moq") ||
-    hay.includes("wholesale") ||
-    hay.includes("surplus") ||
-    hay.includes("b2b") ||
-    category === "B2B Sourcing"
-  ) {
-    return {
-      coverImage: "/images/journal/b2b-sourcing.webp",
-      altSubject:
-        "Sunlit New Delhi textile warehouse shelves stocked with natural linen, indigo twill, olive corduroy, and charcoal wool bolts",
-      badgeText: "SOURCING MATH",
-      metricLabel: "RETAIL TO ROLL",
-      metricValue: "15% @ 10M+",
-      subtitleTag: "0.5–19.9m Retail · 20m+ Sealed Rolls",
-      takeawayLine: "Know when retail yardage beats sealed wholesale roll sourcing.",
-    };
-  }
-
-  if (
-    hay.includes("satin") ||
-    hay.includes("slip") ||
-    hay.includes("silk") ||
-    hay.includes("viscose") ||
-    hay.includes("modal") ||
-    category === "Textile Physics"
-  ) {
-    return {
-      coverImage: "/images/journal/textile-physics.webp",
-      altSubject:
-        "Fluid champagne silk-satin draped over white pattern tissue paper beside a stainless rotary cutter and glass-head pins on pale oak",
-      badgeText: "FLUID DRAPE GUIDE",
-      metricLabel: "HANDLING SPEC",
-      metricValue: "MICRO-TEX 60/8",
-      subtitleTag: "Pinning · Stabilizing · Clean Hem",
-      takeawayLine: "Control slippery weaves cleanly on the cutting table and machine.",
-    };
-  }
-
-  if (
-    hay.includes("flax") ||
-    hay.includes("linen") ||
-    hay.includes("normandy") ||
-    hay.includes("belgian") ||
-    category === "Heritage & Provenance"
-  ) {
-    return {
-      coverImage: "/images/journal/heritage-provenance.webp",
-      altSubject:
-        "Raw combed pale-gold flax fibers compared beside finely woven wet-spun oatmeal linen cloth on pale oak",
-      badgeText: "FIBER COMPARISON",
-      metricLabel: "HONEST DISCLOSURE",
-      metricValue: "100% FLAX",
-      subtitleTag: "Long-Staple vs Short-Fiber Tow",
-      takeawayLine: "Spot true wet-spun flax fiber quality and avoid vague mill labels.",
-    };
-  }
-
-  if (category === "Craftsmanship") {
-    return {
-      coverImage: "/images/journal/craftsmanship.webp",
-      altSubject:
-        "Oatmeal linen laid flat with chalk marking, matte black shears, white tailor chalk, and brass pins on pale oak",
-      badgeText: "TAILORING",
-      metricLabel: "STUDIO BENCH",
-      metricValue: "STEP-BY-STEP",
-      subtitleTag: "Needles · Seam Finish · Pressing",
-      takeawayLine: "Practical cutting-table steps tested across everyday garment weights.",
-    };
-  }
-
-  if (category === "Textile Science") {
-    return {
-      coverImage: "/images/journal/textile-science.webp",
-      altSubject:
-        "Glass basin of water beside unwashed and laundered linen swatches with a metal centimeter ruler on pale oak",
-      badgeText: "TEXTILE SCIENCE",
-      metricLabel: "FIBER TEST",
-      metricValue: "LAB VERIFIED",
-      subtitleTag: "Shrinkage · Fiber Behavior · Care",
-      takeawayLine: "Plain-English explanations of how yarns behave in heat and water.",
-    };
-  }
-
-  if (category === "Sourcing & Quality") {
-    return {
-      coverImage: "/images/journal/sourcing-quality.webp",
-      altSubject:
-        "Overhead grid of six pinked fabric swatches beside cream specification cardstock and a cedar pencil on pale oak",
-      badgeText: "QUALITY CHECK",
-      metricLabel: "INSPECTION STANDARD",
-      metricValue: "5500K CHECK",
-      subtitleTag: "Weave Density · Shade · Width",
-      takeawayLine: "Verify exact composition, dye-lot match, and usable panna width.",
-    };
-  }
+  if (hay.includes("velvet")) return SLUG_COVERS["velvet-fabric-guide-winter-weddings-blazers"];
+  if (hay.includes("corduroy")) return SLUG_COVERS["corduroy-fabric-buying-guide-wales-gsm"];
+  if (hay.includes("tweed")) return SLUG_COVERS["herringbone-vs-houndstooth-tweed-blazers"];
+  if (hay.includes("suede")) return SLUG_COVERS["suede-fabric-buying-guide-real-vs-microsuede"];
+  if (hay.includes("flannel")) return SLUG_COVERS["flannel-fabric-guide-cotton-vs-wool"];
+  if (hay.includes("fleece") || hay.includes("boiled wool")) return SLUG_COVERS["boiled-wool-fleece-fabric-winter-guide"];
+  if (hay.includes("twill")) return SLUG_COVERS["cotton-twill-fabric-guide-chinos-trousers"];
+  if (hay.includes("viscose") || hay.includes("rayon")) return SLUG_COVERS["viscose-vs-silk-vs-rayon-drape-guide"];
+  if (hay.includes("linen") || hay.includes("flax")) return SLUG_COVERS["buy-linen-fabric-online-meter-guide"];
+  if (hay.includes("cotton") || hay.includes("poplin")) return SLUG_COVERS["cotton-poplin-vs-cambric-shirts-kurtas-2027"];
+  if (hay.includes("wool")) return SLUG_COVERS["super-100s-vs-120s-wool-suiting-guide"];
+  if (hay.includes("silk") || hay.includes("satin")) return SLUG_COVERS["anatomy-of-drape-silk-satin"];
+  if (hay.includes("swatch") || hay.includes("sample")) return SLUG_COVERS["the-swatch-sampling-protocol"];
+  if (hay.includes("wholesale") || hay.includes("b2b") || hay.includes("moq")) return SLUG_COVERS["wholesale-fabric-low-moq-sourcing-guide"];
+  if (hay.includes("shrink") || hay.includes("wash")) return SLUG_COVERS["how-to-avoid-shrinkage-ruining-tailored-clothes"];
 
   return {
     coverImage: "/images/journal/buying-guides.webp",
-    altSubject:
-      "Folded natural fabrics stacked from lightweight ivory voile to heavy boiled wool beside a brass ruler on pale oak",
+    altSubject: "Folded natural fabrics stacked beside a brass tailor ruler on pale oak",
     badgeText: category === "Buying Guides" ? "BUYING GUIDE" : category.toUpperCase(),
     metricLabel: "BUYER GUIDE",
     metricValue: "VERIFIED SPEC",
     subtitleTag: "Exact Fiber · GSM · Usable Width",
     takeawayLine: "Clear buying benchmarks so you order the right yardage first try.",
+    ogTitle: title.length > 52 ? `${title.slice(0, 49).trim()}…` : title,
   };
+}
+
+export function getAllJournalCoverEntries(): Array<{ slug: string; theme: JournalCoverTheme }> {
+  return Object.entries(SLUG_COVERS).map(([slug, theme]) => ({ slug, theme }));
 }

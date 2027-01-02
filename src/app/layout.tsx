@@ -52,10 +52,11 @@ export const metadata: Metadata = {
       "Continuous single-bolt fabric cuts from 0.5m to 19.9m, calibrated GSM, usable panna disclosure, and 100% credited daylight swatches.",
     images: [
       {
-        url: "/images/logo-horizontal.svg",
+        url: "/images/og-default.jpg",
         width: 1200,
         height: 630,
-        alt: "Fabriclicious — Continuous Yardage Cutting Studio",
+        type: "image/jpeg",
+        alt: "Fabriclicious — Continuous single-bolt natural fabrics from 0.5m to 19.9m",
       },
     ],
   },
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     title: "Fabriclicious | Continuous Yardage & Natural Fabrics Online",
     description:
       "Online retail fabric studio offering continuous single-bolt cuts from 0.5m to 19.9m.",
-    images: ["/images/logo-horizontal.svg"],
+    images: ["/images/og-default.jpg"],
   },
   robots: {
     index: true,

@@ -33,9 +33,9 @@ export async function generateMetadata({
     article.category,
     slug
   );
-  const coverAbsoluteUrl = article.coverImageUrl
+  const ogCardUrl = article.coverImageUrl
     ? article.coverImageUrl
-    : `https://www.fabriclicious.com${coverTheme.coverImage}`;
+    : `https://www.fabriclicious.com/images/journal/og/${slug}.jpg`;
 
   return {
     title: article.title, // Root layout template appends " | Fabriclicious" cleanly once!
@@ -48,10 +48,11 @@ export async function generateMetadata({
       type: "article",
       images: [
         {
-          url: coverAbsoluteUrl,
+          url: ogCardUrl,
           width: 1200,
-          height: 675,
-          alt: `${article.title} — ${coverTheme.altSubject}`,
+          height: 630,
+          type: "image/jpeg",
+          alt: `${article.title} — ${coverTheme.takeawayLine}`,
         },
       ],
     },
@@ -59,7 +60,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${article.title} | Fabriclicious`,
       description: article.excerpt,
-      images: [coverAbsoluteUrl],
+      images: [ogCardUrl],
     },
   };
 }
@@ -151,13 +152,19 @@ export default async function JournalDetailPage({
   const coverAbsoluteUrl = article.coverImageUrl
     ? article.coverImageUrl
     : `https://www.fabriclicious.com${coverTheme.coverImage}`;
+  const ogCardUrl = article.coverImageUrl
+    ? article.coverImageUrl
+    : `https://www.fabriclicious.com/images/journal/og/${slug}.jpg`;
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: article.title,
     description: article.excerpt,
-    image: coverAbsoluteUrl,
+    image:
+      coverAbsoluteUrl === ogCardUrl
+        ? [coverAbsoluteUrl]
+        : [coverAbsoluteUrl, ogCardUrl],
     url: `https://www.fabriclicious.com/journal/${slug}`,
     datePublished: publishTimestamp,
     dateModified: publishTimestamp,
