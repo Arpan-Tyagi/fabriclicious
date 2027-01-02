@@ -6,9 +6,9 @@ import {
 import { RemnantsClient } from "./RemnantsClient";
 
 export const metadata: Metadata = {
-  title: "End-of-Bolt Fabric Remnants (< 0.8m Zero-Waste Cuts)",
+  title: "Fabric Remnants (< 0.8m Cuts)",
   description:
-    "Discounted end-of-bolt fabric remnants (< 0.8m) from the Fabriclicious Okhla cutting table. Ideal for contrast collars, blouses, linings, and bespoke accessories.",
+    "Discounted end-of-bolt fabric remnants (< 0.8m) from our Okhla cutting table. Ideal for contrast collars, blouses, linings, and accessories.",
   alternates: { canonical: "/remnants" },
 };
 

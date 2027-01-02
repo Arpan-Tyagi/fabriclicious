@@ -13,6 +13,16 @@ import {
   PdpVisualGallery,
 } from "@/components/PdpInteractiveModules";
 
+function buildCompactProductTitle(title: string): string {
+  const maxSegment = 44; // + " | Fabriclicious" (16 chars) = 60 chars max
+  if (title.length <= maxSegment) return title;
+  const withoutColor = title.split(" — ")[0]?.trim() || title;
+  if (withoutColor.length <= maxSegment) return withoutColor;
+  const trimmed = withoutColor.slice(0, maxSegment);
+  const lastSpace = trimmed.lastIndexOf(" ");
+  return lastSpace > 20 ? trimmed.slice(0, lastSpace) : trimmed;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -24,20 +34,25 @@ export async function generateMetadata({
     return { title: "Fabric Not Found" };
   }
 
-  const description = `${fabric.compositionSummary} • ${fabric.gsm} GSM • ${fabric.usableWidthCm} cm usable width. Continuous single-bolt cuts from 0.5m to 19.9m (15% off 10m+) and ₹149 credited daylight swatches.`;
+  const compactTitle = buildCompactProductTitle(fabric.title);
+  const rawDesc = `${compactTitle}: ${fabric.compositionSummary}, ${fabric.gsm} GSM, ${fabric.usableWidthCm} cm width. Continuous 0.5–19.9m cuts (15% off 10m+) & ₹149 swatches.`;
+  const description =
+    rawDesc.length <= 158
+      ? rawDesc
+      : `${rawDesc.slice(0, 155).replace(/\s+\S*$/, "")}...`;
   const ogImage = fabric.heroImageUrl.startsWith("http")
     ? fabric.heroImageUrl
     : `https://www.fabriclicious.com${fabric.heroImageUrl}`;
 
   return {
-    title: `${fabric.title} (${fabric.gsm} GSM)`,
-    description: description.slice(0, 158),
+    title: compactTitle,
+    description,
     alternates: {
       canonical: `/fabrics/${slug}`,
     },
     openGraph: {
-      title: `${fabric.title} | Fabriclicious`,
-      description: description.slice(0, 158),
+      title: `${compactTitle} | Fabriclicious`,
+      description,
       url: `https://www.fabriclicious.com/fabrics/${slug}`,
       images: [ogImage],
     },
@@ -104,6 +119,33 @@ export default async function ProductDetailPage({
         returnMethod: "https://schema.org/ReturnByMail",
         returnFees: "https://schema.org/FreeReturn",
       },
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: 149,
+          currency: "INR",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "IN",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 2,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 2,
+            maxValue: 6,
+            unitCode: "DAY",
+          },
+        },
+      },
     },
     additionalProperty: [
       {
@@ -129,6 +171,39 @@ export default async function ProductDetailPage({
     ],
   };
 
+  const categoryName =
+    fabric.categorySlug.charAt(0).toUpperCase() + fabric.categorySlug.slice(1);
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://www.fabriclicious.com",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Fabrics",
+        item: "https://www.fabriclicious.com/fabrics",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: categoryName,
+        item: `https://www.fabriclicious.com/category/${fabric.categorySlug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: fabric.title,
+        item: `https://www.fabriclicious.com/fabrics/${fabric.slug}`,
+      },
+    ],
+  };
+
   const whatsappVideoUrl = `https://wa.me/919818555220?text=${encodeURIComponent(
     `Hello Fabriclicious Okhla Cutting Studio — could you share a 15-second natural-daylight drape video of "${fabric.title}" (SKU ${fabric.sku}, Bolt ${fabric.primaryBolt?.rollCode || "Active"}) before I place my cut order?`
   )}`;
@@ -138,6 +213,10 @@ export default async function ProductDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       <div className="max-w-[1360px] mx-auto">

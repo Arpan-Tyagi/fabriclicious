@@ -3,9 +3,9 @@ import Link from "next/link";
 import { EditorialFaq } from "@/components/EditorialFaq";
 
 export const metadata: Metadata = {
-  title: "Shipping Rates, 85 cm Boxed-Core Packaging & 2026 Customs",
+  title: "Shipping Rates & 2026 Customs",
   description:
-    "Transparent domestic India and DHL Express international fabric shipping rates, 84–85 cm double-fold boxed kraft-core packaging, and 2026 US/EU/UK/UAE customs disclosures.",
+    "Domestic India and DHL Express fabric shipping rates, 85 cm boxed kraft-core packaging, and 2026 US/EU/UK/UAE customs duty disclosures.",
   alternates: { canonical: "/shipping" },
 };
 

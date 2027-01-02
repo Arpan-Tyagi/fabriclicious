@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Fractional Yardage & Swatch Credits",
+  title: "Terms of Service — Retail Cuts",
   description:
     "Commercial terms governing continuous single-bolt fabric cuts (0.5m–19.9m), 15-minute soft holds, swatch credit redemption, and GST/Export LUT billing.",
   alternates: { canonical: "/terms" },

@@ -38,17 +38,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const productRoutes: MetadataRoute.Sitemap = fabrics.map((fabric) => {
-    const heroImg = fabric.heroImageUrl
-      ? fabric.heroImageUrl.startsWith("http")
-        ? fabric.heroImageUrl
-        : `${baseUrl}${fabric.heroImageUrl}`
-      : null;
+    const toAbs = (u: string) =>
+      u.startsWith("http") ? u : `${baseUrl}${u}`;
+    const images = [
+      fabric.heroImageUrl,
+      fabric.macroWeaveUrl,
+      fabric.drapeImageUrl,
+      fabric.lifestyleImageUrl,
+      fabric.secondaryLifestyleImageUrl,
+      fabric.tertiaryLifestyleImageUrl,
+    ]
+      .filter((u): u is string => Boolean(u))
+      .filter((u, idx, arr) => arr.indexOf(u) === idx)
+      .map(toAbs);
     return {
       url: `${baseUrl}/fabrics/${fabric.slug}`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.85,
-      ...(heroImg ? { images: [heroImg] } : {}),
+      ...(images.length > 0 ? { images } : {}),
     };
   });
 

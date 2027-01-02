@@ -7,9 +7,9 @@ import { EditorialFaq } from "@/components/EditorialFaq";
 import { SwatchesClient } from "./SwatchesClient";
 
 export const metadata: Metadata = {
-  title: "10×10 cm Daylight Fabric Swatches (100% Credited)",
+  title: "10×10 cm Daylight Swatches",
   description:
-    "Order calibrated 10×10 cm natural and cellulosic fabric swatches (₹149 single / ₹599 for 5 swatches) from our Okhla cutting studio, 100% credited on 2.0m+ orders.",
+    "Order calibrated 10×10 cm fabric swatches (₹149 single / ₹599 for 5) from our Okhla studio, 100% credited on continuous orders of 2.0m+.",
   alternates: { canonical: "/swatches" },
 };
 

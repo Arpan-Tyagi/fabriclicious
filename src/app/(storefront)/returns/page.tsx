@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EditorialFaq } from "@/components/EditorialFaq";
 
 export const metadata: Metadata = {
-  title: "Cut-Goods Cancellation & 14-Day Defect Return Policy",
+  title: "Returns & Cut-Goods Policy",
   description:
     "Plain-English pre-cut cancellation rules and 14-day weave/dye-lot defect replacement or Section 34 GST refund guarantee.",
   alternates: { canonical: "/returns" },

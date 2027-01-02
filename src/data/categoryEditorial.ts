@@ -21,7 +21,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Pure Flax Linen",
     subtitle: "Breathable wet-spun flax for warm-weather shirts, trousers, and unlined jackets",
     heroImage: "/cat_linen.webp",
-    metaTitle: "Buy Pure Linen Fabric Online by the Meter (15% Off 10m+)",
+    metaTitle: "Buy Pure Linen Fabric by the Meter",
     metaDescription:
       "Buy 100% pure flax linen fabric online by the meter (0.5m–19.9m) from our Delhi cutting studio. Automatic 15% off on 10m+ orders and 100% credited swatches.",
     targetKeyword: "buy linen fabric online by the meter",
@@ -41,7 +41,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Combed Long-Staple Cotton",
     subtitle: "Compact poplin, shirting, and breathable plain weaves for crisp daily wear",
     heroImage: "/cat_cotton.webp",
-    metaTitle: "Buy Pure Long-Staple Cotton Fabric Online by the Meter",
+    metaTitle: "Buy Combed Cotton Fabric by the Meter",
     metaDescription:
       "Shop combed long-staple cotton poplin, cambric, and shirting fabrics online by the meter (0.5m–19.9m). Single-dye-lot cuts with 15% off on 10m+.",
     targetKeyword: "buy cotton fabric online by the meter",
@@ -61,7 +61,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Viscose & Cellulosic Drape",
     subtitle: "Wood-pulp cellulosic twills and crepes with cool, static-free liquid fall",
     heroImage: "/cat_viscose.webp",
-    metaTitle: "Buy Fluid Viscose Twill Fabric Online by the Meter",
+    metaTitle: "Buy Viscose Twill Fabric by the Meter",
     metaDescription:
       "Shop breathable cellulosic viscose twill and crepe fabrics online by the meter (0.5m–19.9m). Fluid drape for dresses, kurtas, and bias silhouettes.",
     targetKeyword: "buy viscose fabric online by the meter",
@@ -81,7 +81,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Brushed Cotton Flannel",
     subtitle: "Double-brushed yarn-dyed and solid cotton flannels for soft cold-weather warmth",
     heroImage: "/cat_flannel.webp",
-    metaTitle: "Buy Brushed Cotton Flannel Fabric Online by the Meter",
+    metaTitle: "Buy Brushed Cotton Flannel by Meter",
     metaDescription:
       "Buy double-brushed pure cotton flannel fabric online by the meter (0.5m–19.9m). Soft raised nap for overshirts, winter loungewear, and relaxed layering.",
     targetKeyword: "buy flannel fabric online by the meter",
@@ -101,7 +101,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Woven Cotton Corduroy",
     subtitle: "Durable cut-pile needlecord and mid-wale cotton corduroy with directional nap",
     heroImage: "/cat_corduroy.webp",
-    metaTitle: "Buy Pure Cotton Corduroy Fabric Online by the Meter",
+    metaTitle: "Buy Cotton Corduroy Fabric by Meter",
     metaDescription:
       "Shop pure cotton needlecord and 8-wale corduroy fabric online by the meter (0.5m–19.9m). Single-bolt dye-lot cuts for trousers, overshirts, and jackets.",
     targetKeyword: "buy corduroy fabric online by the meter",
@@ -121,7 +121,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Structured Cotton & Worsted Twill",
     subtitle: "Diagonal-rib cavalry and chino twills built for clean trouser creases and outerwear",
     heroImage: "/cat_twill.webp",
-    metaTitle: "Buy Heavyweight Cotton & Suiting Twill Fabric Online",
+    metaTitle: "Buy Cotton & Suiting Twill by Meter",
     metaDescription:
       "Buy structured diagonal cotton and suiting twill fabric online by the meter (0.5m–19.9m). High-density weave for chinos, trench coats, and tailored trousers.",
     targetKeyword: "buy twill fabric online by the meter",
@@ -141,7 +141,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Brushed Micro-Suede",
     subtitle: "Cruelty-free velvety micro-suede with supple drape for overshirts and jackets",
     heroImage: "/cat_suede.webp",
-    metaTitle: "Buy Brushed Micro-Suede Apparel Fabric Online by the Meter",
+    metaTitle: "Buy Brushed Micro-Suede by the Meter",
     metaDescription:
       "Shop soft cruelty-free micro-suede apparel fabric online by the meter (0.5m–19.9m). Supple matte nap for bomber jackets, overshirts, and structured skirts.",
     targetKeyword: "buy suede fabric online by the meter",
@@ -261,7 +261,7 @@ export const CATEGORY_EDITORIAL_DATA: Record<string, CategoryEditorialItem> = {
     title: "Combed Long-Staple Cotton",
     subtitle: "Compact poplin and breathable plain weaves",
     heroImage: "/cat_cotton.webp",
-    metaTitle: "Buy Pure Long-Staple Cotton Fabric Online by the Meter",
+    metaTitle: "Buy Combed Cotton Fabric by the Meter",
     metaDescription:
       "Buy combed long-staple cotton poplin and shirting online by the meter from 0.5m.",
     targetKeyword: "buy cotton fabric online by the meter",

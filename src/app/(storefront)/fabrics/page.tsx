@@ -11,9 +11,9 @@ import {
 } from "@/lib/dal/catalog";
 
 export const metadata: Metadata = {
-  title: "Buy Retail Fabrics Online by the Meter (15% Off 10m+)",
+  title: "Buy Retail Fabrics Online by Meter",
   description:
-    "Shop pure flax linen, combed long-staple cotton, merino suiting wool, viscose twill, tweed, velvet, corduroy, and flannel from 0.5m to 19.9m. Automatic 15% off on 10m+ orders.",
+    "Shop pure flax linen, combed cotton, viscose twill, canvas, and flannel from 0.5m to 19.9m. Automatic 15% off on 10m+ orders and ₹149 swatches.",
   alternates: {
     canonical: "/fabrics",
   },

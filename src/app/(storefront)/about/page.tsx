@@ -4,9 +4,9 @@ import { EditorialFaq } from "@/components/EditorialFaq";
 import { MessageCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Our Delhi Cutting Studio & Mithila Heritage (Est. 1984)",
+  title: "About Our Delhi Cutting Studio",
   description:
-    "Grounded in four decades of Delhi textile trading (Mithila Enterprises, Est. 1984, Okhla & Gandhi Nagar). Calibrated GSM, honest fiber disclosure, and unbroken single-bolt retail cuts.",
+    "Backed by Mithila Enterprises (Est. 1984, New Delhi). Calibrated GSM, honest fiber disclosure, and unbroken single-bolt retail fabric cuts.",
   alternates: { canonical: "/about" },
 };
 
